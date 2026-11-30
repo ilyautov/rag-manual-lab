@@ -7,7 +7,7 @@ A free Russian-language book on building a document-grounded assistant that cite
 
 ## The laboratory
 
-Node.js 24, no external packages, no network. The corpus is a fictional store ("Polka"): 32 internal documents with duplicates, versions, access roles and one injected instruction; 40 labeled test questions including conversational ones.
+The offline lab runs on Node.js 24 without external packages or network access. The corpus is a fictional store ("Polka"): 32 internal documents with duplicates, versions, access roles and one injected instruction; 40 labeled test questions including conversational ones.
 
 ```bash
 npm test                          # unit and book-number tests
@@ -17,6 +17,10 @@ npm run build                     # print the book PDF (pandoc, poppler-utils, C
 ```
 
 Every number printed in the book comes from this repository's code and is substituted into chapters at build time; toy embeddings (character trigrams) stay toy, and the README says so explicitly.
+
+### Local model
+
+With Ollama running, use `ollama pull qwen2.5:3b`, then `npm run live` and `npm run live:evaluate`. The template and model receive the same retrieved fragments. The trace separates retrieval, model output, source checks, and the final answer or refusal. See the [live lab guide (Russian)](docs/live-lab.md).
 
 ## Series
 

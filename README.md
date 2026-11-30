@@ -4,7 +4,7 @@
 
 Третья книга серии после [«Теории LLM и практики AI-лаборатории»](https://github.com/ilyautov/llm-manual-lab). Там RAG занимал одну главу, здесь он разобран от сырого документа до оценки ответа.
 
-[![Тесты](https://img.shields.io/badge/тесты-51-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.11.23-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![CI](https://github.com/ilyautov/rag-manual-lab/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml) [![Редакция](https://img.shields.io/badge/редакция-2026.11.23-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 **[Скачать PDF](../../releases/latest)** · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный конвейер](interactive/index.html) · [Рабочие бланки](templates/README.md)
 
@@ -46,7 +46,7 @@
 
 ## Быстрый старт
 
-Нужен Node.js 24. Внешних пакетов и сети не нужно.
+Нужен Node.js 24. Команды быстрого старта работают без установки пакетов и без сети.
 
 ```bash
 npm test                                   # тесты: ключевые числа книги, счёт печатает npm test
@@ -74,6 +74,18 @@ npm run build         # собрать PDF (нужны pandoc, pdftotext, pdffon
 
 Корпус лежит в `src/corpus.ts`, тестовый набор в `src/questions.ts`, все опыты книги в `src/experiments.ts`.
 
+### Живой опыт с Ollama
+
+Запустите Ollama и выполните:
+
+```bash
+ollama pull qwen2.5:3b
+npm run live
+npm run live:evaluate
+```
+
+Офлайн-шаблон и локальная модель отвечают по одним и тем же фрагментам. [Практикум](docs/live-lab.md) показывает, как сравнить ответы, проверить источники и выяснить, где потерялся факт. [Маршрут по офлайн-опытам](docs/exercises.md) ведёт от нарезки документов до оценки.
+
 ### Что моделируется честно, а что нет
 
 | Часть | Что работает по-настоящему | Граница вывода |
@@ -81,7 +93,8 @@ npm run build         # собрать PDF (нужны pandoc, pdftotext, pdffon
 | `bm25.ts` | BM25 и TF-IDF по формулам | нормализация русского грубая, обрезка окончаний |
 | `embed.ts` | косинус, нормировка, полный перебор | эмбеддинги игрушечные: хеш символьных 3-грамм, не нейросеть |
 | `rerank.ts` | двухэтапный поиск, MMR | реранкер детерминированный, не cross-encoder |
-| `answer.ts` | проверка опоры и отказ | ответ собирает шаблон, LLM не вызывается |
+| `answer.ts` | выбор предложения из контекста, проверка опоры и отказ | проверка слов и чисел пропускает смысловые ошибки |
+| `live.ts` | генерация локальной LLM, проверка формата и ссылок | правильность и полноту ответа проверяет читатель |
 | `judge.ts` | каппа Коэна | судья детерминированный, метки человека поставлены автором |
 | `rewrite.ts` | словарь переформулировок и слияние вариантов | словарь явный, без модели; живые системы переформулируют моделью |
 | `prod.ts` | хеши, кеш, карантин | журнал запросов синтетический |

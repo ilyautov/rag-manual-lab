@@ -4,7 +4,7 @@
 
 ## Что это за репозиторий
 
-Книга «RAG: поиск, контекст, ответ» (Markdown в `chapters/`) плюс лаборатория на TypeScript (Node 24, без зависимостей, без сети). Числа книги печатаются кодом в `build/numbers.json` и подставляются в главы при сборке PDF.
+Книга «RAG: поиск, контекст, ответ» (Markdown в `chapters/`) плюс лаборатория на TypeScript (Node 24, без зависимостей, офлайн-режим без сети). Числа книги печатаются кодом в `build/numbers.json` и подставляются в главы при сборке PDF.
 
 ## Команды
 
@@ -13,6 +13,7 @@ npm test          # тесты; их число подставляется во 
 npm run numbers   # build/numbers.json, детерминирован
 npm run build     # PDF в out/, нужны pandoc + poppler-utils + Chrome (CHROME_PATH)
 npm run ask -- "вопрос"   # сквозной конвейер по вопросу
+npm run live             # необязательный опыт с локальной Ollama
 ```
 
 ## Правила правок
