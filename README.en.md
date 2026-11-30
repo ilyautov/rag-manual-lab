@@ -1,22 +1,35 @@
-# RAG: Search, Context, Answer (in Russian)
+# RAG: Search, Context, Answer
 
-A free Russian-language book on building a document-grounded assistant that cites its sources and refuses honestly when there is no answer. From raw documents to answer evaluation: cleaning, chunking, BM25, vector search, hybrid fusion, reranking, access control, freshness, evaluation, production. Third book in the "LLM in practice" series.
+<img align="right" src="assets/illustrations/rag-book-cover-goro.jpg" width="136" alt="Cover of RAG: Search, Context, Answer">
 
-- [Book PDF (Russian)](../../releases/latest) · [Changelog](CHANGELOG.md) · [Report an error](../../issues/new/choose)
-- The book itself is Russian-only for now; this file explains the repository for international visitors.
+A free Russian-language book and TypeScript lab for building an assistant that searches documents, cites its sources, and can decline when the documents contain no answer.
 
-## The laboratory
+**[Download the book (PDF in Russian, 62 pages)](book/RAG_poisk_kontekst_otvet.pdf?raw=true)** · [Chapters](README.md#главы) · [Quick start](#quick-start) · [Instructions for agents](#for-agents)
 
-The offline lab runs on Node.js 24 without external packages or network access. The corpus is a fictional store ("Polka"): 32 internal documents with duplicates, versions, access roles and one injected instruction; 40 labeled test questions including conversational ones.
+Ilya Utov · [Telegram](https://t.me/gorilla_under_hood) · [По-русски](README.md)
+
+## Quick start
+
+Use Node.js 24. Once cloned, these exercises run without package installation or network access.
 
 ```bash
-npm test                          # unit and book-number tests
+git clone https://github.com/ilyautov/rag-manual-lab.git
+cd rag-manual-lab
 npm run ask -- "можно ли вернуть уценённый товар"
-npm run numbers                   # every number in the book, regenerated
-npm run build                     # print the book PDF (pandoc, poppler-utils, Chrome)
+npm run evidence
 ```
 
-Every number printed in the book comes from this repository's code and is substituted into chapters at build time; toy embeddings (character trigrams) stay toy, and the README says so explicitly.
+The first exercise traces a question about a discounted item from retrieval to a cited answer. The second asks whether the return is allowed and what happens to the reward points. The rule about points ranks tenth in the first candidate list. A follow-up search brings both rules into the same two-fragment context.
+
+[<img src="assets/illustrations/two-sources.jpg" width="480" alt="Two documents needed to answer one question">](docs/advanced-retrieval.md)
+
+*Follow-up retrieval for a missing piece of evidence. [Lab guide in Russian](docs/advanced-retrieval.md).*
+
+## Exercises
+
+- [Interactive search demo](interactive/index.html). Use Download raw file and open the HTML file in a browser to compare BM25, vector search, and RRF.
+- [Offline exercises (Russian)](docs/exercises.md). Work through chunking, ranking, context, and evaluation. The lab uses character trigram embeddings and a deterministic reranker.
+- [Worksheets (Russian)](templates/README.md). Label your own questions and record retrieval experiments.
 
 ### Local model
 
@@ -26,6 +39,18 @@ With Ollama running, use `ollama pull qwen2.5:3b`, then `npm run live` and `npm 
 
 Run `npm run evidence` to compare one search, fixed subqueries, and a bounded follow-up search for missing evidence. `npm run pdf:retrieve` uses Poppler to compare plain page extraction and reconstructed table rows in a sample PDF. Add `-- --vision` to try local page-image reading with Ollama. See the [advanced lab guide (Russian)](docs/advanced-retrieval.md).
 
+[<img src="assets/illustrations/pdf-regulation.jpg" width="480" alt="Sample PDF with a table and a footnote">](docs/advanced-retrieval.md)
+
+## For agents
+
+Use this repository as a reference and a set of reproducible exercises for Claude Code, Codex, or another coding agent. [AGENTS.md](AGENTS.md) lists the verification commands and contribution rules.
+
+> Read AGENTS.md and the chapter on follow-up retrieval. Run `npm run evidence`, explain where the rule about points dropped out, and suggest metrics to compare on my corpus.
+
+## Download
+
+[Download the current PDF](book/RAG_poisk_kontekst_otvet.pdf?raw=true) · [View it on GitHub](book/RAG_poisk_kontekst_otvet.pdf) · [Release archive](https://github.com/ilyautov/rag-manual-lab/releases)
+
 ## Series
 
 1. [LLM Theory and AI Lab Practice](https://github.com/ilyautov/llm-manual-lab)
@@ -34,4 +59,4 @@ Run `npm run evidence` to compare one search, fixed subqueries, and a bounded fo
 
 ## Licenses
 
-Book text: CC BY-NC 4.0. Laboratory code: MIT. Fonts: SIL OFL 1.1.
+[Book and illustrations (CC BY-NC 4.0)](LICENSE-BOOK.md) · [Laboratory code (MIT)](LICENSE-CODE.txt). Font licenses are in [fonts/](fonts/).
