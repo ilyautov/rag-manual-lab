@@ -52,7 +52,7 @@ jobs:
           assert.deepEqual(scan.plain, []);
           assert.deepEqual(scan.structured, []);
           JS
-      - run: npm run build
+      - run: npm run build -- --check
         env:
           CHROME_PATH: /usr/bin/google-chrome
       - uses: actions/upload-artifact@v4

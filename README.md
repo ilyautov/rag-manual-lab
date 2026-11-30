@@ -4,7 +4,7 @@
 
 Бесплатная книга на русском и лаборатория на TypeScript. Соберите помощника, который ищет по документам, отвечает со ссылками на источники и умеет отказаться, если в них нет ответа.
 
-**[Скачать книгу (PDF, 62 страницы)](book/RAG_poisk_kontekst_otvet.pdf?raw=true)** · [Читать главы](#главы) · [Запустить лабораторию](#быстрый-старт) · [Инструкции для агентов](#для-агентов)
+**[Скачать книгу (PDF)](book/RAG_poisk_kontekst_otvet.pdf?raw=true)** · [Читать главы](#главы) · [Запустить лабораторию](#быстрый-старт) · [Инструкции для агентов](#для-агентов)
 
 [![CI](https://github.com/ilyautov/rag-manual-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ilyautov/rag-manual-lab/actions/workflows/ci.yml)
 
@@ -69,8 +69,9 @@ npm run live:evaluate # оценка на размеченных вопроса�
 
 </details>
 
-<details>
-<summary>Как устроены учебные модели и где пределы результатов</summary>
+### Что показывает учебная лаборатория
+
+Вопросы составлены по учебному корпусу. Настройки подбирались на этих же вопросах. Для оценки у себя измеряйте качество на отложенных реальных обращениях.
 
 | Часть | Что работает по-настоящему | Граница вывода |
 |---|---|---|
@@ -84,10 +85,6 @@ npm run live:evaluate # оценка на размеченных вопроса�
 | `judge.ts` | каппа Коэна | судья детерминированный, метки человека поставлены автором |
 | `rewrite.ts` | словарь переформулировок и слияние вариантов | словарь явный, без модели; живые системы переформулируют моделью |
 | `prod.ts` | хеши, кеш, карантин | журнал запросов синтетический |
-
-Выводы о сравнении методов сделаны на маленьком учебном корпусе и переносятся на ваши данные только как гипотеза.
-
-</details>
 
 ## Главы
 
@@ -121,7 +118,7 @@ npm run live:evaluate # оценка на размеченных вопроса�
 
 [Скачать актуальный PDF](book/RAG_poisk_kontekst_otvet.pdf?raw=true) · [Открыть на GitHub](book/RAG_poisk_kontekst_otvet.pdf) · [Архив выпусков](https://github.com/ilyautov/rag-manual-lab/releases)
 
-`npm run build` (или `node build/build.mjs` из корня): Markdown глав из `chapters/` → pandoc → HTML → PDF через headless Chrome. Нужны pandoc, poppler-utils (`pdftotext`, `pdffonts`) и Google Chrome; на Linux и Windows путь к Chrome задаётся переменной `CHROME_PATH`. Числа подставляются из `build/numbers.json`, сборка падает на отсутствующем ключе и проверяет результат: заголовки, встроенные шрифты, неподставленные значения. Результат: `out/RAG_поиск_контекст_ответ.pdf`. Та же сборка выполняется в CI. При обновлении PDF для скачивания скопируйте результат в `book/RAG_poisk_kontekst_otvet.pdf`.
+`npm run build` (или `node build/build.mjs` из корня): Markdown глав из `chapters/` → pandoc → HTML → PDF через headless Chrome. Нужны pandoc, poppler-utils (`pdftotext`, `pdffonts`) и Google Chrome; на Linux и Windows путь к Chrome задаётся переменной `CHROME_PATH`. Числа подставляются из `build/numbers.json`, сборка падает на отсутствующем ключе и проверяет результат: заголовки, встроенные шрифты, неподставленные значения. Результат: `out/RAG_поиск_контекст_ответ.pdf`. При обновлении книги скопируйте результат в `book/RAG_poisk_kontekst_otvet.pdf`. Команда `npm run build -- --check` сверяет отпечаток исходников в скачиваемом PDF. Эту же проверку выполняет CI.
 
 ## Нашли ошибку?
 
