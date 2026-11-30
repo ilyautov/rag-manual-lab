@@ -4,7 +4,7 @@
 
 A free Russian-language book and TypeScript lab for building an assistant that searches documents, cites its sources, and can decline when the documents contain no answer.
 
-**[Download the book (PDF in Russian, 62 pages)](book/RAG_poisk_kontekst_otvet.pdf?raw=true)** · [Chapters](README.md#главы) · [Quick start](#quick-start) · [Instructions for agents](#for-agents)
+**[Download the book (PDF in Russian)](book/RAG_poisk_kontekst_otvet.pdf?raw=true)** · [Chapters](README.md#главы) · [Quick start](#quick-start) · [Instructions for agents](#for-agents)
 
 Ilya Utov · [Telegram](https://t.me/gorilla_under_hood) · [По-русски](README.md)
 
@@ -26,6 +26,8 @@ The first exercise traces a question about a discounted item from retrieval to a
 *Follow-up retrieval for a missing piece of evidence. [Lab guide in Russian](docs/advanced-retrieval.md).*
 
 ## Exercises
+
+The questions and tuning use the same teaching corpus. For a production comparison, measure quality on held-out requests from your own users.
 
 - [Interactive search demo](interactive/index.html). Use Download raw file and open the HTML file in a browser to compare BM25, vector search, and RRF.
 - [Offline exercises (Russian)](docs/exercises.md). Work through chunking, ranking, context, and evaluation. The lab uses character trigram embeddings and a deterministic reranker.
