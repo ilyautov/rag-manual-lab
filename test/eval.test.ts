@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { recallAtK, precisionAtK, reciprocalRank, ndcgAtK, dcg } from '../src/metrics.ts';
 import { mulberry32, pairedBootstrap } from '../src/bootstrap.ts';
-import { cohenKappa } from '../src/judge.ts';
+import { cohenKappa, JUDGE_CASES } from '../src/judge.ts';
 import { metricsByHand, bootstrapComparisons, answerQuality, judgeAgreement, configTable } from '../src/experiments.ts';
 
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
@@ -64,6 +64,12 @@ test('каппа Коэна: полное согласие 1, случайное
 test('глава 11: судья против человека', () => {
   const j = judgeAgreement();
   assert.equal(j.n, 22);
+  const paraphrase = JUDGE_CASES.find((row) => row.id === 'j02')!;
+  assert.match(paraphrase.answer, /тридцати дней с момента получения/);
+  assert.deepEqual([paraphrase.human, j.rows.find((row) => row.id === paraphrase.id)?.judge], ['ok', 'bad']);
+  const exception = JUDGE_CASES.find((row) => row.id === 'j08')!;
+  assert.match(exception.answer, /если у неё нет недостатка/);
+
   assert.deepEqual([j.okOk, j.okBad, j.badOk, j.badBad], [12, 3, 4, 3]);
   assert.equal(r3(j.po), 0.682);
   assert.equal(r3(j.pe), 0.583);

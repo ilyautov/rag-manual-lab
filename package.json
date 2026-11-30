@@ -21,6 +21,10 @@
     "access": "node src/demo-access.ts",
     "eval": "node src/demo-eval.ts",
     "judge": "node src/demo-judge.ts",
-    "prod": "node src/demo-prod.ts"
+    "prod": "node src/demo-prod.ts",
+    "live": "node src/demo-live.ts",
+    "live:evaluate": "node src/demo-live.ts --evaluate",
+    "evidence": "node src/demo-evidence.ts",
+    "pdf:retrieve": "node src/demo-pdf-retrieval.ts"
   }
 }
