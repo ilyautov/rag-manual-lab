@@ -72,12 +72,17 @@ function headingsOf(html) {
 }
 
 function cover() {
+  const imagePath = join(ROOT, book.coverImage);
+  if (!existsSync(imagePath)) throw new Error(`Не найдено изображение обложки: ${imagePath}`);
+  const title = book.title.split('\n').map((line) => `<span>${esc(line)}</span>`).join('');
   return `<div class="cover">
-  <div class="eyebrow">${esc(book.eyebrow)}</div>
-  <h1 class="cover-title notoc">${book.title.split('\n').map(esc).join('<br>')}</h1>
-  <div class="subtitle">${esc(book.subtitle)}</div>
-  <div class="motif">${book.coverSvg ?? ''}</div>
-  <div class="meta"><div class="bar"></div>${esc(book.author)} · РЕДАКЦИЯ ${esc(book.edition)}</div>
+  <img class="cover-art" src="${esc(pathToFileURL(imagePath).href)}" alt="">
+  <div class="cover-copy">
+    <div class="eyebrow">${esc(book.eyebrow)}</div>
+    <h1 class="cover-title notoc">${title}</h1>
+    <div class="subtitle">${esc(book.subtitle)}</div>
+  </div>
+  <div class="meta">${esc(book.author)} · РЕДАКЦИЯ ${esc(book.edition)}</div>
 </div>`;
 }
 

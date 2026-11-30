@@ -36,4 +36,25 @@
 [15] Greshake K. et al. Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. 2023. Инструкции внутри найденных данных (глава 12). https://arxiv.org/abs/2302.12173
 
 [16] Утов И. Теория LLM и практика AI-лаборатории. Редакция 2026.11.09. Первая книга серии, глава о памяти и RAG. https://github.com/ilyautov/llm-manual-lab
+[17] Faysse M. et al. ColPali: Efficient Document Retrieval with Vision Language Models. Поиск по изображениям страниц документа (глава 2). https://arxiv.org/abs/2407.01449
+
+[18] Formal T. et al. SPLADE v2: Sparse Lexical and Expansion Model for Information Retrieval. Нейросетевые веса и расширение термов (глава 5). https://arxiv.org/abs/2109.10086
+
+[19] Santhanam K. et al. ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction. NAACL 2022. Сопоставление токенов при поиске (глава 5). https://aclanthology.org/2022.naacl-main.272/
+
+[20] Bruch S., Gai S., Ingber A. An Analysis of Fusion Functions for Hybrid Retrieval. Параметры RRF и взвешенное слияние баллов (глава 6). https://arxiv.org/abs/2210.11934
+
+[21] Trivedi H. et al. Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions. ACL 2023. Поиск по мере появления новых сведений (глава 13). https://aclanthology.org/2023.acl-long.557/
+
+[22] Zhang M., Tang Y. и команда PageIndex. PageIndex: Next-Generation Vectorless, Reasoning-based RAG. Дерево разделов для навигации по документу (глава 13). https://github.com/VectifyAI/PageIndex
+
+[23] Edge D. et al. From Local to Global: A Graph RAG Approach to Query-Focused Summarization. Сводки по графу сущностей для вопросов обо всём корпусе (глава 13). https://arxiv.org/abs/2404.16130
+
+[24] Karpathy A. LLM Wiki. Практическая заметка об обновляемой вики поверх документов (глава 13). https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+
+[25] Gao L. et al. Precise Zero-Shot Dense Retrieval without Relevance Labels. ACL 2023. Поиск через эмбеддинг гипотетического документа (глава 6). https://aclanthology.org/2023.acl-long.99/
+
+[26] Wang L., Yang N., Wei F. Query2doc: Query Expansion with Large Language Models. EMNLP 2023. Расширение запроса гипотетическим текстом (глава 6). https://aclanthology.org/2023.emnlp-main.585/
+
+[27] Günther M. et al. Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models. Контекстные векторы токенов и усреднение по фрагментам (глава 3). https://arxiv.org/abs/2409.04701
 :::

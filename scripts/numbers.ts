@@ -6,6 +6,7 @@ import { DEFAULT } from '../src/pipeline.ts';
 import { ndcgAtK, dcg } from '../src/metrics.ts';
 import { cohenKappa, type Label } from '../src/judge.ts';
 import { QUESTIONS } from '../src/questions.ts';
+import { evidenceExperiment } from '../src/evidence.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const f = (x: number, d = 2) => {
@@ -38,11 +39,21 @@ const aq = X.answerQuality();
 const tau = X.thresholdSweep();
 const acl = X.aclExperiment();
 const fr = X.freshnessExperiment();
+const dateRu = (iso: string) => new Intl.DateTimeFormat('ru-RU', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(iso));
+const returnPeriod = (version: string) => {
+  const text = X.ENGINE.byId.get(`ret-defect-${version}#1`)?.body;
+  const period = text?.match(/\d+ (?:день|дня|дней)/)?.[0];
+  if (!period) throw new Error(`Не указан срок возврата для версии ${version}`);
+  return period;
+};
 const jd = X.judgeAgreement();
 const pr = X.productionExperiment();
 const pq = X.perQuestion();
 const ct = X.configTable();
 const rw = X.rewriteExperiment();
+const ev = evidenceExperiment();
 
 const [tv, tm, tt] = b.terms; // верну, уцененн, товар
 const row = (id: string) => b.rows.find((r) => r.id === id)!;
@@ -77,6 +88,17 @@ const answers = {
 
 const numbers = {
   ans: answers,
+  evidence: {
+    query: ev.query, budget: int(ev.budget), maxChunks: int(ev.maxChunks),
+    initialRefundRank: int(ev.single.steps[0].candidates.indexOf(ev.adaptive.evidence[1].source!) + 1),
+    ...Object.fromEntries((['single', 'split', 'adaptive'] as const).map((mode) => {
+      const { steps, tokens, evidence } = ev[mode];
+      return [mode, {
+        calls: int(steps.length), tokens: int(tokens), facts: int(evidence.filter((item) => item.source).length),
+        sources: evidence.flatMap((item) => item.source ?? []).join(', '),
+      }];
+    })),
+  },
   tests: { count: int(testCount) },
   corpus: {
     rawDocs: int(c.rawDocs), docs: int(c.docs), dup: int(c.duplicates), dupJaccard: f(c.dupJaccard), versionJaccard: f(c.versionJaccard),
@@ -111,6 +133,10 @@ const numbers = {
   cmp: cmpOut,
   rrf: {
     query: rh.query,
+    lexRankOfWinner: int(rh.lex.findIndex(({ id }) => id === rh.fused[0].id) + 1),
+    vecRankOfWinner: int(rh.vec.findIndex(({ id }) => id === rh.fused[0].id) + 1),
+    vecRankOfWeightedWinner: int(rh.vec.findIndex(({ id }) => id === rh.weighted[0].id) + 1),
+    lexicalWeight: f(rh.lexicalWeight), weightedHead: rh.weighted[0].id, weightedScore: f(rh.weighted[0].score, 4),
     lexN: int(rh.lex.length), lex1: rh.lex[0].id, lex1s: f(rh.lex[0].score),
     vec1: rh.vec[0].id, vec1s: f(rh.vec[0].score), vec4: rh.vec[3].id, vec4s: f(rh.vec[3].score),
     f1: f(rh.fused[0].score, 4), f2: f(rh.fused[1].score, 4), fv: f(1 / 61 + 1 / 64, 4), one: f(1 / 61, 4), four: f(1 / 64, 4),
@@ -171,6 +197,9 @@ const numbers = {
   fresh: {
     v1Rank: int(fr.staleV1Rank), v2Rank: int(fr.staleV2Rank), correctOff: int(fr.correctOff), correctOn: int(fr.correctOn),
     current: int(fr.current), total: int(fr.total), hidden: int(fr.hiddenByDate),
+    ruleBefore: returnPeriod('v1'), ruleAfter: returnPeriod('v2'),
+    ruleChangeDate: dateRu(X.ENGINE.docOf.get('ret-defect-v2')!.validFrom),
+    queryDate: dateRu(DEFAULT.asOf),
   },
   judge: { n: int(jd.n), po: pct(jd.po), pe: pct(jd.pe), kappa: f(jd.kappa), okOk: int(jd.okOk), okBad: int(jd.okBad), badOk: int(jd.badOk), badBad: int(jd.badBad), agree: int(jd.okOk + jd.badBad),
     humanOk: int(jd.okOk + jd.okBad), humanBad: int(jd.badOk + jd.badBad), judgeOk: int(jd.okOk + jd.badOk), judgeBad: int(jd.okBad + jd.badBad) },

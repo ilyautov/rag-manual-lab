@@ -22,6 +22,10 @@ Every number printed in the book comes from this repository's code and is substi
 
 With Ollama running, use `ollama pull qwen2.5:3b`, then `npm run live` and `npm run live:evaluate`. The template and model receive the same retrieved fragments. The trace separates retrieval, model output, source checks, and the final answer or refusal. See the [live lab guide (Russian)](docs/live-lab.md).
 
+### Advanced retrieval
+
+Run `npm run evidence` to compare one search, fixed subqueries, and a bounded follow-up search for missing evidence. `npm run pdf:retrieve` uses Poppler to compare plain page extraction and reconstructed table rows in a sample PDF. Add `-- --vision` to try local page-image reading with Ollama. See the [advanced lab guide (Russian)](docs/advanced-retrieval.md).
+
 ## Series
 
 1. [LLM Theory and AI Lab Practice](https://github.com/ilyautov/llm-manual-lab)

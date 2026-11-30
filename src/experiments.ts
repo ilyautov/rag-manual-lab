@@ -256,9 +256,11 @@ export function rrfByHand(query = 'возрат уценки') {
   const lex = firstStage(ENGINE, query, { ...cfg, retriever: 'bm25' });
   const vec = firstStage(ENGINE, query, { ...cfg, retriever: 'vector' });
   const fused = rrf([lex, vec]);
+  const lexicalWeight = 0.04;
+  const weighted = rrf([lex, vec], 60, [lexicalWeight, 1]);
   const mm = minMaxFusion(lex, vec);
   const raw = rawSum(lex, vec);
-  return { query, lex: lex.slice(0, 5), vec: vec.slice(0, 5), fused: fused.slice(0, 5), minmax: mm.slice(0, 5), raw: raw.slice(0, 5), lexNorm: minMax(lex).slice(0, 3) };
+  return { query, lex: lex.slice(0, 5), vec: vec.slice(0, 5), fused: fused.slice(0, 5), weighted: weighted.slice(0, 5), lexicalWeight, minmax: mm.slice(0, 5), raw: raw.slice(0, 5), lexNorm: minMax(lex).slice(0, 3) };
 }
 
 /** Сколько раз сырая сумма баллов совпала с BM25 по первому месту. */

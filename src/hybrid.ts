@@ -2,9 +2,16 @@
 import type { Hit } from './bm25.ts';
 
 /** Reciprocal Rank Fusion: score(d) = Σ 1 / (k + rank), ранги с единицы. */
-export function rrf(lists: Hit[][], k = 60): Hit[] {
+export function rrf(lists: Hit[][], k = 60, weights?: readonly number[]): Hit[] {
+  if (weights && (weights.length !== lists.length || weights.some((weight) => !Number.isFinite(weight) || weight < 0))) {
+    throw new RangeError('Для каждого списка нужен конечный неотрицательный вес.');
+  }
   const s = new Map<string, number>();
-  for (const list of lists) list.forEach((h, i) => s.set(h.id, (s.get(h.id) ?? 0) + 1 / (k + i + 1)));
+  lists.forEach((list, index) => {
+    const weight = weights?.[index] ?? 1;
+    if (weight === 0) return;
+    list.forEach((h, i) => s.set(h.id, (s.get(h.id) ?? 0) + weight / (k + i + 1)));
+  });
   return [...s].map(([id, score]) => ({ id, score })).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 }
 

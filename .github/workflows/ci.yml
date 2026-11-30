@@ -31,6 +31,27 @@ jobs:
         with:
           node-version: 24
       - run: sudo apt-get update -q && sudo apt-get install -y -q pandoc poppler-utils
+      - name: Опыты на текстовом PDF и скане
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+
+          const run = (...flags) => JSON.parse(execFileSync('npm', [
+            'run', '--silent', 'pdf:retrieve', '--', '--json', ...flags,
+          ], { encoding: 'utf8' }));
+
+          const text = run();
+          assert.equal(text.plain[0]?.item.number, 2);
+          assert.deepEqual(text.structured[0]?.item, {
+            page: 2, category: 'Крупная техника', period: '2 дня', extension: 'Нет',
+            note: 'Со дня уведомления о готовности заказа.',
+          });
+
+          const scan = run('--scan');
+          assert.deepEqual(scan.plain, []);
+          assert.deepEqual(scan.structured, []);
+          JS
       - run: npm run build
         env:
           CHROME_PATH: /usr/bin/google-chrome

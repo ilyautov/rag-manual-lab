@@ -106,16 +106,17 @@ export async function connectOllama(model: string, transport: typeof fetch = fet
     throw new Error(`Для опыта нужна локальная модель. Проверьте тег ${name}.`);
   }
 
-  const generate: Generator = async (system, user) => {
+  async function generate(system: string, user: string, input: { format?: object; images?: string[]; think?: boolean; maxTokens?: number } = {}) {
     const response = await request('/api/chat', {
       model: name,
-      messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+      messages: [{ role: 'system', content: system }, { role: 'user', content: user, images: input.images }],
       stream: false,
-      format: FORMAT,
-      options: { temperature: 0, seed: 42, num_predict: 384 },
+      format: input.format ?? FORMAT,
+      think: input.think,
+      options: { temperature: 0, seed: 42, num_predict: input.maxTokens ?? 384 },
     });
     if (typeof response.message?.content !== 'string') throw new Error('Ollama вернула ответ без текста.');
-    return response.message.content;
-  };
+    return response.message.content as string;
+  }
   return { name, digest: String(installed.digest), generate };
 }
