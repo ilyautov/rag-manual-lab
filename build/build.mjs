@@ -82,7 +82,7 @@ function cover() {
     <h1 class="cover-title notoc">${title}</h1>
     <div class="subtitle">${esc(book.subtitle)}</div>
   </div>
-  <div class="meta">${esc(book.author)} · РЕДАКЦИЯ ${esc(book.edition)}</div>
+  <div class="meta">${esc(book.author)}</div>
 </div>`;
 }
 
