@@ -55,11 +55,12 @@
 
   <div class="card">
     <h2>Кандидаты: BM25, «вектор» 3-грамм и слияние RRF (k = 60)</h2>
+    <div id="results-status" role="status"></div>
     <table id="tbl">
       <thead><tr><th>Фрагмент</th><th class="num">BM25</th><th class="bar-cell" aria-hidden="true"></th><th class="num">косинус</th><th class="bar-cell" aria-hidden="true"></th><th class="num">RRF</th><th class="bar-cell" aria-hidden="true"></th></tr></thead>
       <tbody></tbody>
     </table>
-    <div class="hint">Фрагмент получает <code>1/(60 + ранг)</code> за каждое попадание в список. Список BM25 включает только фрагменты с совпадением термов.</div>
+    <div class="hint">Фрагмент получает <code>1/(60 + ранг)</code> за каждое попадание в список. BM25 учитывает только совпавшие термы, а косинусный поиск включает только фрагменты с положительной оценкой сходства.</div>
   </div>
 </main>
 <footer>
@@ -110,7 +111,7 @@ function score(q) {
   const qt = [...new Set(terms(q))];
   const qn = ngrams(q);
   const lex = tokenized.map((d) => ({ id: d.id, s: bm25(qt, d) })).filter((x) => x.s > 0).sort(byScore);
-  const vec = tokenized.map((d) => ({ id: d.id, s: cos(qn, ngrams(d.text)) })).sort(byScore);
+  const vec = tokenized.map((d) => ({ id: d.id, s: cos(qn, ngrams(d.text)) })).filter((x) => x.s > 0).sort(byScore);
   const sums = new Map();
   for (const list of [lex, vec]) {
     list.forEach(({ id }, i) => sums.set(id, (sums.get(id) ?? 0) + 1 / (RRK + i + 1)));
@@ -120,12 +121,16 @@ function score(q) {
 }
 
 function render() {
-  const { qt, lex, vec, fused } = score(document.getElementById('q').value);
+  const query = document.getElementById('q').value;
+  const { qt, lex, vec, fused } = score(query);
   document.getElementById('terms').textContent = qt.length ? qt.join(', ') : '(пусто после стоп-слов)';
+  document.getElementById('results-status').textContent = fused.length ? ''
+    : query.trim() ? 'Совпадений нет. Попробуйте другие слова или фразу из примера.' : 'Введите запрос, чтобы найти фрагменты.';
+  document.getElementById('tbl').hidden = fused.length === 0;
   const maxB = Math.max(...lex.map((x) => x.s), 1e-9), maxV = Math.max(...vec.map((x) => x.s), 1e-9), maxF = Math.max(...fused.map((x) => x.s));
   const textOf = Object.fromEntries(DOCS);
   document.querySelector('#tbl tbody').innerHTML = fused.map((f, i) => {
-    const b = lex.find((x) => x.id === f.id)?.s ?? 0, v = vec.find((x) => x.id === f.id).s;
+    const b = lex.find((x) => x.id === f.id)?.s ?? 0, v = vec.find((x) => x.id === f.id)?.s ?? 0;
     return `<tr${i === 0 ? ' class="top"' : ''}><td title="${textOf[f.id]}">${f.id}</td>` +
       `<td class="num">${b.toFixed(2)}</td><td class="bar-cell" aria-hidden="true"><span class="bar" style="width:${Math.round(b / maxB * 60)}px"></span></td>` +
       `<td class="num">${v.toFixed(3)}</td><td class="bar-cell" aria-hidden="true"><span class="bar b" style="width:${Math.round(v / maxV * 60)}px"></span></td>` +
