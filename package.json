@@ -20,6 +20,7 @@
     "answer": "node src/demo-answer.ts",
     "access": "node src/demo-access.ts",
     "eval": "node src/demo-eval.ts",
+    "holdout": "node src/holdout.ts",
     "judge": "node src/demo-judge.ts",
     "prod": "node src/demo-prod.ts",
     "live": "node src/demo-live.ts",
