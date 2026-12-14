@@ -10,3 +10,7 @@ for (const r of b.rows) console.log(`  ${r.id} (длина ${r.len}):`, Object.e
 console.log('BM25:', b.bm25.map((h) => `${h.id} ${h.score.toFixed(3)}`).join(', '));
 console.log('TF-IDF:', b.tfidf.map((h) => `${h.id} ${h.score.toFixed(3)}`).join(', '));
 console.log('k1 →', b.k1Sweep.map((x) => `${x.k1}: ${x.tovarB.toFixed(3)}`).join(', '));
+import { abbreviationTrial } from './abbreviations.ts';
+const abbr = abbreviationTrial();
+console.log('Снимок 3 декабря, фрагментов:', abbr.n, 'запрос о ПВЗ, BGE-M3:', abbr.bge, 'Nomic:', abbr.nomic);
+console.dir(abbr.rows, { depth: null });

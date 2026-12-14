@@ -1,26 +1,44 @@
 /** Продакшен в миниатюре: инкрементальная индексация, кеш, журнал запросов, внедрённые инструкции. */
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { terms } from './normalize.ts';
-import type { Doc } from './prepare.ts';
-import type { Chunk } from './chunk.ts';
+import { validateMetadata, type Doc } from './prepare.ts';
+import { structuralChunks, type Chunk } from './chunk.ts';
 import { mulberry32 } from './bootstrap.ts';
 
 export function contentHash(text: string): string {
-  return createHash('sha256').update(text).digest('hex').slice(0, 12);
+  return createHash('sha256').update(text).digest('hex');
+}
+
+export interface Processing { chunking: string; prefix: string; encoder: string }
+// У игрушечного кодировщика нет отдельного файла весов. Сборку определяют эти два исходника.
+export const STRUCTURAL: Processing = {
+  chunking: 'sections-v1', prefix: '',
+  encoder: contentHash(['embed.ts', 'normalize.ts'].map(name =>
+    readFileSync(new URL(name, import.meta.url), 'utf8')).join('\0')),
+};
+
+function processedHash(d: Doc, chunks: Chunk[], profile: Processing) {
+  // Учитываем и формат обработки, и фактический выход переданной функции нарезки.
+  return contentHash(JSON.stringify([docHash(d), profile.chunking, profile.prefix, profile.encoder,
+    chunks.map(c => [c.id, c.text, c.body])]));
 }
 
 export interface ReindexPlan { added: string[]; changed: string[]; removed: string[]; unchanged: number; chunksToEmbed: number; chunksTotal: number }
 
-/** Сравниваем хеши содержимого: эмбеддинги пересчитываются только для новых и изменённых документов. */
-export function planReindex(old: Map<string, string>, docs: Doc[], chunker: (d: Doc) => Chunk[]): ReindexPlan {
+/** Пересчёт при смене содержимого, метаданных, способа обработки или самих фрагментов. */
+export function planReindex(old: Map<string, string>, docs: Doc[], chunker: (d: Doc) => Chunk[],
+  profile: Processing = STRUCTURAL): ReindexPlan {
+  validateMetadata(docs);
   const added: string[] = [], changed: string[] = [];
   let unchanged = 0, chunksToEmbed = 0, chunksTotal = 0;
   const now = new Set<string>();
   for (const d of docs) {
     now.add(d.id);
-    const n = chunker(d).length;
+    const chunks = chunker(d);
+    const n = chunks.length;
     chunksTotal += n;
-    const h = docHash(d);
+    const h = processedHash(d, chunks, profile);
     if (!old.has(d.id)) { added.push(d.id); chunksToEmbed += n; }
     else if (old.get(d.id) !== h) { changed.push(d.id); chunksToEmbed += n; }
     else unchanged++;
@@ -31,11 +49,13 @@ export function planReindex(old: Map<string, string>, docs: Doc[], chunker: (d: 
 
 /** Хеш всего, от чего зависят фрагменты и фильтры: заголовок входит в текст фрагмента, группа и версия в выбор версии. */
 export function docHash(d: Doc): string {
-  return contentHash([d.title, d.text, d.group, d.version, d.validFrom, d.validUntil || '', d.access].join('\u0000'));
+  return contentHash(JSON.stringify([d.title, d.text, d.group, d.version, d.validFrom, d.validUntil, d.access, d.source]));
 }
 
-export function hashes(docs: Doc[]): Map<string, string> {
-  return new Map(docs.map((d) => [d.id, docHash(d)]));
+export function hashes(docs: Doc[], chunker: (d: Doc) => Chunk[] = structuralChunks,
+  profile: Processing = STRUCTURAL): Map<string, string> {
+  validateMetadata(docs);
+  return new Map(docs.map((d) => [d.id, processedHash(d, chunker(d), profile)]));
 }
 
 /**

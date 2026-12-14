@@ -1,0 +1,43 @@
+{
+  "sha": "6019962020f78ac4c4a24e6e4a8ad8b4962857e461595512d5c9a85ca56a4721",
+  "name": "qwen3-vl:4b",
+  "digest": "1343d82ebee38e26a4dd6b0180b915eb91550184e67c505dea97509571c8f683",
+  "date": "2026-12-13T01:17:05.925Z",
+  "rows": [
+    {
+      "page": 1,
+      "h": 0,
+      "raw": "{\"relevant\": false, \"evidence\": \"\"}",
+      "status": "irrelevant",
+      "evidence": ""
+    },
+    {
+      "page": 2,
+      "h": 0,
+      "raw": "{\"relevant\": true, \"evidence\": \"2 дня со дня уведомления о готовности заказа. Продление: нет.\"}",
+      "status": "relevant",
+      "evidence": "2 дня со дня уведомления о готовности заказа. Продление: нет."
+    },
+    {
+      "page": 3,
+      "h": 0,
+      "raw": "{\"relevant\": false, \"evidence\": \"\"}",
+      "status": "irrelevant",
+      "evidence": ""
+    },
+    {
+      "page": 2,
+      "h": 480,
+      "raw": "{\"relevant\": true, \"evidence\": \"2 дня [1] (продление: Нет)\"}",
+      "status": "relevant",
+      "evidence": "2 дня [1] (продление: Нет)"
+    },
+    {
+      "page": 2,
+      "h": 300,
+      "raw": "{\"relevant\": false, \"evidence\": \"\"}",
+      "status": "irrelevant",
+      "evidence": ""
+    }
+  ]
+}

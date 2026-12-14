@@ -14,6 +14,8 @@ export interface BootResult { diff: number; lo: number; hi: number; shareAbove0:
 
 export function pairedBootstrap(a: number[], b: number[], iters = 2000, seed = 42): BootResult {
   const n = a.length;
+  if (!n || n !== b.length || !Number.isSafeInteger(iters) || iters < 1)
+    throw new RangeError('Нужны непустые пары и положительное целое число повторов');
   const rnd = mulberry32(seed);
   const d = a.map((x, i) => b[i] - x);
   const diffs: number[] = [];
@@ -23,7 +25,8 @@ export function pairedBootstrap(a: number[], b: number[], iters = 2000, seed = 4
     diffs.push(s / n);
   }
   diffs.sort((x, y) => x - y);
-  const q = (p: number) => diffs[Math.min(iters - 1, Math.floor(p * iters))];
+  // Ближайший ранг в томах II и III. При 2000 повторах берём элементы 50 и 1950 с единицы.
+  const q = (p: number) => diffs[Math.ceil(Number((p * iters).toPrecision(14))) - 1];
   return {
     diff: d.reduce((s, x) => s + x, 0) / n,
     lo: q(0.025), hi: q(0.975),

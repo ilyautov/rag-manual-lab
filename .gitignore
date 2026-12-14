@@ -3,3 +3,4 @@ build/book.html
 build/numbers.json
 node_modules/
 .tmp/
+local-*.json

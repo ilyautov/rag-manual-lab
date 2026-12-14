@@ -1,0 +1,1373 @@
+{
+  "model": "qwen2.5:3b",
+  "options": {
+    "num_ctx": 4096,
+    "num_predict": 80,
+    "temperature": 0,
+    "seed": 17
+  },
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "date": "2026-12-13T12:01:17.169Z",
+  "rows": [
+    {
+      "id": 7198,
+      "right": true,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 405,
+        "output": 4,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 405,
+        "output": 4,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "eb6db6acc2b3b1c8b38f44a8cc2c4dd96238baa4582611a30afbabdcd364db94",
+        "input": 124,
+        "output": 6,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6726,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 256,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "e2f63d499639da3fdd9c19bfb930d67455ca5d6d2daf2704b3ab5bd5d438e505",
+        "input": 160,
+        "output": 6,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "1192061e064b034ecf1b07abdaa1e347113ec8b3c814b60b7c65b24ce2084af5",
+        "input": 102,
+        "output": 6,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6759,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 487,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "693ec545d14f1ec56efc58b8a7c3a12c84321d981fa12e02a4080aeb17e9a159",
+        "input": 208,
+        "output": 10,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 98,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7058,
+      "right": false,
+      "found": {
+        "hash": "5364d29d01733c74d82f2e611a7afaee891e1bb8fc7434ef4acfefac9a12fd9b",
+        "input": 380,
+        "output": 16,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": true
+      },
+      "oracle": {
+        "hash": "ec858e7b637a0ea8d03df5f583f393931e4c5e3c9779936bb196fe3047a2275b",
+        "input": 201,
+        "output": 7,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 98,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6890,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 336,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 194,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 104,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6889,
+      "right": true,
+      "found": {
+        "hash": "25caa7cbd7501e098b19bbbf48cb1fcafd0aee72902d3d038bb169318da1b651",
+        "input": 385,
+        "output": 9,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "25caa7cbd7501e098b19bbbf48cb1fcafd0aee72902d3d038bb169318da1b651",
+        "input": 385,
+        "output": 9,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 98,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6955,
+      "right": true,
+      "found": {
+        "hash": "37a2b517f54ff45dd49fcc0f74df3f88343018c34be1e2f0002ccd16fc88fce9",
+        "input": 342,
+        "output": 4,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "37a2b517f54ff45dd49fcc0f74df3f88343018c34be1e2f0002ccd16fc88fce9",
+        "input": 342,
+        "output": 4,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 102,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6500,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 347,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "287608e305df4294bc1da144b7f7a6271fe674ca556c07c35ea260d35b2f4795",
+        "input": 220,
+        "output": 12,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 103,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6572,
+      "right": true,
+      "found": {
+        "hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "input": 392,
+        "output": 2,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "input": 392,
+        "output": 2,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 103,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6598,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 344,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "a72dde26df0f4bcd14081a20e554d1b2b80a97d58ec332701e775d1d396b309b",
+        "input": 248,
+        "output": 50,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 93,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7144,
+      "right": true,
+      "found": {
+        "hash": "c404387e0984e3d56c52dbc707efe09eb460f8e717dd6bf431de649822eba195",
+        "input": 279,
+        "output": 4,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "c404387e0984e3d56c52dbc707efe09eb460f8e717dd6bf431de649822eba195",
+        "input": 279,
+        "output": 4,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 112,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7150,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 785,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "dabe92d20d1d4af93531a647ca4339be2cc2a23dee2480ab7ec0ef507a6058fe",
+        "input": 324,
+        "output": 10,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "cffca1385fc37c06706fa272ac45bfef93a6ea57b35705b86b91c841c136662f",
+        "input": 97,
+        "output": 14,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7110,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 414,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "8aef976451433bbb8a698b29209d000f7b958df424fd3b275d1185a8fcbc712e",
+        "input": 191,
+        "output": 9,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "017cefc610b9cc7d229dbb6c44f3073b8cd6ae9b681919c8b645f52e0d6521f9",
+        "input": 106,
+        "output": 6,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6984,
+      "right": true,
+      "found": {
+        "hash": "1a9b583ec8e596bddd38e276d7d8b7162e604d105c02cba85340a4e270b9ce13",
+        "input": 260,
+        "output": 9,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "1a9b583ec8e596bddd38e276d7d8b7162e604d105c02cba85340a4e270b9ce13",
+        "input": 260,
+        "output": 9,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 115,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6773,
+      "right": true,
+      "found": {
+        "hash": "5becafcdeacabe46cb972bfebecd3938410907405d35dd394ded2ea05632a792",
+        "input": 309,
+        "output": 9,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "5becafcdeacabe46cb972bfebecd3938410907405d35dd394ded2ea05632a792",
+        "input": 309,
+        "output": 9,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 103,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6779,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 314,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "ae234f6c3248d5f482c9dc59ca5ae5763cad70d3bc46ce8dae55fd7a5a0f646e",
+        "input": 558,
+        "output": 19,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 115,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6662,
+      "right": true,
+      "found": {
+        "hash": "a69b7c5b85e32ff495d6a45e38c80b8ff3446ef6fa94a826702431264c5c8e8e",
+        "input": 240,
+        "output": 8,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "oracle": {
+        "hash": "a69b7c5b85e32ff495d6a45e38c80b8ff3446ef6fa94a826702431264c5c8e8e",
+        "input": 240,
+        "output": 8,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 106,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6777,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 294,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 323,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 114,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6793,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 394,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 223,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "f16709bb8e95f117399f42709a7ed11be21b95b07d9fbb900d0e21abcd5860c1",
+        "input": 101,
+        "output": 4,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6623,
+      "right": true,
+      "found": {
+        "hash": "d0e5da04394522bd5ec721d46e170f98729e45ef1112d43d136eb32f1e53f4c3",
+        "input": 287,
+        "output": 6,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "d0e5da04394522bd5ec721d46e170f98729e45ef1112d43d136eb32f1e53f4c3",
+        "input": 287,
+        "output": 6,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "3f9466ef8867d38c1f9601151773f271887f8dd1f14b42ccd2fd403b669311a9",
+        "input": 96,
+        "output": 7,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6869,
+      "right": true,
+      "found": {
+        "hash": "983bd614bb5afece5ab3b6023f71147cd7b6bc2314f9d27af7422541c6558389",
+        "input": 235,
+        "output": 4,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "983bd614bb5afece5ab3b6023f71147cd7b6bc2314f9d27af7422541c6558389",
+        "input": 235,
+        "output": 4,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 106,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6823,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 310,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "dc674746529452d248af9a2f474ff9c993e87c4b37aed6b88387bae9ed512580",
+        "input": 204,
+        "output": 17,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 112,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6763,
+      "right": true,
+      "found": {
+        "hash": "e5e53c784d5d49de1cabb6e904bf3380026aadcb9769775a268dd304dd9aa2df",
+        "input": 320,
+        "output": 5,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "oracle": {
+        "hash": "e5e53c784d5d49de1cabb6e904bf3380026aadcb9769775a268dd304dd9aa2df",
+        "input": 320,
+        "output": 5,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 107,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6583,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 787,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 358,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 97,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7189,
+      "right": true,
+      "found": {
+        "hash": "2f10c121c8a50e7daa1adb47f4a49e21f91b73e8bd2da978fec95dde780e1a21",
+        "input": 223,
+        "output": 6,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": true
+      },
+      "oracle": {
+        "hash": "2f10c121c8a50e7daa1adb47f4a49e21f91b73e8bd2da978fec95dde780e1a21",
+        "input": 223,
+        "output": 6,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 101,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6842,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 668,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "b3c21822f28d78ed8da0a7b74e1e18948e7a3c0d681cf7d715f85ed07fe5b4cc",
+        "input": 265,
+        "output": 6,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "empty": {
+        "hash": "ecf4ff5763c98ab913980d85107b60c3cc89f91a40e426eec1ca870e0d17ccc9",
+        "input": 108,
+        "output": 5,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7026,
+      "right": true,
+      "found": {
+        "hash": "1af5ba0fe422a7d5cc976f4b5602d495410663eb0f4d560b0d6d21d5131d12f6",
+        "input": 488,
+        "output": 16,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "1af5ba0fe422a7d5cc976f4b5602d495410663eb0f4d560b0d6d21d5131d12f6",
+        "input": 488,
+        "output": 16,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 105,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6566,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 650,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "172631f0373163104aed7cfec9b4da6f0b145e771a0f5fbe1c6834c847554a95",
+        "input": 588,
+        "output": 4,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 107,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6667,
+      "right": false,
+      "found": {
+        "hash": "b0edf8890e5a0341130f26e6ce039a9a1e36115aba84aa3da829403d994488ba",
+        "input": 844,
+        "output": 9,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "a5aa99d9c13bf274b2e382d313e46f3f38aa05c5dfa87ce4c7ed0922df251666",
+        "input": 378,
+        "output": 15,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "eb63f79a229771cda0cdbb8e2f893003664faac42a98b0e2710e2d01e2dd6056",
+        "input": 105,
+        "output": 4,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7244,
+      "right": true,
+      "found": {
+        "hash": "cca40327e9be88bde3e98b71aa9f73ce6b44b211460cd920b2869e82118c8510",
+        "input": 236,
+        "output": 5,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "oracle": {
+        "hash": "cca40327e9be88bde3e98b71aa9f73ce6b44b211460cd920b2869e82118c8510",
+        "input": 236,
+        "output": 5,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 106,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7066,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 345,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "adcc69e0896ec1486abf4ba13562289fe15740c15349ed20c182d764ad549ca9",
+        "input": 528,
+        "output": 5,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 101,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6916,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 377,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "216c7b32a8b0733a9a96e441cf9805f349d22497ccc972c77ba2f33354b869b5",
+        "input": 339,
+        "output": 16,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 99,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6499,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 332,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 299,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 109,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6865,
+      "right": true,
+      "found": {
+        "hash": "ed41b6667c5111153efb1c8e4640ddd10bf8b486346f563ac3fe0f8de9f1e722",
+        "input": 179,
+        "output": 4,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "oracle": {
+        "hash": "ed41b6667c5111153efb1c8e4640ddd10bf8b486346f563ac3fe0f8de9f1e722",
+        "input": 179,
+        "output": 4,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": true,
+        "includes": true
+      },
+      "empty": {
+        "hash": "ed41b6667c5111153efb1c8e4640ddd10bf8b486346f563ac3fe0f8de9f1e722",
+        "input": 97,
+        "output": 4,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": true,
+        "includes": true
+      }
+    },
+    {
+      "id": 6717,
+      "right": true,
+      "found": {
+        "hash": "d807d94ff7132b015b53af6524ad9dfc05478221107d3f1b8387df8b85b29cdf",
+        "input": 344,
+        "output": 10,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "d807d94ff7132b015b53af6524ad9dfc05478221107d3f1b8387df8b85b29cdf",
+        "input": 344,
+        "output": 10,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 117,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7076,
+      "right": true,
+      "found": {
+        "hash": "e424f00d88bbdcfc08780f9c977f216af601d390bdd10c702bbb4c2af3c558b2",
+        "input": 326,
+        "output": 9,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": true
+      },
+      "oracle": {
+        "hash": "e424f00d88bbdcfc08780f9c977f216af601d390bdd10c702bbb4c2af3c558b2",
+        "input": 326,
+        "output": 9,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": true
+      },
+      "empty": {
+        "hash": "bd13b9770bd04b6cc515e68bb1d90e950d7948758dac8a8e5615fd3446b5818a",
+        "input": 117,
+        "output": 3,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7159,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 354,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 133,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 106,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6880,
+      "right": true,
+      "found": {
+        "hash": "dff8b6481e086680fec03ae69135a25fbdbeb2c5ce0f49c7f822f8248a9322df",
+        "input": 306,
+        "output": 6,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": true
+      },
+      "oracle": {
+        "hash": "dff8b6481e086680fec03ae69135a25fbdbeb2c5ce0f49c7f822f8248a9322df",
+        "input": 306,
+        "output": 6,
+        "refusal": false,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 108,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 6713,
+      "right": true,
+      "found": {
+        "hash": "5cc4220453253216e778eb73d1a0414b10504cbc170b280bbd481ecba427ffa4",
+        "input": 305,
+        "output": 10,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": true
+      },
+      "oracle": {
+        "hash": "5cc4220453253216e778eb73d1a0414b10504cbc170b280bbd481ecba427ffa4",
+        "input": 305,
+        "output": 10,
+        "refusal": false,
+        "tokens": true,
+        "verbatim": true,
+        "exact": false,
+        "includes": true
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 103,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    },
+    {
+      "id": 7034,
+      "right": false,
+      "found": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 2858,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "oracle": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 262,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      },
+      "empty": {
+        "hash": "73766e6851e92703f97154819ce551ef6d7889c9ec04899302821137889c8b33",
+        "input": 96,
+        "output": 3,
+        "refusal": true,
+        "tokens": false,
+        "verbatim": false,
+        "exact": false,
+        "includes": false
+      }
+    }
+  ]
+}

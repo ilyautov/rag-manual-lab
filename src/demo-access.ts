@@ -8,4 +8,6 @@ console.log(`Фильтр после поиска: из ${a.postTop} фрагм�
 const f = freshnessExperiment();
 console.log('Без фильтра версий:', f.staleAnswer);
 console.log('Пункт выдачи сегодня:', f.pickupNow, '| 15 декабря:', f.pickupLater);
-console.log(`Верных ответов без фильтра версий ${f.correctOff}, с фильтром ${f.correctOn}`);
+console.log(`Совпадений с ключом без фильтра версий ${f.correctOff}, с фильтром ${f.correctOn}`);
+import { accessTrial } from './controls.ts';
+console.table(accessTrial());

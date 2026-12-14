@@ -1,8 +1,10 @@
 /** Живой генератор поверх того же контекста, который получает офлайн-шаблон. */
 import { checkSupport, sentences } from './answer.ts';
 import type { Access } from './corpus.ts';
-import { terms } from './normalize.ts';
+import type { Chunk } from './chunk.ts';
+import { flat, terms } from './normalize.ts';
 import { answerQuestion, DEFAULT, type Engine } from './pipeline.ts';
+import { applies, intentOf } from './applicability.ts';
 
 const SYSTEM = [
   'Ты помощник оператора магазина «Полка». Ответь на вопрос по-русски, используя только предоставленные фрагменты.',
@@ -29,7 +31,7 @@ const FORMAT = {
 };
 
 type Generator = (system: string, user: string) => Promise<string>;
-type Status = 'accepted' | 'model-refusal' | 'empty-context' | 'invalid-output' | 'unsupported';
+type Status = 'accepted' | 'model-refusal' | 'empty-context' | 'invalid-output' | 'unsupported' | 'review';
 
 const NO_EVIDENCE = 'В доступных фрагментах не удалось найти ответ. Передайте обращение старшему смены.';
 const REJECTED = 'Не удалось подтвердить ответ модели. Передайте обращение старшему смены.';
@@ -63,18 +65,36 @@ export async function liveQuestion(e: Engine, query: string, role: Access, gener
   if (!sources.length) return { ...trace, live: result('empty-context', null), support: null };
 
   const raw = await generate(SYSTEM, JSON.stringify({ question: query, sources }));
+  return { ...trace, ...assessForQuestion(e, query, raw, context) };
+}
+
+/** Правильная ссылка ещё не гарантирует, что цитата отвечает на вопрос. */
+export function assessForQuestion(e: Engine, query: string, raw: string, context: Chunk[]) {
+  const intent = intentOf(query);
+  return assessDraft(raw, context, intent ? (chunk, claim) =>
+    applies(intent, e.docOf.get(chunk.docId)!, claim) : undefined);
+}
+
+/** Узкая граница автоматического показа: дословное предложение указанного источника. */
+export function assessDraft(raw: string, context: Chunk[],
+  applicable?: (chunk: Chunk, claim: string) => boolean) {
   const draft = parseDraft(raw);
-  if (draft === null) return { ...trace, live: result('invalid-output', raw, REJECTED), support: null };
-  if (draft === '') return { ...trace, live: result('model-refusal', raw), support: null };
+  if (draft === null) return { live: result('invalid-output', raw, REJECTED), support: null };
+  if (draft === '') return { live: result('model-refusal', raw), support: null };
 
   const support = checkSupport(draft, context);
-  const accepted = support.ok && support.claims.every((claim) => (
-    claim.cited.every((n) => n >= 1 && n <= sources.length)
-  ));
+  const valid = support.ok && support.claims.every(({ cited }) =>
+    cited.length === 1 && cited[0] >= 1 && cited[0] <= context.length);
+  const normalize = (s: string) => flat(s).trim().replace(/[.!?]$/, '');
+  const quoted = valid && support.claims.every(({ claim, cited }) =>
+    sentences(context[cited[0] - 1].body).some((s) => normalize(s) === normalize(claim)));
+  const relevant = applicable && quoted ? support.claims.every(({ claim, cited }) =>
+    applicable(context[cited[0] - 1], claim)) : null;
+  const ok = quoted && relevant !== false;
+  const live = ok ? result('accepted', raw, draft) :
+    valid ? result('review', raw, 'Сверьте ответ с вопросом и источником вручную.') : result('unsupported', raw, REJECTED);
   return {
-    ...trace,
-    live: accepted ? result('accepted', raw, draft) : result('unsupported', raw, REJECTED),
-    support: { ...support, ok: accepted },
+    live, support: { ...support, lexical: support.ok, quoted, applicable: relevant, ok },
   };
 }
 

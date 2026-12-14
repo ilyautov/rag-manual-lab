@@ -21,8 +21,14 @@ export async function evaluateLive(generate: Awaited<ReturnType<typeof connectOl
     const factInContext = q.facts.length ? trace.sources.some(hasFact) : null;
     const templateMatch = isCorrect(q, trace.template.answer, trace.template.refused);
     const liveMatch = isCorrect(q, trace.live.answer, trace.live.refused);
-    const heuristicMatch = liveMatch && (q.facts.length > 0 || ['model-refusal', 'empty-context'].includes(trace.live.status));
-    rows.push({ id: q.id, expectedFacts: q.facts, relevant: q.relevant, factInCandidates, factInContext, templateMatch, heuristicMatch, ...trace });
+    const expectedRefusal = !q.facts.length && ['model-refusal', 'empty-context'].includes(trace.live.status);
+    const claims = trace.support?.claims ?? [];
+    const keyMatch = q.facts.length ? factsIn(claims.map((c) => c.claim).join(' '), q.facts) : expectedRefusal;
+    const sourcesMatch = claims.length > 0 && claims.every(({ cited }) => cited.length === 1 &&
+      q.relevant[trace.sources[cited[0] - 1]?.docId] === 2);
+    const heuristicMatch = liveMatch && (q.facts.length ? sourcesMatch : expectedRefusal);
+    rows.push({ id: q.id, expectedFacts: q.facts, relevant: q.relevant, factInCandidates, factInContext,
+      templateMatch, keyMatch, sourcesMatch, heuristicMatch, manualDecision: null, ...trace });
   }
   return rows;
 }

@@ -1,20 +1,36 @@
 # RAG: Search, Context, Answer
 
-<img align="right" src="assets/illustrations/rag-book-cover-goro.jpg" width="136" alt="Cover of RAG: Search, Context, Answer">
+<a href="https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="RAG: поиск, контекст, ответ"></a>
 
-A free Russian-language book and TypeScript lab for building an assistant that searches documents, cites its sources, and can decline when the documents contain no answer.
+**[Book in Russian (PDF, 198 pages)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/03-RAG.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
 
-**[Download the book (PDF in Russian)](book/RAG_poisk_kontekst_otvet.pdf?raw=true)** · [Chapters](README.md#главы) · [Quick start](#quick-start) · [Instructions for agents](#for-agents)
+The first lesson takes 15–20 minutes. Open the page after the cover or extract `03-RAG.zip` and open `START.html` in a browser.
+
+A Russian-language book and TypeScript lab for building an assistant that searches documents, cites its sources, and can decline when the documents contain no answer.
+
+[Chapters](README.md#главы) · [Quick start](#quick-start) · [Instructions for agents](#for-agents)
 
 Ilya Utov · [Telegram](https://t.me/gorilla_under_hood) · [По-русски](README.md)
 
+## Goro edition · 2026.12.14
+
+For regular reading, open the PDF and `rag-manual-lab.zip` from the same edition. For independent assessment, first save a dated prediction in `rag-start.zip` using [START.md](START.md). Then unpack `rag-code.zip` separately. Engineers use `CODE.md` to implement and save `solve`, `verify`, `project` and their own tests. Managers work on paper using `MANAGER.md` in the first package and `SHIFT.md` and `LEDGER.md` in the second. Submit the written procedure and ledger before reading the answers.
+
+Only then open the PDF and `rag-manual-lab.zip`. Engineers copy only their three `student.ts` files to the same relative paths, run the checks and record the first discrepancy. Both roles defend a new case. The three-volume route begins on page 2. The manager assessment occupies pages 174–176.
+
+[Chapter 39](labs/generations/README.md) checks a model change against the same storage requests and search decisions. Use `npm run models` for offline scoring and `npm run defence` after implementing the second part. Open the [viewer](interactive/models.html) locally.
+
+[Chapter 40](labs/defence/README.md) covers retrieval, evidence per claim, access changes and index rollback. The [three levels](labs/transfer/README.md) move from reproducing a result through one controlled change to designing and defending a solution. Use `npm run project -- show 42` to view inputs without a key.
+
+The 40 chapters include [OCR and page images](labs/pages/README.md), [three local database adapters](labs/platform/README.md), [multi-step retrieval and access changes](labs/paths/README.md) and a [Russian retrieval project](labs/library/README.md). The project compares retrieval on 6,512 TyDiQA-GoldP paragraphs and evaluates two embedding models on a separate 480-paragraph subset. Offline commands use stored observations. Source texts and server software are obtained separately to repeat the live experiments.
+
+The [capstone](labs/graduation/README.md) checks evidence, access, document revisions and the final reply. Run `npm run graduation` to inspect the recorded decisions. The [additional experiments](labs/depth/README.md) cover filtering, context and planning.
+
 ## Quick start
 
-Use Node.js 24. Once cloned, these exercises run without package installation or network access.
+Open the directory containing `package.json` in the complete lab. Use Node.js 24. These exercises run without package installation or network access.
 
 ```bash
-git clone https://github.com/ilyautov/rag-manual-lab.git
-cd rag-manual-lab
 npm run ask -- "можно ли вернуть уценённый товар"
 npm run evidence
 ```
@@ -51,7 +67,7 @@ Use this repository as a reference and a set of reproducible exercises for Claud
 
 ## Download
 
-[Download the current PDF](book/RAG_poisk_kontekst_otvet.pdf?raw=true) · [View it on GitHub](book/RAG_poisk_kontekst_otvet.pdf) · [Release archive](https://github.com/ilyautov/rag-manual-lab/releases)
+[Download the current PDF](book/RAG_poisk_kontekst_otvet.pdf) · [Release archive](https://github.com/ilyautov/rag-manual-lab/releases)
 
 ## Series
 
@@ -62,3 +78,7 @@ Use this repository as a reference and a set of reproducible exercises for Claud
 ## Licenses
 
 [Book and illustrations (CC BY-NC 4.0)](LICENSE-BOOK.md) · [Laboratory code (MIT)](LICENSE-CODE.txt). Font licenses are in [fonts/](fonts/).
+
+## Building the book
+
+`npm run build` creates the working PDF in `out/`. The reader edition in `book/` has a separate layout. `npm run build -- --check` verifies the source fingerprint and the reader PDF checksum against `book/edition.json`.

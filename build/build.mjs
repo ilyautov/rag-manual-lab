@@ -13,8 +13,6 @@ const OUT = join(ROOT, 'out');
 const DOWNLOAD = join(ROOT, 'book/RAG_poisk_kontekst_otvet.pdf');
 const HTML_PATH = join(ROOT, 'build/book.html');
 const book = JSON.parse(readFileSync(join(ROOT, 'book.json'), 'utf8'));
-// редакция в футере подставляется из edition, чтобы дата не отставала от обложки
-book.footer = `${book.footer} · редакция ${book.edition}`;
 const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 /** Проверка инструментов до работы: без неё падение выглядит сырым ENOENT без пояснений. */
@@ -77,7 +75,8 @@ function headingsOf(html) {
 function cover() {
   const imagePath = join(ROOT, book.coverImage);
   if (!existsSync(imagePath)) throw new Error(`Не найдено изображение обложки: ${imagePath}`);
-  const title = book.title.split('\n').map((line) => `<span>${esc(line)}</span>`).join('');
+  const title = book.title.split('\n').map((line, i, lines) =>
+    `<span>${esc(line)}${i < lines.length - 1 ? ' ' : ''}</span>`).join('');
   return `<div class="cover">
   <img class="cover-art" src="${esc(pathToFileURL(imagePath).href)}" alt="">
   <div class="cover-copy">
@@ -90,8 +89,15 @@ function cover() {
 }
 
 function toc(heads, pages) {
-  const items = heads.map((h, i) => `<li class="l1"><span class="t">${h.kicker ? esc(h.kicker.split('/')[0].trim()) + ' · ' : ''}${esc(h.text)}</span><span class="dots"></span><span class="p">${pages?.[i] ?? '00'}</span></li>`).join('\n');
-  return `<div class="toc"><h1 class="notoc">Содержание</h1><ol>${items}</ol></div>`;
+  // Границы разделов по индексам глав в book.json, включая введение.
+  const starts = new Map([[0,'I   •   От вопроса до ответа'], [14,'II   •   Документы и поиск'],
+    [19,'III   •   Хранилища'],[22,'IV   •   Знания и доступ'],[28,'V   •   Работа под нагрузкой'],[31,'VI   •   Поиск и приёмка']]);
+  const items = heads.map((h, i) => {
+    const label = i === heads.length - 2 ? 'Справочные материалы' : starts.get(i);
+    const heading = label ? `<li class="group">${label}</li>` : '';
+    return heading + `<li><a href="#chap-${i}"><span class="index">${i === 0 ? '·' : i > heads.length-3 ? (i === heads.length-2 ? 'А':'Б') : i}</span><span class="t">${esc(h.text)}</span><span class="dots"></span><span class="p">${pages?.[i] ?? '00'}</span></a></li>`;
+  });
+  return [items.slice(0,22),items.slice(22)].map((list,i)=>`<div class="toc"><h1 class="notoc" data-kicker="МАРШРУТ ЧИТАТЕЛЯ · ${i+1} / 2">Содержание</h1><ol>${list.join('\n')}</ol></div>`).join('');
 }
 
 function buildFingerprint() {
@@ -104,7 +110,7 @@ function buildFingerprint() {
       .filter((entry) => entry.isFile() && extension.test(entry.name))
       .map((entry) => relative(ROOT, join(entry.parentPath, entry.name)).split(sep).join('/')));
   const files = new Set([
-    'book.json', 'build/build.mjs', 'build/style.css', 'build/numbers.json',
+    'book.json', 'chapters/00-route.md', 'build/build.mjs', 'build/style.css', 'build/numbers.json',
     ...book.chapters.map((name) => `chapters/${name}`),
     book.coverImage, ...assets,
   ]);
@@ -114,7 +120,7 @@ function buildFingerprint() {
 }
 
 function colophon(fingerprint) {
-  const rows = [['Автор', book.author], ['Редакция', book.edition], ['Контакт', book.contact], ['Условия', book.license]]
+  const rows = [['Автор', book.author], ['Текст', book.edition], ['Контакт', book.contact], ['Условия', book.license]]
     .map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   return `<section class="colophon"><h1 class="notoc" data-kicker="ВЫХОДНЫЕ СВЕДЕНИЯ">Об издании</h1>
 <table><thead><tr><th>Сведение</th><th>Значение</th></tr></thead><tbody>${rows}</tbody></table>
@@ -123,10 +129,10 @@ function colophon(fingerprint) {
 <p class="small">Отпечаток сборки <code>${fingerprint}</code></p></section>`;
 }
 
-function page(heads, pages, body, fingerprint) {
-  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(book.title.replace('\n', ' '))}</title>
+function page(heads, pages, body, fingerprint, guide) {
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="author" content="${esc(book.author)}"><title>${esc(book.title.replaceAll('\n', ' '))}</title>
 <link rel="stylesheet" href="${pathToFileURL(join(ROOT, 'build/style.css'))}"></head>
-<body>${cover()}${toc(heads, pages)}${body}${colophon(fingerprint)}</body></html>`;
+<body>${cover()}${guide}${toc(heads, pages)}${body}${colophon(fingerprint)}</body></html>`;
 }
 
 // ---------- minimal CDP client ----------
@@ -174,7 +180,7 @@ async function printPdf(htmlPath, pdfPath) {
     await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => true)', awaitPromise: true }, sessionId);
     const footer = `<div style="width:100%;font-size:7pt;font-family:Helvetica,Arial,sans-serif;color:#6B706C;padding:0 20mm;display:flex;justify-content:space-between;"><span>${esc(book.footer)}</span><span class="pageNumber"></span></div>`;
     const { data } = await send('Page.printToPDF', {
-      printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
+      generateDocumentOutline: true, generateTaggedPDF: true, printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
       headerTemplate: '<div></div>', footerTemplate: footer,
     }, sessionId);
     writeFileSync(pdfPath, Buffer.from(data, 'base64'));
@@ -209,8 +215,9 @@ async function main() {
   preflight();
   mkdirSync(OUT, { recursive: true });
   const numbers = loadNumbers();
+  const guide = renderChapter('00-route.md', numbers);
   const chapters = book.chapters.map((f) => renderChapter(f, numbers));
-  const body = chapters.join('\n');
+  const body = chapters.map((c,i)=>c.replace('<section class="chapter">', `<section id="chap-${i}" class="chapter">`)).join('\n');
   const fingerprint = buildFingerprint();
   const marked = chapters.map((c, i) => c.replace('<section class="chapter">',
     `<section class="chapter"><span class="mk">@@CH${i}@@</span>`)).join('\n');
@@ -218,13 +225,14 @@ async function main() {
   if (heads.length !== chapters.length) throw new Error(`В каждой главе должен быть ровно один h1: ${heads.length} на ${chapters.length}`);
   const pdfPath = join(OUT, book.pdfName);
 
-  writeFileSync(HTML_PATH, page(heads, null, marked, fingerprint));
+  writeFileSync(HTML_PATH, page(heads, null, marked, fingerprint, guide));
   await printPdf(HTML_PATH, pdfPath);
   const pages = markerPages(chapters.length, pageTexts(pdfPath));
 
-  writeFileSync(HTML_PATH, page(heads, pages, body, fingerprint));
+  writeFileSync(HTML_PATH, page(heads, pages, body, fingerprint, guide));
   await printPdf(HTML_PATH, pdfPath);
   const texts = pageTexts(pdfPath);
+  if (pages[0] !== 5) throw new Error("Карта должна занимать одну страницу, содержание две. Проверьте разбиение по частям.");
   const norm = (s) => s.replace(/\s+/g, ' ');
   heads.forEach((h, i) => {
     if (!norm(texts[pages[i] - 1]).includes(norm(h.text))) throw new Error(`Глава «${h.text}» уехала со страницы ${pages[i]}`);
@@ -238,10 +246,16 @@ async function main() {
     throw new Error('В собранном PDF не найден отпечаток исходников');
   }
   if (process.argv.includes('--check')) {
-    if (!existsSync(DOWNLOAD) || recordedFingerprint(pageTexts(DOWNLOAD)) !== fingerprint) {
-      throw new Error(`PDF для скачивания устарел. Скопируйте свежую сборку в ${DOWNLOAD}`);
+    // Художественную вёрстку выпускают отдельно. Сверяем обе части одной редакции.
+    const edition = JSON.parse(readFileSync(join(ROOT, 'book', 'edition.json'), 'utf8'));
+    if (edition.sourceFingerprint !== fingerprint) {
+      throw new Error('Изменились исходники книги. Сверьте готовое издание с новой сборкой до обновления book/edition.json.');
     }
-    console.log('PDF для скачивания соответствует исходникам');
+    const digest = createHash('sha256').update(readFileSync(DOWNLOAD)).digest('hex');
+    if (digest !== edition.readerSha256) {
+      throw new Error('Контрольная сумма читательского PDF не совпадает с book/edition.json.');
+    }
+    console.log('Проверены отпечаток исходников и SHA-256 читательского PDF.');
   }
   console.log(`${pdfPath}\n${texts.filter((t) => t.trim()).length} страниц; главы на страницах: ${pages.join(', ')}`);
 }

@@ -1,5 +1,6 @@
+import { execFileSync } from 'node:child_process';
 /** Печатает build/numbers.json: все числа книги, отформатированные по-русски. */
-import { writeFileSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import * as X from '../src/experiments.ts';
 import { DEFAULT } from '../src/pipeline.ts';
@@ -75,8 +76,12 @@ const tauOut = Object.fromEntries(tau.map((t) => [`t${Math.round(t.tau * 10)}`, 
 const budGained = bud[0].missed.filter((id) => !bud[2].missed.includes(id));
 const budOut = Object.fromEntries(bud.map((x) => [`b${x.budget}`, { budget: int(x.budget), inCtx: pct(x.inCtx), tok: int(x.tokens), correct: pct(x.correct), correctN: int(x.correctN), missed: ql(x.missed), missedN: int(x.missed.length) }]));
 
-const testCount = readdirSync(join(ROOT, 'test')).filter((n) => n.endsWith('.test.ts'))
-  .reduce((s, n) => s + (readFileSync(join(ROOT, 'test', n), 'utf8').match(/^test\(/gm) ?? []).length, 0);
+// Считаем выполненные проверки, включая тесты из циклов. Ошибка останавливает сборку.
+const tap = execFileSync(process.execPath, ['--test', '--test-reporter=tap', 'test/*.test.ts'],
+  { cwd: ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+const testCount = Number(tap.match(/^# tests (\d+)$/m)?.[1]);
+if (!testCount || Number(tap.match(/^# pass (\d+)$/m)?.[1]) !== testCount)
+  throw Error('Нужен полный успешный прогон тестов');
 
 const exLabels: Label[] = [...Array(7).fill('ok'), ...Array(3).fill('bad')];
 const exK = cohenKappa(exLabels, Array(10).fill('ok'));
@@ -86,7 +91,36 @@ const answers = {
   kPo: pct(exK.po), kPe: pct(exK.pe), kappa: f(exK.kappa),
 };
 
+import { replay } from '../labs/polka/dialogues.ts';
+import { variants, cacheTrial } from '../labs/polka/checks.ts';
+import { compare, queries } from '../labs/search/bench.ts';
+import { runHoldout } from '../src/holdout.ts';
+
+const [last,manual,ask] = (['last','manual','clarify'] as const).map(replay);
+const cache = cacheTrial();
+const [bm,toy,bge] = compare().map(r => ({
+  found: int(r.recall*queries.length), mrr: f(r.mrr,3), time:f(r.medianMs,2),
+  pickup: int(r.ranks[3].rank), bonus: int(r.ranks[4].rank),
+}));
+const thresholds = [0.4,0.6].map(t=>runHoldout(t).rows.filter(r=>r.result==='ok').length);
+import { transferNumbers } from './numbers-transfer.ts';
+import { defenceNumbers } from './numbers-defence.ts';
+import { modelNumbers } from './numbers-generations.ts';
+import { graduationNumbers } from './numbers-graduation.ts';
+import { depthNumbers } from './numbers-depth.ts';
+import {expanded} from './numbers-expanded.ts';
+import {pathNumbers} from '../labs/paths/numbers.ts';
 const numbers = {
+  transfer: transferNumbers(), defence: defenceNumbers(),
+  qwen: modelNumbers(), grad: graduationNumbers(), depth: depthNumbers(), x:expanded(),paths:pathNumbers(),
+  bench:{bm,toy,bge,n:int(queries.length)},
+  polka:{last:int(last.ok),manual:int(manual.ok),ask:int(ask.ok),total:int(ask.total),
+    first:int(ask.direct),wrong:int(ask.wrong),extra:int(ask.extra),missed:int(ask.missed),
+    full:f(variants[0].share),partial:f(variants[1].share),neg:f(variants[2].share),
+    base:int(variants.filter(x=>x.base).length),strict:int(variants.filter(x=>x.strict.ok).length),
+    hits:int(cache.base.hits),bad:int(cache.base.falseHits),safe:int(cache.checked.hits),
+    falseHits:int(cache.checked.falseHits),miss:int(cache.checked.missed),n:int(cache.rows.length),
+    low:int(thresholds[0]),high:int(thresholds[1]),cases:int(runHoldout().rows.length)},
   ans: answers,
   evidence: {
     query: ev.query, budget: int(ev.budget), maxChunks: int(ev.maxChunks),

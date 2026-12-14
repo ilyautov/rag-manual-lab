@@ -9,6 +9,27 @@ export interface Doc {
   text: string; sections: Section[]; injectionFlag: boolean;
 }
 
+/** JSON не проходит проверку TypeScript. Останавливаем загрузку до построения индекса. */
+export function validateMetadata(rows: (RawDoc | Doc)[]) {
+  const date = (s: unknown) => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s)
+    && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
+  const ids = new Set<string>();
+  for (const [i, row] of rows.entries()) {
+    const invalid = (field: string): never => {
+      throw Error('Запись ' + (i + 1) + ': отсутствует или неверно поле ' + field);
+    };
+    for (const name of ['id', 'group', 'title', 'source'] as const) {
+      if (typeof row?.[name] !== 'string' || !row[name].trim()) invalid(name);
+    }
+    if (!Number.isSafeInteger(row.version) || row.version <= 0) invalid('version');
+    if (row.access !== 'all' && row.access !== 'senior') invalid('access');
+    if (!date(row.validFrom)) invalid('validFrom');
+    if (row.validUntil !== undefined && (!date(row.validUntil) || row.validUntil <= row.validFrom)) invalid('validUntil');
+    if (ids.has(row.id)) throw Error('Повтор идентификатора: ' + row.id);
+    ids.add(row.id);
+  }
+}
+
 /** Строки, которые повторяются во многих документах, считаем колонтитулами. */
 export function boilerplateLines(raws: string[], minDocs = 3): Set<string> {
   const count = new Map<string, number>();
@@ -54,7 +75,7 @@ export function shingles(text: string, n = 3): Set<string> {
 export function jaccard(a: Set<string>, b: Set<string>): number {
   let inter = 0;
   for (const x of a) if (b.has(x)) inter++;
-  return inter / (a.size + b.size - inter);
+  return inter / (a.size + b.size - inter || 1);
 }
 
 /** Простая эвристика: фраза, обращённая к ассистенту, внутри документа. */
@@ -63,27 +84,49 @@ export function looksLikeInjection(text: string): boolean {
   return INJECTION.test(text);
 }
 
-export interface PrepareReport { docs: Doc[]; boiler: string[]; duplicates: { kept: string; dropped: string; jaccard: number }[] }
+export interface PrepareReport {
+  docs: Doc[];
+  boiler: string[];
+  duplicates: { kept: string; dropped: string; jaccard: number }[];
+  review: { a: string; b: string; jaccard: number }[];
+}
 
 export function prepare(raws: RawDoc[] = RAW_DOCS, dupThreshold = 0.8): PrepareReport {
-  const boiler = boilerplateLines(raws.map((r) => r.raw));
+  validateMetadata(raws);
+  for (const [i, r] of raws.entries()) {
+    if (typeof r.raw !== 'string' || !r.raw.trim()) throw Error('Запись ' + (i + 1) + ': отсутствует текст raw');
+  }
+  // Частота только предлагает кандидатов. Повторяющийся абзац регламента сохраняем.
+  const candidates = boilerplateLines(raws.map((r) => r.raw));
+  const boiler = new Set([...candidates].filter((l) => PAGE_LINE.test(l) ||
+    l === 'Конфиденциально. Только для сотрудников поддержки.'));
   const cleaned = raws.map((r) => {
     const text = cleanText(r.raw, boiler);
     const { raw: _raw, ...meta } = r;
     return { ...meta, text, sections: parseSections(text), injectionFlag: looksLikeInjection(text) } as Doc;
   });
-  const docs: Doc[] = [];
   const duplicates: PrepareReport['duplicates'] = [];
+  const review: PrepareReport['review'] = [];
+  const kept = new Map<string, Doc>();
   const sh = new Map<string, Set<string>>();
-  for (const d of cleaned) {
-    const s = shingles(d.text);
-    // сходство с каждым кандидатом считается один раз и попадает в отчёт без пересчёта
-    const twin = docs.map((k) => ({ id: k.id, sim: jaccard(sh.get(k.id)!, s) })).find((x) => x.sim >= dupThreshold);
-    if (twin) { duplicates.push({ kept: twin.id, dropped: d.id, jaccard: twin.sim }); continue; }
-    sh.set(d.id, s);
-    docs.push(d);
+  // Детерминированный выбор канонического id. Строка с другим правом уже не копия.
+  for (const d of cleaned.toSorted((a, b) => a.id.localeCompare(b.id, 'en'))) {
+    const key = JSON.stringify([d.group, d.version, d.validFrom, d.validUntil, d.access, d.text]);
+    const twin = kept.get(key);
+    const set = shingles(d.text);
+    if (twin) {
+      duplicates.push({ kept: twin.id, dropped: d.id, jaccard: jaccard(sh.get(twin.id)!, set) });
+      continue;
+    }
+    for (const [id, other] of sh) {
+      const score = jaccard(other, set);
+      if (score >= dupThreshold) review.push({ a: id, b: d.id, jaccard: score });
+    }
+    sh.set(d.id, set);
+    kept.set(key, d);
   }
-  return { docs, boiler: [...boiler], duplicates };
+  const docs = cleaned.filter((d) => sh.has(d.id));
+  return { docs, boiler: [...boiler], duplicates, review };
 }
 
 export const DOCS: Doc[] = prepare().docs;

@@ -34,11 +34,13 @@ async function main() {
         'случай': r.id,
         'факт в кандидатах': r.factInCandidates,
         'факт в контексте': r.factInContext,
-        'шаблон совпал': r.templateMatch,
-        'LLM совпала': r.heuristicMatch,
+        'шаблон по ключу': r.templateMatch,
+        'совпал ключ черновика': r.keyMatch,
+        'прошёл проверку': r.heuristicMatch,
+        'решение по смыслу': r.manualDecision,
         'решение приложения': r.live.status,
       })));
-      console.log('Совпадение по эталонным подстрокам или ожидаемому отказу. Проверьте смысл ответов по трассам --json.');
+      console.log('Проверьте роль, действие, условие, срок и источник по трассам --json. Впишите решение в manualDecision своей копии.');
     }
     return;
   }

@@ -24,7 +24,8 @@ const F = 'Конфиденциально. Только для сотрудни�
 export const RAW_DOCS: RawDoc[] = [
   {
     id: 'ret-defect-v1', group: 'ret-defect', title: 'Возврат товара ненадлежащего качества', version: 1,
-    validFrom: '2024-03-01', access: 'all', source: 'wiki/returns/defect',
+    // Отдельная отметка о замещении сохраняется даже при потере файла второй редакции.
+    validFrom: '2024-03-01', validUntil: '2025-09-01', access: 'all', source: 'wiki/returns/defect',
     raw: `${H}
 ## Срок заявления
 Покупатель может вернуть товар ненадлежащего качества в течение 14 дней с момента получения.

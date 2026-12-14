@@ -83,19 +83,21 @@ body {
 }
 
 /* ---------- toc ---------- */
-.toc { break-after: page; }
+.toc { break-before: page; break-after: page; }
 .toc h1 { margin-top: 0; }
 .toc ol { list-style: none; padding: 0; margin: 0; }
-.toc li { display: flex; align-items: baseline; gap: 6px; padding: 2.2pt 0; }
-.toc li .t { flex: 0 1 auto; }
-.toc li .dots { flex: 1 1 auto; border-bottom: 1px dotted #A9ADA6; transform: translateY(-3pt); }
-.toc li .p { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
-.toc li.l1 { font-weight: 700; margin-top: 5pt; }
-.toc li.l2 { padding-left: 14pt; font-size: 9pt; color: var(--muted); }
-
+.toc li { margin-bottom: 1.25pt; }
+.toc li a { display: flex; align-items: baseline; width: 100%; gap: 8pt; padding: 3pt 0; border: none; font-size: 10pt; }
+.toc .dots { flex: 1; border-bottom: 1px dotted #A9ADA6; }
+.toc .p, .toc .index { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; min-width: 18pt; }
+.toc .index { color: #475844; }
+.toc li.group { background: var(--blue-soft); padding: 5pt 9pt; margin: 6pt 0 2pt; font-weight: 700; }
+.toc li.group:nth-of-type(even) { background: var(--lime-soft); }
+.refs p { break-inside: avoid; }
 /* ---------- headings ---------- */
 section.chapter { break-before: page; }
-h1, h2, h3 { color: var(--ink); font-weight: 700; line-height: 1.2; break-after: avoid; }
+/* При переносе Chrome сохраняет пробел между словами и в закладке PDF. */
+h1, h2, h3 { color: var(--ink); font-weight: 700; line-height: 1.2; break-after: avoid; white-space: pre-wrap; }
 h1 { font-size: 22pt; margin: 0 0 10pt; }
 h1[data-kicker]::before, h2[data-kicker]::before {
   content: attr(data-kicker);

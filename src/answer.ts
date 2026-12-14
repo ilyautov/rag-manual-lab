@@ -8,7 +8,7 @@ import { idf, type Bm25Index } from './bm25.ts';
 import type { Chunk } from './chunk.ts';
 import { fuzzyCoverage } from './match.ts';
 
-export const REFUSAL = 'В базе нет ответа на этот вопрос. Передайте обращение старшему смены.';
+export const REFUSAL = 'Не удалось подтвердить ответ по доступным источникам. Передайте обращение старшему смены.';
 
 export function sentences(text: string): string[] {
   return text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
@@ -26,15 +26,17 @@ export const wantsQuantity = (q: string) => QUANTITY_WORD.test(q) || QUANTITY_NO
  * фрагментом целиком; на вопрос о количестве предпочитаем предложение с числом.
  * Отказ, если ни один фрагмент не покрывает вопрос хотя бы на tau.
  */
-export function compose(index: Bm25Index, query: string, context: Chunk[], tau = 0.4): Composed {
+export function compose(index: Bm25Index, query: string, context: Chunk[], tau = 0.4,
+  eligible: (chunk: Chunk, sentence: string) => boolean = () => true): Composed {
   const wantsNumber = wantsQuantity(query);
   let best = { s: '', n: 0, score: -1 };
   let bestChunk = 0;
   context.forEach((c, i) => {
     const chunkCov = fuzzyCoverage(index, query, c.text);
-    bestChunk = Math.max(bestChunk, chunkCov);
     // отвечаем предложениями из тела раздела: заголовки и вопросы FAQ ответом не считаются
     for (const s of sentences(c.body).filter((x) => !x.endsWith('?'))) {
+      if (!eligible(c, s)) continue;
+      bestChunk = Math.max(bestChunk, chunkCov);
       const score = 0.6 * fuzzyCoverage(index, query, s) + 0.4 * chunkCov + (wantsNumber && /\d/.test(s) ? 0.15 : 0);
       if (score > best.score) best = { s, n: i + 1, score };
     }

@@ -1,0 +1,22 @@
+{
+  "train": {
+    "rows": 6490,
+    "raw": 5743,
+    "ids": 6490,
+    "docs": 5743
+  },
+  "validation": {
+    "rows": 812,
+    "raw": 778,
+    "ids": 812,
+    "docs": 778
+  },
+  "total": 6512,
+  "held": 778,
+  "overlap": 9,
+  "excluded": 800,
+  "articles": 672,
+  "pool": 5712,
+  "available": 672,
+  "shared": 0
+}

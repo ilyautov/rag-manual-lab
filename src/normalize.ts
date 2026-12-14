@@ -43,3 +43,17 @@ export function flat(text: string): string {
 export function estimateTokens(text: string): number {
   return Math.ceil(text.length / 4);
 }
+
+/** Совпадение целой фразы. У чисел дополнительно проверяем знак и десятичную часть. */
+export function containsFact(text: string, fact: string) {
+  const source = flat(text), needle = flat(fact).trim();
+  if (!needle) return false;
+  for (let i = source.indexOf(needle); i !== -1; i = source.indexOf(needle, i + 1)) {
+    const left = source.slice(0, i), right = source.slice(i + needle.length);
+    if (/[\p{L}\p{N}]$/u.test(left) || /^[\p{L}\p{N}%]/u.test(right)) continue;
+    if (/^\d/u.test(needle) && /(?:[+−-]\s*|\d[., ])$/u.test(left)) continue;
+    if (/\d$/u.test(needle) && /^[., ]\d/u.test(right)) continue;
+    return true;
+  }
+  return false;
+}

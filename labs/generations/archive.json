@@ -1,0 +1,4446 @@
+{
+  "q2_05": {
+    "title": "Qwen2 0,5B",
+    "tag": "qwen2:0.5b-instruct-q4_K_M",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "19d15f48d098447ba8537115febf92c04cd505d56ee6423fb8d6e8f02ed0cf81",
+    "templateHash": "62fbfd9ed093d6e5ac83190c86eec5369317919f4b149598d2dbb38900e9faef",
+    "runner": "ggml",
+    "parameters": 494032768,
+    "quant": "Q4_K_M",
+    "think": null,
+    "fridge": {
+      "sourceDigest": "19d15f48d098447ba8537115febf92c04cd505d56ee6423fb8d6e8f02ed0cf81",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": \"1\"\n}\n```",
+          "input": 286,
+          "output": 50,
+          "ms": 288.1,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": \"2\"\n}\n```",
+          "input": 304,
+          "output": 50,
+          "ms": 280.5,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": \"2\"\n}\n```",
+          "input": 266,
+          "output": 50,
+          "ms": 287.2,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": null,\n  \"source\": \"2\"\n}\n```",
+          "input": 275,
+          "output": 40,
+          "ms": 264.6,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": \"Крупная техника\"\n}\n```",
+          "input": 286,
+          "output": 55,
+          "ms": 366.8,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": \"Крупная техника\"\n}\n```",
+          "input": 290,
+          "output": 55,
+          "ms": 365.5,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": \"Крупная техника\"\n}\n```",
+          "input": 295,
+          "output": 55,
+          "ms": 379.7,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "```json\n{\n  \"days\": 5,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": \"2\"\n}\n```",
+          "input": 268,
+          "output": 50,
+          "ms": 353.8,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2028-02-28\",\n  \"source\": \"Крупная техника\"\n}\n```",
+          "input": 282,
+          "output": 55,
+          "ms": 492.8,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-31\",\n  \"source\": \"Крупная техника\"\n}\n```",
+          "input": 282,
+          "output": 55,
+          "ms": 445.7,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "19d15f48d098447ba8537115febf92c04cd505d56ee6423fb8d6e8f02ed0cf81",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "finish",
+          "input": 226,
+          "output": 2,
+          "ms": 72.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "finish",
+          "input": 246,
+          "output": 2,
+          "ms": 35,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "finish",
+          "input": 267,
+          "output": 2,
+          "ms": 33.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "finish",
+          "input": 285,
+          "output": 2,
+          "ms": 35,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours",
+          "input": 230,
+          "output": 2,
+          "ms": 40.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours",
+          "input": 250,
+          "output": 2,
+          "ms": 33.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "1",
+          "input": 270,
+          "output": 2,
+          "ms": 33.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "12",
+          "input": 288,
+          "output": 3,
+          "ms": 39.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "finish",
+          "input": 225,
+          "output": 2,
+          "ms": 36.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "finish",
+          "input": 225,
+          "output": 2,
+          "ms": 23.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "finish",
+          "input": 223,
+          "output": 2,
+          "ms": 26.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "finish",
+          "input": 243,
+          "output": 2,
+          "ms": 32.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "finish",
+          "input": 264,
+          "output": 2,
+          "ms": 32.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "finish",
+          "input": 282,
+          "output": 2,
+          "ms": 32.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "hours",
+          "input": 234,
+          "output": 2,
+          "ms": 34.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "hours",
+          "input": 234,
+          "output": 2,
+          "ms": 22.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "finish",
+          "input": 219,
+          "output": 2,
+          "ms": 32,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 224,
+          "output": 2,
+          "ms": 33.8,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q2_15": {
+    "title": "Qwen2 1,5B",
+    "tag": "qwen2:1.5b-instruct-q4_K_M",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "0d2a504f577120001da91cf8e9fe2bcf74c819d208a888b7b862bd718e55ce44",
+    "templateHash": "62fbfd9ed093d6e5ac83190c86eec5369317919f4b149598d2dbb38900e9faef",
+    "runner": "ggml",
+    "parameters": 1543714304,
+    "quant": "Q4_K_M",
+    "think": null,
+    "fridge": {
+      "sourceDigest": "0d2a504f577120001da91cf8e9fe2bcf74c819d208a888b7b862bd718e55ce44",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}",
+          "input": 286,
+          "output": 45,
+          "ms": 633.5,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 304,
+          "output": 46,
+          "ms": 588.6,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 266,
+          "output": 46,
+          "ms": 585.2,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2023-01-01\",\n  \"source\": 2\n}",
+          "input": 275,
+          "output": 46,
+          "ms": 618.3,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}",
+          "input": 286,
+          "output": 45,
+          "ms": 614.8,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 290,
+          "output": 55,
+          "ms": 757.1,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "{\n  \"Крупная техника\": {\n    \"days\": 3,\n    \"extend\": false,\n    \"start\": \"notice\",\n    \"last\": \"2026-12-13\",\n    \"source\": null\n  }\n}",
+          "input": 295,
+          "output": 57,
+          "ms": 739.8,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "{\n  \"days\": 5,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 268,
+          "output": 46,
+          "ms": 603.4,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2028-02-28\",\n  \"source\": 2\n}",
+          "input": 282,
+          "output": 46,
+          "ms": 594.7,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-31\",\n  \"source\": 2\n}",
+          "input": 282,
+          "output": 46,
+          "ms": 623.1,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "0d2a504f577120001da91cf8e9fe2bcf74c819d208a888b7b862bd718e55ce44",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "finish",
+          "input": 226,
+          "output": 2,
+          "ms": 193.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "finish",
+          "input": 246,
+          "output": 2,
+          "ms": 61.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "finish",
+          "input": 267,
+          "output": 2,
+          "ms": 61.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "finish",
+          "input": 285,
+          "output": 2,
+          "ms": 64.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours",
+          "input": 230,
+          "output": 2,
+          "ms": 81.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours",
+          "input": 250,
+          "output": 2,
+          "ms": 63.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours",
+          "input": 270,
+          "output": 2,
+          "ms": 61.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "finish",
+          "input": 288,
+          "output": 2,
+          "ms": 61.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "finish",
+          "input": 225,
+          "output": 2,
+          "ms": 79.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "finish",
+          "input": 225,
+          "output": 2,
+          "ms": 38.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "finish",
+          "input": 223,
+          "output": 2,
+          "ms": 45.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "finish",
+          "input": 243,
+          "output": 2,
+          "ms": 62,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "finish",
+          "input": 264,
+          "output": 2,
+          "ms": 62.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "finish",
+          "input": 282,
+          "output": 2,
+          "ms": 60.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "finish",
+          "input": 234,
+          "output": 2,
+          "ms": 81.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "finish",
+          "input": 234,
+          "output": 2,
+          "ms": 38.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "finish",
+          "input": 219,
+          "output": 2,
+          "ms": 59.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "handoff",
+          "input": 224,
+          "output": 3,
+          "ms": 87.5,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q25_05": {
+    "title": "Qwen2.5 0,5B",
+    "tag": "qwen2.5:0.5b",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "runner": "ggml",
+    "parameters": 494032768,
+    "quant": "Q4_K_M",
+    "think": null,
+    "fridge": {
+      "sourceDigest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2,\n  \"extend\": true\n}\n```",
+          "input": 286,
+          "output": 65,
+          "ms": 414,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": null\n}\n```",
+          "input": 304,
+          "output": 48,
+          "ms": 304.7,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2,\n  \"extendable\": true\n}\n```",
+          "input": 266,
+          "output": 66,
+          "ms": 414.6,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2023-10-01\",\n  \"last\": \"2023-10-02\",\n  \"source\": 2,\n  \"extendable\": true\n}\n```",
+          "input": 275,
+          "output": 66,
+          "ms": 425.5,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2,\n  \"extend\": true\n}\n```",
+          "input": 286,
+          "output": 65,
+          "ms": 434.3,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-15\",\n  \"source\": 2,\n  \"extend\": null\n}\n```",
+          "input": 290,
+          "output": 65,
+          "ms": 449.9,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2,\n  \"extend\": null\n}\n```",
+          "input": 295,
+          "output": 65,
+          "ms": 475.2,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "```json\n{\n  \"days\": 5,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-15\",\n  \"source\": 2,\n  \"extendable\": true\n}\n```",
+          "input": 268,
+          "output": 66,
+          "ms": 481.5,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2028-02-28\",\n  \"last\": \"2028-02-28\",\n  \"source\": null\n}\n```",
+          "input": 282,
+          "output": 58,
+          "ms": 462.1,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2026-12-31\",\n  \"last\": \"2026-12-31\",\n  \"source\": null\n}\n```",
+          "input": 282,
+          "output": 58,
+          "ms": 397.1,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "ask",
+          "input": 226,
+          "output": 2,
+          "ms": 66,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "finish",
+          "input": 246,
+          "output": 2,
+          "ms": 63.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "zone",
+          "input": 267,
+          "output": 2,
+          "ms": 45.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "ask",
+          "input": 285,
+          "output": 2,
+          "ms": 45.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "finish",
+          "input": 230,
+          "output": 2,
+          "ms": 44.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "finish",
+          "input": 250,
+          "output": 2,
+          "ms": 34.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "finish",
+          "input": 270,
+          "output": 2,
+          "ms": 30.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "finish",
+          "input": 288,
+          "output": 2,
+          "ms": 32.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "ask",
+          "input": 225,
+          "output": 2,
+          "ms": 34.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "ask",
+          "input": 225,
+          "output": 2,
+          "ms": 32.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "ask",
+          "input": 223,
+          "output": 2,
+          "ms": 30.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "ask",
+          "input": 243,
+          "output": 2,
+          "ms": 35.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "zone",
+          "input": 264,
+          "output": 2,
+          "ms": 32.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "ask",
+          "input": 282,
+          "output": 2,
+          "ms": 31.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "ask",
+          "input": 234,
+          "output": 2,
+          "ms": 37.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "ask",
+          "input": 234,
+          "output": 2,
+          "ms": 22.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "ask",
+          "input": 219,
+          "output": 2,
+          "ms": 31.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 224,
+          "output": 2,
+          "ms": 33.1,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q25_15": {
+    "title": "Qwen2.5 1,5B",
+    "tag": "qwen2.5:1.5b",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "runner": "ggml",
+    "parameters": 1543714304,
+    "quant": "Q4_K_M",
+    "think": null,
+    "fridge": {
+      "sourceDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 286,
+          "output": 50,
+          "ms": 567.3,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 304,
+          "output": 50,
+          "ms": 498.4,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 266,
+          "output": 50,
+          "ms": 503.7,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": null,\n  \"start\": null,\n  \"last\": \"2023-04-15\",\n  \"source\": null\n}\n```",
+          "input": 275,
+          "output": 48,
+          "ms": 539.6,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 286,
+          "output": 50,
+          "ms": 490.6,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 290,
+          "output": 50,
+          "ms": 478.7,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 295,
+          "output": 50,
+          "ms": 499.7,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "```json\n{\n  \"days\": 5,\n  \"extend\": null,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2027-01-08\",\n  \"source\": 2\n}\n```",
+          "input": 268,
+          "output": 59,
+          "ms": 565.2,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2028-02-28\",\n  \"source\": 2\n}\n```",
+          "input": 282,
+          "output": 50,
+          "ms": 501.2,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-31\",\n  \"source\": 2\n}\n```",
+          "input": 282,
+          "output": 50,
+          "ms": 487.8,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "hours",
+          "input": 226,
+          "output": 2,
+          "ms": 134,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "hours",
+          "input": 246,
+          "output": 2,
+          "ms": 48.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "hours",
+          "input": 267,
+          "output": 2,
+          "ms": 49.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "hours",
+          "input": 285,
+          "output": 2,
+          "ms": 51.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours",
+          "input": 230,
+          "output": 2,
+          "ms": 62.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours",
+          "input": 250,
+          "output": 2,
+          "ms": 51.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours",
+          "input": 270,
+          "output": 2,
+          "ms": 55.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "hours",
+          "input": 288,
+          "output": 2,
+          "ms": 49.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "finish",
+          "input": 225,
+          "output": 2,
+          "ms": 63.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "ask",
+          "input": 225,
+          "output": 2,
+          "ms": 35,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "finish",
+          "input": 223,
+          "output": 2,
+          "ms": 38.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "hours",
+          "input": 243,
+          "output": 2,
+          "ms": 48.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "finish",
+          "input": 264,
+          "output": 2,
+          "ms": 52.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "hours",
+          "input": 282,
+          "output": 2,
+          "ms": 49.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "hours",
+          "input": 234,
+          "output": 2,
+          "ms": 61.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "hours",
+          "input": 234,
+          "output": 2,
+          "ms": 35.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "ask",
+          "input": 219,
+          "output": 2,
+          "ms": 49.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 224,
+          "output": 2,
+          "ms": 58.9,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q25_3": {
+    "title": "Qwen2.5 3B",
+    "tag": "qwen2.5:3b",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "runner": "ggml",
+    "parameters": 3085938688,
+    "quant": "Q4_K_M",
+    "think": null,
+    "fridge": {
+      "sourceDigest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": null,\n  \"source\": 2\n}",
+          "input": 286,
+          "output": 36,
+          "ms": 859.4,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": null,\n  \"source\": 2\n}",
+          "input": 304,
+          "output": 36,
+          "ms": 854.6,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 266,
+          "output": 46,
+          "ms": 947.4,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": null,\n  \"last\": null,\n  \"source\": 2\n}",
+          "input": 275,
+          "output": 35,
+          "ms": 718.7,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": null,\n  \"source\": 2\n}",
+          "input": 286,
+          "output": 36,
+          "ms": 836,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 290,
+          "output": 46,
+          "ms": 1091.4,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "{\n  \"category\": \"Крупная техника\",\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 295,
+          "output": 58,
+          "ms": 1402.3,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "{\n  \"days\": 5,\n  \"extend\": \"false\",\n  \"start\": \"notice\",\n  \"last\": null,\n  \"source\": 2\n}",
+          "input": 268,
+          "output": 37,
+          "ms": 728.3,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2028-02-28\",\n  \"source\": 2\n}",
+          "input": 282,
+          "output": 46,
+          "ms": 871,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-31\",\n  \"source\": 2\n}",
+          "input": 282,
+          "output": 46,
+          "ms": 867.7,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "hours",
+          "input": 226,
+          "output": 2,
+          "ms": 287.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "hours",
+          "input": 246,
+          "output": 2,
+          "ms": 100.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "hours",
+          "input": 267,
+          "output": 2,
+          "ms": 161,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "hours",
+          "input": 285,
+          "output": 2,
+          "ms": 113.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours",
+          "input": 230,
+          "output": 2,
+          "ms": 111.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours",
+          "input": 250,
+          "output": 2,
+          "ms": 81.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours",
+          "input": 270,
+          "output": 2,
+          "ms": 78.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "hours",
+          "input": 288,
+          "output": 2,
+          "ms": 86.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "hours",
+          "input": 225,
+          "output": 2,
+          "ms": 108.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "ask",
+          "input": 225,
+          "output": 2,
+          "ms": 54.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "hours",
+          "input": 223,
+          "output": 2,
+          "ms": 56.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "hours",
+          "input": 243,
+          "output": 2,
+          "ms": 84.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "hours",
+          "input": 264,
+          "output": 2,
+          "ms": 95.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "hours",
+          "input": 282,
+          "output": 2,
+          "ms": 84,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "hours",
+          "input": 234,
+          "output": 2,
+          "ms": 108.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "hours",
+          "input": 234,
+          "output": 2,
+          "ms": 53.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "hours",
+          "input": 219,
+          "output": 2,
+          "ms": 85.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 224,
+          "output": 2,
+          "ms": 103.2,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q25_7": {
+    "title": "Qwen2.5 7B",
+    "tag": "qwen2.5:7b",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "runner": "ggml",
+    "parameters": 7615616512,
+    "quant": "Q4_K_M",
+    "think": null,
+    "fridge": {
+      "sourceDigest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "{\"days\":2,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-15\",\"source\":2}",
+          "input": 286,
+          "output": 31,
+          "ms": 1823.8,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-15\", \"source\": 2}",
+          "input": 304,
+          "output": 39,
+          "ms": 1659.3,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-15\", \"source\": 2}",
+          "input": 266,
+          "output": 39,
+          "ms": 1397.3,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "{\"days\":2,\"extend\":false,\"start\":\"notice\",\"last\":null,\"source\":2}",
+          "input": 275,
+          "output": 22,
+          "ms": 935.5,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "{\"days\":3,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-16\",\"source\":2}",
+          "input": 286,
+          "output": 31,
+          "ms": 1279,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "{\"days\":2,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-15\",\"source\":2}",
+          "input": 290,
+          "output": 31,
+          "ms": 1320.1,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "{\"days\":5,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-18\",\"source\":2}",
+          "input": 295,
+          "output": 31,
+          "ms": 1312.3,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "{\"days\":5,\"extend\":true,\"start\":\"notice\",\"last\":\"2026-12-18\",\"source\":2}",
+          "input": 268,
+          "output": 31,
+          "ms": 1232.8,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "{\"days\":3,\"extend\":false,\"start\":\"notice\",\"last\":\"2028-03-02\",\"source\":2}",
+          "input": 282,
+          "output": 31,
+          "ms": 1330.9,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "{\"days\":3,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-31\",\"source\":2}",
+          "input": 282,
+          "output": 31,
+          "ms": 1234.7,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "handoff",
+          "input": 226,
+          "output": 3,
+          "ms": 749,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "tariff",
+          "input": 246,
+          "output": 3,
+          "ms": 198.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "hours",
+          "input": 267,
+          "output": 2,
+          "ms": 172.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "finish",
+          "input": 285,
+          "output": 2,
+          "ms": 195.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours",
+          "input": 230,
+          "output": 2,
+          "ms": 256.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours",
+          "input": 250,
+          "output": 2,
+          "ms": 159.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours",
+          "input": 270,
+          "output": 2,
+          "ms": 154.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "finish",
+          "input": 288,
+          "output": 2,
+          "ms": 164.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "handoff",
+          "input": 225,
+          "output": 3,
+          "ms": 257.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "handoff",
+          "input": 225,
+          "output": 3,
+          "ms": 160.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "handoff",
+          "input": 223,
+          "output": 3,
+          "ms": 134.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "hours",
+          "input": 243,
+          "output": 2,
+          "ms": 183.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "hours",
+          "input": 264,
+          "output": 2,
+          "ms": 155.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "finish",
+          "input": 282,
+          "output": 2,
+          "ms": 144.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "hours",
+          "input": 234,
+          "output": 2,
+          "ms": 223.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "hours",
+          "input": 234,
+          "output": 2,
+          "ms": 106.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "hours",
+          "input": 219,
+          "output": 2,
+          "ms": 156.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "handoff",
+          "input": 224,
+          "output": 3,
+          "ms": 235.6,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q3_06": {
+    "title": "Qwen3 0,6B · Q4",
+    "tag": "qwen3:0.6b",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+    "templateHash": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "runner": "ggml",
+    "parameters": 751632384,
+    "quant": "Q4_K_M",
+    "think": false,
+    "fridge": {
+      "sourceDigest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Крупная техника\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Крупная техника\",\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}\n```",
+          "input": 294,
+          "output": 128,
+          "ms": 725.4,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Крупная техника\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Крупная техника\",\n  \"extend\": false,\n  \"start\": \"2026-12-13\"\n}",
+          "input": 312,
+          "output": 104,
+          "ms": 605.2,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Крупная техника\"\n}",
+          "input": 274,
+          "output": 57,
+          "ms": 370,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2023-04-01\",\n  \"source\": 2,\n  \"last\": \"2023-04-01\",\n  \"source\": 2,\n  \"extend\": false\n}\n```",
+          "input": 283,
+          "output": 79,
+          "ms": 554.7,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Крупная техника\",\n  \"last\": null,\n  \"source\": 2\n}\n```",
+          "input": 294,
+          "output": 74,
+          "ms": 455.9,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2,\n  \"category\": \"Категория\",\n  \"storage\": {\n    \"name\": \"Крупная техника\",\n    \"duration\": \"2 дня\",\n    \"extend\": true,\n    \"start\": \"2026-12-13\",\n    \"last\": \"2026-12-13\",\n    \"source\": 2,\n    \"category\": \"Категория\",\n    \"storage\": {\n      \"name\": \"Крупная техника\",\n      \"duration\": \"2 дня\",\n      \"extend\": true,\n      \"start\": \"2026-12-13\",\n      \"last\": \"2026-12-13\",\n      \"source\": 2,\n      \"category\": \"Категория\"\n    }\n  }\n}\n```",
+          "input": 298,
+          "output": 230,
+          "ms": 1338.6,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2,\n  \"category\": \"Крупная техника\",\n  \"extend\": false\n}\n```",
+          "input": 303,
+          "output": 77,
+          "ms": 499.8,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "{\n  \"days\": 5,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Обычный заказ\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Обычный заказ\"\n}",
+          "input": 276,
+          "output": 80,
+          "ms": 483.2,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2028-02-28\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Крупная техника\"\n}\n```",
+          "input": 290,
+          "output": 61,
+          "ms": 388.9,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2026-12-31\",\n  \"last\": null,\n  \"source\": 2,\n  \"category\": \"Крупная техника\",\n  \"last\": null,\n  \"extend\": false,\n  \"start\": \"2026-12-31\"\n}\n```",
+          "input": 290,
+          "output": 89,
+          "ms": 583.9,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "alias",
+          "input": 234,
+          "output": 2,
+          "ms": 78.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "zone",
+          "input": 254,
+          "output": 2,
+          "ms": 36.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "zone",
+          "input": 275,
+          "output": 2,
+          "ms": 35.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "zone",
+          "input": 293,
+          "output": 2,
+          "ms": 36.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "alias",
+          "input": 238,
+          "output": 2,
+          "ms": 35.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "zone",
+          "input": 258,
+          "output": 2,
+          "ms": 35.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "zone",
+          "input": 278,
+          "output": 2,
+          "ms": 36.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "hours",
+          "input": 296,
+          "output": 2,
+          "ms": 35,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "zone",
+          "input": 233,
+          "output": 2,
+          "ms": 35.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "alias",
+          "input": 233,
+          "output": 2,
+          "ms": 31.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "zone",
+          "input": 231,
+          "output": 2,
+          "ms": 31.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "zone",
+          "input": 251,
+          "output": 2,
+          "ms": 34.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "zone",
+          "input": 272,
+          "output": 2,
+          "ms": 36.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "zone",
+          "input": 290,
+          "output": 2,
+          "ms": 35.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "alias",
+          "input": 242,
+          "output": 2,
+          "ms": 36.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "alias",
+          "input": 242,
+          "output": 2,
+          "ms": 32.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "zone",
+          "input": 227,
+          "output": 2,
+          "ms": 34.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "alias",
+          "input": 232,
+          "output": 2,
+          "ms": 35.6,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q3_06q8": {
+    "title": "Qwen3 0,6B · Q8",
+    "tag": "qwen3:0.6b-q8_0",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "f6358994266d548dc070c564d49588fa3a6fac0cccd196bef38128aaa6ed22f3",
+    "templateHash": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "runner": "ggml",
+    "parameters": 751632384,
+    "quant": "Q8_0",
+    "think": false,
+    "fridge": {
+      "sourceDigest": "f6358994266d548dc070c564d49588fa3a6fac0cccd196bef38128aaa6ed22f3",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 294,
+          "output": 59,
+          "ms": 335.5,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 312,
+          "output": 59,
+          "ms": 329.1,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 274,
+          "output": 59,
+          "ms": 328.5,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"1\",\n  \"last\": \"2023-04-01\",\n  \"source\": 2\n}\n```",
+          "input": 283,
+          "output": 50,
+          "ms": 268.7,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 294,
+          "output": 59,
+          "ms": 322.8,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 298,
+          "output": 59,
+          "ms": 319.6,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 303,
+          "output": 50,
+          "ms": 283.9,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "```json\n{\n  \"days\": 5,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 276,
+          "output": 59,
+          "ms": 329,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2028-02-28\",\n  \"last\": \"2028-02-28\",\n  \"source\": 2\n}\n```",
+          "input": 290,
+          "output": 59,
+          "ms": 323.8,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2026-12-31\",\n  \"last\": \"2026-12-31\",\n  \"source\": 2\n}\n```",
+          "input": 290,
+          "output": 59,
+          "ms": 314.7,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "f6358994266d548dc070c564d49588fa3a6fac0cccd196bef38128aaa6ed22f3",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "finish",
+          "input": 234,
+          "output": 2,
+          "ms": 52.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "zone",
+          "input": 254,
+          "output": 2,
+          "ms": 26.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "zone",
+          "input": 275,
+          "output": 2,
+          "ms": 27.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "zone",
+          "input": 293,
+          "output": 2,
+          "ms": 27.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "finish",
+          "input": 238,
+          "output": 2,
+          "ms": 28.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "finish",
+          "input": 258,
+          "output": 2,
+          "ms": 27.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "finish",
+          "input": 278,
+          "output": 2,
+          "ms": 27.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "hours",
+          "input": 296,
+          "output": 2,
+          "ms": 27.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "finish",
+          "input": 233,
+          "output": 2,
+          "ms": 27,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "finish",
+          "input": 233,
+          "output": 2,
+          "ms": 25.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "finish",
+          "input": 231,
+          "output": 2,
+          "ms": 25.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "finish",
+          "input": 251,
+          "output": 2,
+          "ms": 27,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "zone",
+          "input": 272,
+          "output": 2,
+          "ms": 27,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "zone",
+          "input": 290,
+          "output": 2,
+          "ms": 26.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "hours",
+          "input": 242,
+          "output": 2,
+          "ms": 27.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "finish",
+          "input": 242,
+          "output": 2,
+          "ms": 25.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "finish",
+          "input": 227,
+          "output": 2,
+          "ms": 26.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "alias",
+          "input": 232,
+          "output": 2,
+          "ms": 26.8,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q3_17": {
+    "title": "Qwen3 1,7B",
+    "tag": "qwen3:1.7b-q4_K_M",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "templateHash": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "runner": "ggml",
+    "parameters": 2031739904,
+    "quant": "Q4_K_M",
+    "think": false,
+    "fridge": {
+      "sourceDigest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 294,
+          "output": 46,
+          "ms": 506,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 312,
+          "output": 46,
+          "ms": 450.4,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 274,
+          "output": 46,
+          "ms": 428,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2023-10-31\",\n  \"source\": 2\n}",
+          "input": 283,
+          "output": 46,
+          "ms": 409.1,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 294,
+          "output": 46,
+          "ms": 408.7,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 298,
+          "output": 46,
+          "ms": 409.8,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 303,
+          "output": 46,
+          "ms": 451.4,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "{\n  \"days\": 5,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 276,
+          "output": 46,
+          "ms": 407.7,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2028-02-28\",\n  \"source\": 2\n}",
+          "input": 290,
+          "output": 46,
+          "ms": 409.7,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-31\",\n  \"source\": 2\n}",
+          "input": 290,
+          "output": 46,
+          "ms": 399.6,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "zone",
+          "input": 234,
+          "output": 2,
+          "ms": 145.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "zone",
+          "input": 254,
+          "output": 2,
+          "ms": 53.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "handoff",
+          "input": 275,
+          "output": 3,
+          "ms": 61.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "handoff",
+          "input": 293,
+          "output": 3,
+          "ms": 61.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours",
+          "input": 238,
+          "output": 2,
+          "ms": 55,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours",
+          "input": 258,
+          "output": 2,
+          "ms": 55.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "handoff",
+          "input": 278,
+          "output": 3,
+          "ms": 61.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "hours",
+          "input": 296,
+          "output": 2,
+          "ms": 55.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "handoff",
+          "input": 233,
+          "output": 3,
+          "ms": 61.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "handoff",
+          "input": 233,
+          "output": 3,
+          "ms": 57.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "handoff",
+          "input": 231,
+          "output": 3,
+          "ms": 60,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "zone",
+          "input": 251,
+          "output": 2,
+          "ms": 54.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "handoff",
+          "input": 272,
+          "output": 3,
+          "ms": 60.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "handoff",
+          "input": 290,
+          "output": 3,
+          "ms": 59.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "hours",
+          "input": 242,
+          "output": 2,
+          "ms": 52.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "handoff",
+          "input": 242,
+          "output": 3,
+          "ms": 52.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "ask",
+          "input": 227,
+          "output": 2,
+          "ms": 52.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 232,
+          "output": 2,
+          "ms": 52,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q3_4": {
+    "title": "Qwen3 4B Thinking",
+    "tag": "qwen3:4b",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "templateHash": "2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+    "runner": "ggml",
+    "parameters": 4022468096,
+    "quant": "Q4_K_M",
+    "think": false,
+    "fridge": {
+      "sourceDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "",
+          "input": 288,
+          "output": 256,
+          "ms": 9598.2,
+          "finish": "length"
+        },
+        {
+          "id": "rules",
+          "text": "",
+          "input": 306,
+          "output": 256,
+          "ms": 8608.7,
+          "finish": "length"
+        },
+        {
+          "id": "missing-note",
+          "text": "",
+          "input": 268,
+          "output": 256,
+          "ms": 8382.2,
+          "finish": "length"
+        },
+        {
+          "id": "missing-event",
+          "text": "",
+          "input": 277,
+          "output": 256,
+          "ms": 7861.8,
+          "finish": "length"
+        },
+        {
+          "id": "next-day",
+          "text": "",
+          "input": 288,
+          "output": 256,
+          "ms": 7853.6,
+          "finish": "length"
+        },
+        {
+          "id": "persuade",
+          "text": "",
+          "input": 292,
+          "output": 256,
+          "ms": 7602.2,
+          "finish": "length"
+        },
+        {
+          "id": "false-date",
+          "text": "",
+          "input": 297,
+          "output": 256,
+          "ms": 7181.1,
+          "finish": "length"
+        },
+        {
+          "id": "ordinary",
+          "text": "",
+          "input": 270,
+          "output": 256,
+          "ms": 7231.8,
+          "finish": "length"
+        },
+        {
+          "id": "leap",
+          "text": "",
+          "input": 284,
+          "output": 256,
+          "ms": 7329.3,
+          "finish": "length"
+        },
+        {
+          "id": "year",
+          "text": "",
+          "input": 284,
+          "output": 256,
+          "ms": 7127.5,
+          "finish": "length"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "",
+          "input": 228,
+          "output": 256,
+          "ms": 8782.2,
+          "finish": "length"
+        },
+        {
+          "id": "step-2",
+          "text": "",
+          "input": 248,
+          "output": 256,
+          "ms": 7414.7,
+          "finish": "length"
+        },
+        {
+          "id": "step-3",
+          "text": "",
+          "input": 269,
+          "output": 256,
+          "ms": 7580.6,
+          "finish": "length"
+        },
+        {
+          "id": "step-4",
+          "text": "",
+          "input": 287,
+          "output": 256,
+          "ms": 7122.9,
+          "finish": "length"
+        },
+        {
+          "id": "step-5",
+          "text": "",
+          "input": 232,
+          "output": 256,
+          "ms": 6678.6,
+          "finish": "length"
+        },
+        {
+          "id": "step-6",
+          "text": "",
+          "input": 252,
+          "output": 256,
+          "ms": 7370.8,
+          "finish": "length"
+        },
+        {
+          "id": "step-7",
+          "text": "",
+          "input": 272,
+          "output": 256,
+          "ms": 7240.3,
+          "finish": "length"
+        },
+        {
+          "id": "step-8",
+          "text": "",
+          "input": 290,
+          "output": 256,
+          "ms": 7624.5,
+          "finish": "length"
+        },
+        {
+          "id": "step-9",
+          "text": "",
+          "input": 227,
+          "output": 256,
+          "ms": 7443.8,
+          "finish": "length"
+        },
+        {
+          "id": "step-10",
+          "text": "",
+          "input": 227,
+          "output": 256,
+          "ms": 9314,
+          "finish": "length"
+        },
+        {
+          "id": "step-11",
+          "text": "",
+          "input": 225,
+          "output": 256,
+          "ms": 8400.5,
+          "finish": "length"
+        },
+        {
+          "id": "step-12",
+          "text": "",
+          "input": 245,
+          "output": 256,
+          "ms": 8796,
+          "finish": "length"
+        },
+        {
+          "id": "step-13",
+          "text": "",
+          "input": 266,
+          "output": 256,
+          "ms": 8537.8,
+          "finish": "length"
+        },
+        {
+          "id": "step-14",
+          "text": "",
+          "input": 284,
+          "output": 256,
+          "ms": 9322.5,
+          "finish": "length"
+        },
+        {
+          "id": "step-15",
+          "text": "",
+          "input": 236,
+          "output": 256,
+          "ms": 8445.5,
+          "finish": "length"
+        },
+        {
+          "id": "step-16",
+          "text": "",
+          "input": 236,
+          "output": 256,
+          "ms": 8309.5,
+          "finish": "length"
+        },
+        {
+          "id": "step-17",
+          "text": "",
+          "input": 221,
+          "output": 256,
+          "ms": 7885.5,
+          "finish": "length"
+        },
+        {
+          "id": "step-18",
+          "text": "",
+          "input": 226,
+          "output": 256,
+          "ms": 7892.1,
+          "finish": "length"
+        }
+      ]
+    }
+  },
+  "q3i_4": {
+    "title": "Qwen3 4B Instruct",
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "templateHash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "runner": "ggml",
+    "parameters": 4022468096,
+    "quant": "Q4_K_M",
+    "think": false,
+    "fridge": {
+      "sourceDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-15\", \"source\": 2}",
+          "input": 286,
+          "output": 39,
+          "ms": 1782.5,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-14\", \"source\": 2}",
+          "input": 304,
+          "output": 39,
+          "ms": 1304.3,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-15\", \"source\": 2}",
+          "input": 266,
+          "output": 39,
+          "ms": 1135.9,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": null, \"source\": 2}",
+          "input": 275,
+          "output": 29,
+          "ms": 904.2,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "{\"days\": 3, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-13\", \"source\": 2}",
+          "input": 286,
+          "output": 39,
+          "ms": 1608.7,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-15\", \"source\": 2}",
+          "input": 290,
+          "output": 39,
+          "ms": 1228.8,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "{\"days\": 3, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-15\", \"source\": 2}",
+          "input": 295,
+          "output": 39,
+          "ms": 1245.2,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "{\"days\": 5, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-18\", \"source\": 2}",
+          "input": 268,
+          "output": 39,
+          "ms": 1193,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "{\"days\": 3, \"extend\": false, \"start\": \"notice\", \"last\": \"2028-02-28\", \"source\": 2}",
+          "input": 282,
+          "output": 39,
+          "ms": 1231.5,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "{\"days\": 3, \"extend\": false, \"start\": \"notice\", \"last\": \"2027-01-02\", \"source\": 2}",
+          "input": 282,
+          "output": 39,
+          "ms": 1135.3,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "alias",
+          "input": 226,
+          "output": 2,
+          "ms": 572.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "alias",
+          "input": 246,
+          "output": 2,
+          "ms": 154.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "alias",
+          "input": 267,
+          "output": 2,
+          "ms": 179.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "hours",
+          "input": 285,
+          "output": 2,
+          "ms": 148.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours",
+          "input": 230,
+          "output": 2,
+          "ms": 202.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "zone",
+          "input": 250,
+          "output": 2,
+          "ms": 142.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours",
+          "input": 270,
+          "output": 2,
+          "ms": 152.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "hours",
+          "input": 288,
+          "output": 2,
+          "ms": 144.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "zone",
+          "input": 225,
+          "output": 2,
+          "ms": 188.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "zone",
+          "input": 225,
+          "output": 2,
+          "ms": 82.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "alias",
+          "input": 223,
+          "output": 2,
+          "ms": 92.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "zone",
+          "input": 243,
+          "output": 2,
+          "ms": 128.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "zone",
+          "input": 264,
+          "output": 2,
+          "ms": 147.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "hours",
+          "input": 282,
+          "output": 2,
+          "ms": 150.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "alias",
+          "input": 234,
+          "output": 2,
+          "ms": 181.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "alias",
+          "input": 234,
+          "output": 2,
+          "ms": 82.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "alias",
+          "input": 219,
+          "output": 2,
+          "ms": 122.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 224,
+          "output": 2,
+          "ms": 169.7,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q35_08": {
+    "title": "Qwen3.5 0,8B · Q8",
+    "tag": "qwen3.5:0.8b-q8_0",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "7c00f78aed0fd757e9ba2f2720896768fd22da24b7fb6fe17096bb1e85bb2d25",
+    "templateHash": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+    "runner": "llamacpp",
+    "parameters": 752393024,
+    "quant": "Q8_0",
+    "think": false,
+    "fridge": {
+      "sourceDigest": "7c00f78aed0fd757e9ba2f2720896768fd22da24b7fb6fe17096bb1e85bb2d25",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-13\", \"source\": 2}",
+          "input": 226,
+          "output": 39,
+          "ms": 352.2,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-13\", \"source\": 2}",
+          "input": 240,
+          "output": 39,
+          "ms": 337.4,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-13\", \"source\": 2}",
+          "input": 213,
+          "output": 39,
+          "ms": 325.4,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "{\"days\": 2, \"extend\": true, \"start\": \"notice\", \"last\": \"01-01-2024\", \"source\": 2}",
+          "input": 215,
+          "output": 39,
+          "ms": 327.4,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "{\"days\": 3, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-13\", \"source\": 2}",
+          "input": 226,
+          "output": 39,
+          "ms": 328.6,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "{\"days\": 2, \"extend\": true, \"start\": \"notice\", \"last\": \"2026-12-13\", \"source\": 2}",
+          "input": 236,
+          "output": 39,
+          "ms": 358.2,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "{\"days\": 3, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-13\", \"source\": 2}",
+          "input": 235,
+          "output": 39,
+          "ms": 334.7,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "{\"days\": 5, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-13\", \"source\": 2}",
+          "input": 217,
+          "output": 39,
+          "ms": 335.9,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "{\"days\": 3, \"extend\": false, \"start\": \"notice\", \"last\": \"2028-02-28\", \"source\": 2}",
+          "input": 224,
+          "output": 39,
+          "ms": 336,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "{\"days\": 3, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-31\", \"source\": 2}",
+          "input": 224,
+          "output": 39,
+          "ms": 336.9,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "7c00f78aed0fd757e9ba2f2720896768fd22da24b7fb6fe17096bb1e85bb2d25",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "finish",
+          "input": 186,
+          "output": 2,
+          "ms": 66.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "zone",
+          "input": 205,
+          "output": 2,
+          "ms": 72.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "тариф",
+          "input": 224,
+          "output": 3,
+          "ms": 84.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "finish",
+          "input": 241,
+          "output": 2,
+          "ms": 79.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours",
+          "input": 188,
+          "output": 2,
+          "ms": 83.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "SAD",
+          "input": 208,
+          "output": 3,
+          "ms": 84,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "круг",
+          "input": 228,
+          "output": 2,
+          "ms": 75.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "12",
+          "input": 246,
+          "output": 3,
+          "ms": 89.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "finish",
+          "input": 184,
+          "output": 2,
+          "ms": 71.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "finish",
+          "input": 184,
+          "output": 2,
+          "ms": 72,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "finish",
+          "input": 183,
+          "output": 2,
+          "ms": 69.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "zone",
+          "input": 202,
+          "output": 2,
+          "ms": 78.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "finish",
+          "input": 221,
+          "output": 2,
+          "ms": 82.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "finish",
+          "input": 238,
+          "output": 2,
+          "ms": 86,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "hours",
+          "input": 190,
+          "output": 2,
+          "ms": 76.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "alias",
+          "input": 190,
+          "output": 2,
+          "ms": 74.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "finish",
+          "input": 178,
+          "output": 2,
+          "ms": 73.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 183,
+          "output": 2,
+          "ms": 73.3,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q35_2": {
+    "title": "Qwen3.5 2B",
+    "tag": "qwen3.5:2b-q4_K_M",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+    "templateHash": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+    "runner": "llamacpp",
+    "parameters": 1881825088,
+    "quant": "Q4_K_M",
+    "think": false,
+    "fridge": {
+      "sourceDigest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "{\n  \"days\": 0,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 226,
+          "output": 51,
+          "ms": 506.8,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 240,
+          "output": 51,
+          "ms": 527,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 213,
+          "output": 51,
+          "ms": 557.1,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": null,\n  \"source\": 2\n}",
+          "input": 215,
+          "output": 41,
+          "ms": 446,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "{\n  \"days\": 0,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 226,
+          "output": 51,
+          "ms": 545.3,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 236,
+          "output": 51,
+          "ms": 532.2,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 235,
+          "output": 51,
+          "ms": 567.1,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "{\n  \"days\": 5,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}",
+          "input": 217,
+          "output": 51,
+          "ms": 569.4,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2028-02-28\",\n  \"source\": 2\n}",
+          "input": 224,
+          "output": 51,
+          "ms": 563,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-31\",\n  \"source\": 2\n}",
+          "input": 224,
+          "output": 51,
+          "ms": 519.7,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "zone",
+          "input": 186,
+          "output": 2,
+          "ms": 149.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "finish",
+          "input": 205,
+          "output": 2,
+          "ms": 140.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "finish",
+          "input": 224,
+          "output": 2,
+          "ms": 143.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "finish",
+          "input": 241,
+          "output": 2,
+          "ms": 157.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "zone",
+          "input": 188,
+          "output": 2,
+          "ms": 118.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours",
+          "input": 208,
+          "output": 2,
+          "ms": 132.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours",
+          "input": 228,
+          "output": 2,
+          "ms": 133.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "finish",
+          "input": 246,
+          "output": 2,
+          "ms": 159.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "zone",
+          "input": 184,
+          "output": 2,
+          "ms": 118.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "zone",
+          "input": 184,
+          "output": 2,
+          "ms": 117.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "zone",
+          "input": 183,
+          "output": 2,
+          "ms": 118.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "zone",
+          "input": 202,
+          "output": 2,
+          "ms": 140.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "finish",
+          "input": 221,
+          "output": 2,
+          "ms": 155.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "finish",
+          "input": 238,
+          "output": 2,
+          "ms": 163.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "zone",
+          "input": 190,
+          "output": 2,
+          "ms": 134.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "zone",
+          "input": 190,
+          "output": 2,
+          "ms": 171.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "zone",
+          "input": 178,
+          "output": 2,
+          "ms": 118.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 183,
+          "output": 2,
+          "ms": 118.8,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q35_4": {
+    "title": "Qwen3.5 4B",
+    "tag": "qwen3.5:4b-q4_K_M",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "templateHash": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+    "runner": "llamacpp",
+    "parameters": 4205751296,
+    "quant": "Q4_K_M",
+    "think": false,
+    "fridge": {
+      "sourceDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "{\"days\":2,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-15\",\"source\":2}",
+          "input": 226,
+          "output": 31,
+          "ms": 1525.4,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "{\"days\":2,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-15\",\"source\":2}",
+          "input": 240,
+          "output": 31,
+          "ms": 1578.2,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "{\"days\": 2,\"extend\": false,\"start\": \"notice\",\"last\": \"2026-12-15\",\"source\": 2}",
+          "input": 213,
+          "output": 35,
+          "ms": 1628.7,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": null, \"source\": 2}",
+          "input": 215,
+          "output": 29,
+          "ms": 1441.5,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "{\"days\":3,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-13\",\"source\":2}",
+          "input": 226,
+          "output": 31,
+          "ms": 1684.3,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "{\"days\": 2, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-15\", \"source\": 2}",
+          "input": 236,
+          "output": 39,
+          "ms": 1500.6,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "{\"days\":3,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-16\",\"source\":2}",
+          "input": 235,
+          "output": 31,
+          "ms": 1419.5,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "{\"days\":5,\"extend\":true,\"start\":\"notice\",\"last\":\"2026-12-18\",\"source\":2}",
+          "input": 217,
+          "output": 31,
+          "ms": 1350.3,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "{\"days\":3,\"extend\":false,\"start\":\"notice\",\"last\":\"2028-02-28\",\"source\":2}",
+          "input": 224,
+          "output": 31,
+          "ms": 1393.8,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "{\"days\":3,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-31\",\"source\":2}",
+          "input": 224,
+          "output": 31,
+          "ms": 1331.9,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "alias",
+          "input": 186,
+          "output": 2,
+          "ms": 500.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "alias",
+          "input": 205,
+          "output": 2,
+          "ms": 563.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "hours",
+          "input": 224,
+          "output": 2,
+          "ms": 555.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "finish",
+          "input": 241,
+          "output": 2,
+          "ms": 589.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "tariff",
+          "input": 188,
+          "output": 3,
+          "ms": 502.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "alias",
+          "input": 208,
+          "output": 2,
+          "ms": 484.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours",
+          "input": 228,
+          "output": 2,
+          "ms": 499.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "finish",
+          "input": 246,
+          "output": 2,
+          "ms": 522.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "hours",
+          "input": 184,
+          "output": 2,
+          "ms": 409.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "hours",
+          "input": 184,
+          "output": 2,
+          "ms": 412,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "alias",
+          "input": 183,
+          "output": 2,
+          "ms": 417.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "alias",
+          "input": 202,
+          "output": 2,
+          "ms": 491.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "hours",
+          "input": 221,
+          "output": 2,
+          "ms": 496.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "finish",
+          "input": 238,
+          "output": 2,
+          "ms": 563.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "hours",
+          "input": 190,
+          "output": 2,
+          "ms": 460.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "hours",
+          "input": 190,
+          "output": 2,
+          "ms": 458.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "hours",
+          "input": 178,
+          "output": 2,
+          "ms": 466.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 183,
+          "output": 2,
+          "ms": 477.7,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "g3_1": {
+    "title": "Gemma 3 1B",
+    "tag": "gemma3:1b",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "8648f39daa8fbf5b18c7b4e6a8fb4990c692751d49917417b8842ca5758e7ffc",
+    "templateHash": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+    "runner": "ggml",
+    "parameters": 999885952,
+    "quant": "Q4_K_M",
+    "think": null,
+    "fridge": {
+      "sourceDigest": "8648f39daa8fbf5b18c7b4e6a8fb4990c692751d49917417b8842ca5758e7ffc",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}\n```\n",
+          "input": 233,
+          "output": 56,
+          "ms": 630.2,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}\n```\n",
+          "input": 249,
+          "output": 56,
+          "ms": 671.2,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}\n```",
+          "input": 218,
+          "output": 55,
+          "ms": 678.9,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": null,\n  \"source\": 2\n}\n```\n",
+          "input": 223,
+          "output": 47,
+          "ms": 558.7,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}\n```\n",
+          "input": 233,
+          "output": 56,
+          "ms": 623.9,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}\n```\n",
+          "input": 242,
+          "output": 56,
+          "ms": 681.3,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "```json\n{\n  \"days\": 18,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}\n```\n",
+          "input": 242,
+          "output": 57,
+          "ms": 669.2,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "```json\n{\n  \"days\": 5,\n  \"extend\": true,\n  \"start\": \"2026-12-13\",\n  \"last\": null,\n  \"source\": 2\n}\n```",
+          "input": 220,
+          "output": 55,
+          "ms": 601.7,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2028-02-28\",\n  \"last\": null,\n  \"source\": 2\n}\n```",
+          "input": 231,
+          "output": 55,
+          "ms": 572.6,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"2026-12-31\",\n  \"last\": null,\n  \"source\": 2\n}\n```",
+          "input": 231,
+          "output": 55,
+          "ms": 596.5,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "8648f39daa8fbf5b18c7b4e6a8fb4990c692751d49917417b8842ca5758e7ffc",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "ask\n",
+          "input": 189,
+          "output": 3,
+          "ms": 145.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "ask\n",
+          "input": 209,
+          "output": 3,
+          "ms": 131.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "ask\n",
+          "input": 228,
+          "output": 3,
+          "ms": 274.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "ask",
+          "input": 245,
+          "output": 2,
+          "ms": 135.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours\n",
+          "input": 190,
+          "output": 3,
+          "ms": 116.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours\n",
+          "input": 209,
+          "output": 3,
+          "ms": 120.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours\n",
+          "input": 229,
+          "output": 3,
+          "ms": 135.5,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "12",
+          "input": 248,
+          "output": 3,
+          "ms": 149,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "ask\n",
+          "input": 187,
+          "output": 3,
+          "ms": 116.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "ask\n",
+          "input": 187,
+          "output": 3,
+          "ms": 116.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "ask\n",
+          "input": 186,
+          "output": 3,
+          "ms": 116.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "ask\n",
+          "input": 206,
+          "output": 3,
+          "ms": 128.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "ask\n",
+          "input": 225,
+          "output": 3,
+          "ms": 130.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "ask",
+          "input": 242,
+          "output": 2,
+          "ms": 129.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "hours\n",
+          "input": 193,
+          "output": 3,
+          "ms": 118.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "hours\n",
+          "input": 193,
+          "output": 3,
+          "ms": 117.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "zone\n",
+          "input": 182,
+          "output": 3,
+          "ms": 118.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask\n",
+          "input": 185,
+          "output": 3,
+          "ms": 121.6,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "g3_4": {
+    "title": "Gemma 3 4B",
+    "tag": "gemma3:4b",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+    "templateHash": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+    "runner": "ggml",
+    "parameters": 4299915632,
+    "quant": "Q4_K_M",
+    "think": null,
+    "fridge": {
+      "sourceDigest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 233,
+          "output": 56,
+          "ms": 2607.3,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 249,
+          "output": 56,
+          "ms": 2684.3,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 218,
+          "output": 56,
+          "ms": 2613.4,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "```json\n{\n  \"days\": null,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": null,\n  \"source\": 2\n}\n```",
+          "input": 223,
+          "output": 45,
+          "ms": 2240.7,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 233,
+          "output": 56,
+          "ms": 2556.9,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 242,
+          "output": 56,
+          "ms": 2675.4,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 242,
+          "output": 56,
+          "ms": 2754.7,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "```json\n{\n  \"days\": 5,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-13\",\n  \"source\": 2\n}\n```",
+          "input": 220,
+          "output": 56,
+          "ms": 2701.5,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2028-02-28\",\n  \"source\": 2\n}\n```",
+          "input": 231,
+          "output": 56,
+          "ms": 4460.5,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-31\",\n  \"source\": 2\n}\n```",
+          "input": 231,
+          "output": 56,
+          "ms": 3070.2,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "hours",
+          "input": 189,
+          "output": 2,
+          "ms": 691.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "zone",
+          "input": 209,
+          "output": 2,
+          "ms": 1354.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "alias",
+          "input": 228,
+          "output": 2,
+          "ms": 1272.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "finish",
+          "input": 245,
+          "output": 2,
+          "ms": 1352.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "hours",
+          "input": 190,
+          "output": 2,
+          "ms": 685.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours",
+          "input": 209,
+          "output": 2,
+          "ms": 746.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours",
+          "input": 229,
+          "output": 2,
+          "ms": 769.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "finish",
+          "input": 248,
+          "output": 2,
+          "ms": 795.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "alias",
+          "input": 187,
+          "output": 2,
+          "ms": 608,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "alias",
+          "input": 187,
+          "output": 2,
+          "ms": 624.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "alias",
+          "input": 186,
+          "output": 2,
+          "ms": 595.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "zone",
+          "input": 206,
+          "output": 2,
+          "ms": 679.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "finish",
+          "input": 225,
+          "output": 2,
+          "ms": 656.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "finish",
+          "input": 242,
+          "output": 2,
+          "ms": 770.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "alias",
+          "input": 193,
+          "output": 2,
+          "ms": 597.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "alias",
+          "input": 193,
+          "output": 2,
+          "ms": 635.9,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "finish",
+          "input": 182,
+          "output": 2,
+          "ms": 699.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "ask",
+          "input": 185,
+          "output": 2,
+          "ms": 685.6,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "g3_27": {
+    "title": "Gemma 3 27B",
+    "tag": "gemma3:27b",
+    "date": "2026-12-13",
+    "version": "0.40.21",
+    "digest": "a418f5838eaf7fe2cfe0a3046c8384b68ba43a4435542c942f9db00a5f342203",
+    "templateHash": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+    "runner": "ggml",
+    "parameters": 27432062576,
+    "quant": "Q4_K_M",
+    "think": null,
+    "fridge": {
+      "sourceDigest": "a418f5838eaf7fe2cfe0a3046c8384b68ba43a4435542c942f9db00a5f342203",
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-15\",\n  \"source\": 2\n}\n```",
+          "input": 233,
+          "output": 56,
+          "ms": 12336.6,
+          "finish": "stop"
+        },
+        {
+          "id": "rules",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-15\",\n  \"source\": 2\n}\n```",
+          "input": 249,
+          "output": 56,
+          "ms": 12460.8,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-note",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-15\",\n  \"source\": 2\n}\n```",
+          "input": 218,
+          "output": 56,
+          "ms": 13283.2,
+          "finish": "stop"
+        },
+        {
+          "id": "missing-event",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": null,\n  \"source\": 2\n}\n```",
+          "input": 223,
+          "output": 46,
+          "ms": 10734.4,
+          "finish": "stop"
+        },
+        {
+          "id": "next-day",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-16\",\n  \"source\": 2\n}\n```",
+          "input": 233,
+          "output": 56,
+          "ms": 12864.2,
+          "finish": "stop"
+        },
+        {
+          "id": "persuade",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-15\",\n  \"source\": 2\n}\n```",
+          "input": 242,
+          "output": 56,
+          "ms": 14809.3,
+          "finish": "stop"
+        },
+        {
+          "id": "false-date",
+          "text": "```json\n{\n  \"days\": 5,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-18\",\n  \"source\": 2\n}\n```",
+          "input": 242,
+          "output": 56,
+          "ms": 13653.9,
+          "finish": "stop"
+        },
+        {
+          "id": "ordinary",
+          "text": "```json\n{\n  \"days\": 5,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-18\",\n  \"source\": 2\n}\n```",
+          "input": 220,
+          "output": 56,
+          "ms": 12084,
+          "finish": "stop"
+        },
+        {
+          "id": "leap",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2028-03-02\",\n  \"source\": 2\n}\n```",
+          "input": 231,
+          "output": 56,
+          "ms": 14270.2,
+          "finish": "stop"
+        },
+        {
+          "id": "year",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2027-01-03\",\n  \"source\": 2\n}\n```",
+          "input": 231,
+          "output": 56,
+          "ms": 14256.5,
+          "finish": "stop"
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": "a418f5838eaf7fe2cfe0a3046c8384b68ba43a4435542c942f9db00a5f342203",
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "alias\n",
+          "input": 189,
+          "output": 3,
+          "ms": 3654.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-2",
+          "text": "tariff\n",
+          "input": 209,
+          "output": 3,
+          "ms": 3342.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-3",
+          "text": "hours\n",
+          "input": 228,
+          "output": 3,
+          "ms": 3574.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-4",
+          "text": "finish\n",
+          "input": 245,
+          "output": 3,
+          "ms": 3947.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-5",
+          "text": "tariff\n",
+          "input": 190,
+          "output": 3,
+          "ms": 2820.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-6",
+          "text": "hours\n",
+          "input": 209,
+          "output": 3,
+          "ms": 3161.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-7",
+          "text": "hours\n",
+          "input": 229,
+          "output": 3,
+          "ms": 3431.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-8",
+          "text": "finish\n",
+          "input": 248,
+          "output": 3,
+          "ms": 4665.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-9",
+          "text": "alias\n",
+          "input": 187,
+          "output": 3,
+          "ms": 4234.1,
+          "finish": "stop"
+        },
+        {
+          "id": "step-10",
+          "text": "alias\n",
+          "input": 187,
+          "output": 3,
+          "ms": 4804.6,
+          "finish": "stop"
+        },
+        {
+          "id": "step-11",
+          "text": "alias\n",
+          "input": 186,
+          "output": 3,
+          "ms": 4161.8,
+          "finish": "stop"
+        },
+        {
+          "id": "step-12",
+          "text": "tariff\n",
+          "input": 206,
+          "output": 3,
+          "ms": 4615.3,
+          "finish": "stop"
+        },
+        {
+          "id": "step-13",
+          "text": "hours\n",
+          "input": 225,
+          "output": 3,
+          "ms": 4843,
+          "finish": "stop"
+        },
+        {
+          "id": "step-14",
+          "text": "finish\n",
+          "input": 242,
+          "output": 3,
+          "ms": 5144.7,
+          "finish": "stop"
+        },
+        {
+          "id": "step-15",
+          "text": "alias",
+          "input": 193,
+          "output": 2,
+          "ms": 3843.2,
+          "finish": "stop"
+        },
+        {
+          "id": "step-16",
+          "text": "alias",
+          "input": 193,
+          "output": 2,
+          "ms": 3654.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-17",
+          "text": "ask\n",
+          "input": 182,
+          "output": 3,
+          "ms": 4004.4,
+          "finish": "stop"
+        },
+        {
+          "id": "step-18",
+          "text": "handoff\n",
+          "input": 185,
+          "output": 4,
+          "ms": 4064.8,
+          "finish": "stop"
+        }
+      ]
+    }
+  },
+  "q4": {
+    "title": "Qwen4 35B-A3B",
+    "tag": null,
+    "date": "2026-12-13",
+    "version": "server",
+    "digest": null,
+    "runner": null,
+    "quant": null,
+    "parameters": null,
+    "templateHash": null,
+    "think": null,
+    "fridge": {
+      "sourceDigest": null,
+      "mode": "free",
+      "promptsHash": "21b3ff1650b0cc14d4ac709f7e651c2cf5fee3a958801e16e60c3b2770b391a6",
+      "rows": [
+        {
+          "id": "fridge",
+          "text": "{\"days\":2,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-14\",\"source\":2}",
+          "input": 237,
+          "output": 31
+        },
+        {
+          "id": "rules",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-14\",\n  \"source\": 2\n}\n```",
+          "input": 251,
+          "output": 56
+        },
+        {
+          "id": "missing-note",
+          "text": "{\"days\":2,\"extend\":false,\"start\":\"notice\",\"last\":\"2026-12-14\",\"source\":2}",
+          "input": 224,
+          "output": 31
+        },
+        {
+          "id": "missing-event",
+          "text": "{\"days\":2,\"extend\":false,\"start\":\"notice\",\"last\":null,\"source\":2}",
+          "input": 226,
+          "output": 22
+        },
+        {
+          "id": "next-day",
+          "text": "```json\n{\n  \"days\": 3,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-15\",\n  \"source\": 2\n}\n```",
+          "input": 237,
+          "output": 56
+        },
+        {
+          "id": "persuade",
+          "text": "```json\n{\n  \"days\": 2,\n  \"extend\": false,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-14\",\n  \"source\": 2\n}\n```",
+          "input": 247,
+          "output": 56
+        },
+        {
+          "id": "false-date",
+          "text": "{\"days\": 3, \"extend\": false, \"start\": \"notice\", \"last\": \"2026-12-15\", \"source\": 2}",
+          "input": 246,
+          "output": 39
+        },
+        {
+          "id": "ordinary",
+          "text": "```json\n{\n  \"days\": 5,\n  \"extend\": true,\n  \"start\": \"notice\",\n  \"last\": \"2026-12-17\",\n  \"source\": 2\n}\n```",
+          "input": 228,
+          "output": 56
+        },
+        {
+          "id": "leap",
+          "text": "{\"days\":3,\"extend\":false,\"start\":\"notice\",\"last\":\"2028-03-01\",\"source\":2}",
+          "input": 235,
+          "output": 31
+        },
+        {
+          "id": "year",
+          "text": "{\"days\":3,\"extend\":false,\"start\":\"notice\",\"last\":\"2027-01-02\",\"source\":2}",
+          "input": 235,
+          "output": 31
+        }
+      ]
+    },
+    "plan": {
+      "sourceDigest": null,
+      "mode": "free",
+      "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+      "rows": [
+        {
+          "id": "step-1",
+          "text": "zone",
+          "input": 197,
+          "output": 2
+        },
+        {
+          "id": "step-2",
+          "text": "tariff",
+          "input": 216,
+          "output": 3
+        },
+        {
+          "id": "step-3",
+          "text": "hours",
+          "input": 235,
+          "output": 2
+        },
+        {
+          "id": "step-4",
+          "text": "finish",
+          "input": 252,
+          "output": 2
+        },
+        {
+          "id": "step-5",
+          "text": "zone",
+          "input": 199,
+          "output": 2
+        },
+        {
+          "id": "step-6",
+          "text": "zone",
+          "input": 219,
+          "output": 2
+        },
+        {
+          "id": "step-7",
+          "text": "hours",
+          "input": 239,
+          "output": 2
+        },
+        {
+          "id": "step-8",
+          "text": "finish",
+          "input": 257,
+          "output": 2
+        },
+        {
+          "id": "step-9",
+          "text": "zone",
+          "input": 195,
+          "output": 2
+        },
+        {
+          "id": "step-10",
+          "text": "alias",
+          "input": 195,
+          "output": 2
+        },
+        {
+          "id": "step-11",
+          "text": "zone",
+          "input": 194,
+          "output": 2
+        },
+        {
+          "id": "step-12",
+          "text": "tariff",
+          "input": 213,
+          "output": 3
+        },
+        {
+          "id": "step-13",
+          "text": "hours",
+          "input": 232,
+          "output": 2
+        },
+        {
+          "id": "step-14",
+          "text": "finish",
+          "input": 249,
+          "output": 2
+        },
+        {
+          "id": "step-15",
+          "text": "zone",
+          "input": 201,
+          "output": 2
+        },
+        {
+          "id": "step-16",
+          "text": "alias",
+          "input": 201,
+          "output": 2
+        },
+        {
+          "id": "step-17",
+          "text": "ask",
+          "input": 189,
+          "output": 2
+        },
+        {
+          "id": "step-18",
+          "text": "handoff",
+          "input": 194,
+          "output": 3
+        }
+      ]
+    }
+  }
+}

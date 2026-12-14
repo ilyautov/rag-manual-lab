@@ -1,0 +1,1447 @@
+{
+  "build": 257.8140840000001,
+  "terms": 54139,
+  "entries": 340065,
+  "rows": [
+    {
+      "id": 7198,
+      "exact": true,
+      "entries": 1338,
+      "candidates": 1129,
+      "lookups": 84656,
+      "scan": 12.88195799999994,
+      "inverted": 1.9252500000000055
+    },
+    {
+      "id": 6726,
+      "exact": true,
+      "entries": 581,
+      "candidates": 545,
+      "lookups": 32560,
+      "scan": 9.959459000000152,
+      "inverted": 0.8505830000001424
+    },
+    {
+      "id": 6759,
+      "exact": true,
+      "entries": 1402,
+      "candidates": 1368,
+      "lookups": 19536,
+      "scan": 5.196332999999868,
+      "inverted": 1.2882500000000618
+    },
+    {
+      "id": 7058,
+      "exact": true,
+      "entries": 238,
+      "candidates": 235,
+      "lookups": 19536,
+      "scan": 3.5292910000000575,
+      "inverted": 0.19529199999988123
+    },
+    {
+      "id": 6890,
+      "exact": true,
+      "entries": 319,
+      "candidates": 273,
+      "lookups": 32560,
+      "scan": 5.484749999999849,
+      "inverted": 0.5277499999999691
+    },
+    {
+      "id": 6889,
+      "exact": true,
+      "entries": 46,
+      "candidates": 45,
+      "lookups": 19536,
+      "scan": 6.180666999999858,
+      "inverted": 0.11570800000004056
+    },
+    {
+      "id": 6955,
+      "exact": true,
+      "entries": 1551,
+      "candidates": 1469,
+      "lookups": 26048,
+      "scan": 3.990291999999954,
+      "inverted": 1.7419589999999516
+    },
+    {
+      "id": 6500,
+      "exact": true,
+      "entries": 410,
+      "candidates": 382,
+      "lookups": 39072,
+      "scan": 6.807457999999997,
+      "inverted": 0.9182919999998376
+    },
+    {
+      "id": 6572,
+      "exact": true,
+      "entries": 93,
+      "candidates": 92,
+      "lookups": 19536,
+      "scan": 8.576917000000094,
+      "inverted": 0.29274999999984175
+    },
+    {
+      "id": 6598,
+      "exact": true,
+      "entries": 295,
+      "candidates": 295,
+      "lookups": 13024,
+      "scan": 8.492707999999993,
+      "inverted": 0.2904160000000502
+    },
+    {
+      "id": 7144,
+      "exact": true,
+      "entries": 148,
+      "candidates": 141,
+      "lookups": 39072,
+      "scan": 9.186584000000039,
+      "inverted": 0.16333299999996598
+    },
+    {
+      "id": 7150,
+      "exact": true,
+      "entries": 12,
+      "candidates": 12,
+      "lookups": 13024,
+      "scan": 5.267416999999796,
+      "inverted": 0.018625000000156433
+    },
+    {
+      "id": 7110,
+      "exact": true,
+      "entries": 277,
+      "candidates": 251,
+      "lookups": 26048,
+      "scan": 3.38212499999986,
+      "inverted": 0.22454199999992852
+    },
+    {
+      "id": 6984,
+      "exact": true,
+      "entries": 697,
+      "candidates": 655,
+      "lookups": 58608,
+      "scan": 5.47766700000011,
+      "inverted": 0.5098749999999654
+    },
+    {
+      "id": 6773,
+      "exact": true,
+      "entries": 83,
+      "candidates": 78,
+      "lookups": 19536,
+      "scan": 6.52804100000003,
+      "inverted": 0.10479099999997743
+    },
+    {
+      "id": 6779,
+      "exact": true,
+      "entries": 550,
+      "candidates": 523,
+      "lookups": 58608,
+      "scan": 7.426124999999956,
+      "inverted": 2.714416999999912
+    },
+    {
+      "id": 6662,
+      "exact": true,
+      "entries": 643,
+      "candidates": 623,
+      "lookups": 45584,
+      "scan": 6.3448329999998805,
+      "inverted": 0.965167000000065
+    },
+    {
+      "id": 6777,
+      "exact": true,
+      "entries": 4410,
+      "candidates": 4028,
+      "lookups": 52096,
+      "scan": 27.24387499999989,
+      "inverted": 3.5552909999998974
+    },
+    {
+      "id": 6793,
+      "exact": true,
+      "entries": 150,
+      "candidates": 147,
+      "lookups": 19536,
+      "scan": 3.7893749999998363,
+      "inverted": 0.15579200000001947
+    },
+    {
+      "id": 6623,
+      "exact": true,
+      "entries": 823,
+      "candidates": 708,
+      "lookups": 39072,
+      "scan": 4.352500000000191,
+      "inverted": 0.7102500000000873
+    },
+    {
+      "id": 6869,
+      "exact": true,
+      "entries": 44,
+      "candidates": 43,
+      "lookups": 19536,
+      "scan": 4.07854199999997,
+      "inverted": 0.07354099999997743
+    },
+    {
+      "id": 6823,
+      "exact": true,
+      "entries": 1676,
+      "candidates": 1548,
+      "lookups": 65120,
+      "scan": 5.5862909999998465,
+      "inverted": 1.2290420000001632
+    },
+    {
+      "id": 6763,
+      "exact": true,
+      "entries": 4261,
+      "candidates": 3964,
+      "lookups": 39072,
+      "scan": 6.38779199999999,
+      "inverted": 3.4120839999998225
+    },
+    {
+      "id": 6583,
+      "exact": true,
+      "entries": 35,
+      "candidates": 35,
+      "lookups": 13024,
+      "scan": 2.9092079999998077,
+      "inverted": 0.04041700000016135
+    },
+    {
+      "id": 7189,
+      "exact": true,
+      "entries": 396,
+      "candidates": 380,
+      "lookups": 26048,
+      "scan": 3.674792000000025,
+      "inverted": 0.2994580000001861
+    },
+    {
+      "id": 6842,
+      "exact": true,
+      "entries": 416,
+      "candidates": 397,
+      "lookups": 32560,
+      "scan": 3.585458000000017,
+      "inverted": 0.2958340000000135
+    },
+    {
+      "id": 7026,
+      "exact": true,
+      "entries": 599,
+      "candidates": 557,
+      "lookups": 39072,
+      "scan": 4.396334000000024,
+      "inverted": 0.48412500000017644
+    },
+    {
+      "id": 6566,
+      "exact": true,
+      "entries": 597,
+      "candidates": 546,
+      "lookups": 45584,
+      "scan": 4.033708000000161,
+      "inverted": 0.44754199999988487
+    },
+    {
+      "id": 6667,
+      "exact": true,
+      "entries": 105,
+      "candidates": 94,
+      "lookups": 19536,
+      "scan": 3.590832999999975,
+      "inverted": 0.16645900000003166
+    },
+    {
+      "id": 7244,
+      "exact": true,
+      "entries": 4573,
+      "candidates": 4110,
+      "lookups": 45584,
+      "scan": 7.005374999999958,
+      "inverted": 3.526207999999997
+    },
+    {
+      "id": 7066,
+      "exact": true,
+      "entries": 944,
+      "candidates": 906,
+      "lookups": 32560,
+      "scan": 4.14366700000005,
+      "inverted": 0.7035410000000866
+    },
+    {
+      "id": 6916,
+      "exact": true,
+      "entries": 93,
+      "candidates": 86,
+      "lookups": 19536,
+      "scan": 3.364082999999937,
+      "inverted": 0.07854199999997036
+    },
+    {
+      "id": 6499,
+      "exact": true,
+      "entries": 1069,
+      "candidates": 922,
+      "lookups": 39072,
+      "scan": 4.47137500000008,
+      "inverted": 0.8622920000000249
+    },
+    {
+      "id": 6865,
+      "exact": true,
+      "entries": 783,
+      "candidates": 732,
+      "lookups": 19536,
+      "scan": 6.396582999999964,
+      "inverted": 0.5591670000001159
+    },
+    {
+      "id": 6717,
+      "exact": true,
+      "entries": 478,
+      "candidates": 433,
+      "lookups": 45584,
+      "scan": 5.0060000000000855,
+      "inverted": 0.39387499999998
+    },
+    {
+      "id": 7076,
+      "exact": true,
+      "entries": 1474,
+      "candidates": 1287,
+      "lookups": 65120,
+      "scan": 5.968040999999857,
+      "inverted": 1.2074580000000878
+    },
+    {
+      "id": 7159,
+      "exact": true,
+      "entries": 4746,
+      "candidates": 4090,
+      "lookups": 45584,
+      "scan": 8.246499999999969,
+      "inverted": 3.7070410000001175
+    },
+    {
+      "id": 6880,
+      "exact": true,
+      "entries": 887,
+      "candidates": 837,
+      "lookups": 39072,
+      "scan": 5.218124999999873,
+      "inverted": 0.5895000000000437
+    },
+    {
+      "id": 6713,
+      "exact": true,
+      "entries": 615,
+      "candidates": 601,
+      "lookups": 26048,
+      "scan": 4.775416999999834,
+      "inverted": 0.47629200000005767
+    },
+    {
+      "id": 7034,
+      "exact": true,
+      "entries": 6,
+      "candidates": 6,
+      "lookups": 13024,
+      "scan": 5.463083999999981,
+      "inverted": 0.012999999999919964
+    },
+    {
+      "id": 7167,
+      "exact": true,
+      "entries": 5513,
+      "candidates": 4301,
+      "lookups": 65120,
+      "scan": 7.882959000000028,
+      "inverted": 4.59112499999992
+    },
+    {
+      "id": 6661,
+      "exact": true,
+      "entries": 2028,
+      "candidates": 1825,
+      "lookups": 26048,
+      "scan": 5.281125000000202,
+      "inverted": 1.6722090000000662
+    },
+    {
+      "id": 6522,
+      "exact": true,
+      "entries": 887,
+      "candidates": 858,
+      "lookups": 26048,
+      "scan": 5.250874999999951,
+      "inverted": 0.6682080000000497
+    },
+    {
+      "id": 6537,
+      "exact": true,
+      "entries": 158,
+      "candidates": 136,
+      "lookups": 19536,
+      "scan": 3.2876249999999345,
+      "inverted": 0.13408299999991868
+    },
+    {
+      "id": 6730,
+      "exact": true,
+      "entries": 552,
+      "candidates": 546,
+      "lookups": 19536,
+      "scan": 4.374749999999949,
+      "inverted": 0.42441699999994853
+    },
+    {
+      "id": 6932,
+      "exact": true,
+      "entries": 1369,
+      "candidates": 1154,
+      "lookups": 26048,
+      "scan": 3.844333000000006,
+      "inverted": 0.8854999999998654
+    },
+    {
+      "id": 6565,
+      "exact": true,
+      "entries": 209,
+      "candidates": 198,
+      "lookups": 32560,
+      "scan": 3.7200419999999212,
+      "inverted": 0.19137499999987995
+    },
+    {
+      "id": 6819,
+      "exact": true,
+      "entries": 986,
+      "candidates": 938,
+      "lookups": 26048,
+      "scan": 4.805749999999989,
+      "inverted": 0.8130000000001019
+    },
+    {
+      "id": 7192,
+      "exact": true,
+      "entries": 1897,
+      "candidates": 1759,
+      "lookups": 39072,
+      "scan": 6.90887500000008,
+      "inverted": 1.40362499999992
+    },
+    {
+      "id": 6769,
+      "exact": true,
+      "entries": 714,
+      "candidates": 636,
+      "lookups": 45584,
+      "scan": 5.405041999999867,
+      "inverted": 0.4775409999997464
+    },
+    {
+      "id": 6776,
+      "exact": true,
+      "entries": 1277,
+      "candidates": 1181,
+      "lookups": 45584,
+      "scan": 4.69079099999999,
+      "inverted": 0.9438329999998132
+    },
+    {
+      "id": 6575,
+      "exact": true,
+      "entries": 4175,
+      "candidates": 3938,
+      "lookups": 39072,
+      "scan": 9.205042000000049,
+      "inverted": 3.276458000000275
+    },
+    {
+      "id": 6548,
+      "exact": true,
+      "entries": 487,
+      "candidates": 486,
+      "lookups": 19536,
+      "scan": 6.119542000000365,
+      "inverted": 0.5879999999997381
+    },
+    {
+      "id": 6877,
+      "exact": true,
+      "entries": 156,
+      "candidates": 144,
+      "lookups": 26048,
+      "scan": 3.5460410000000593,
+      "inverted": 0.13595800000030067
+    },
+    {
+      "id": 6939,
+      "exact": true,
+      "entries": 112,
+      "candidates": 109,
+      "lookups": 32560,
+      "scan": 3.42574999999988,
+      "inverted": 0.10895800000025702
+    },
+    {
+      "id": 6806,
+      "exact": true,
+      "entries": 52,
+      "candidates": 52,
+      "lookups": 13024,
+      "scan": 3.0631250000001273,
+      "inverted": 0.042084000000158994
+    },
+    {
+      "id": 7223,
+      "exact": true,
+      "entries": 1375,
+      "candidates": 1361,
+      "lookups": 26048,
+      "scan": 4.1492920000000595,
+      "inverted": 1.0451250000000982
+    },
+    {
+      "id": 6665,
+      "exact": true,
+      "entries": 210,
+      "candidates": 208,
+      "lookups": 13024,
+      "scan": 2.777541999999812,
+      "inverted": 0.14262500000040745
+    },
+    {
+      "id": 6751,
+      "exact": true,
+      "entries": 2237,
+      "candidates": 2026,
+      "lookups": 39072,
+      "scan": 5.103583999999955,
+      "inverted": 3.2531659999999647
+    },
+    {
+      "id": 6543,
+      "exact": true,
+      "entries": 375,
+      "candidates": 353,
+      "lookups": 26048,
+      "scan": 5.250124999999571,
+      "inverted": 0.2562920000000304
+    },
+    {
+      "id": 6656,
+      "exact": true,
+      "entries": 323,
+      "candidates": 318,
+      "lookups": 65120,
+      "scan": 5.701583000000028,
+      "inverted": 0.29399999999986903
+    },
+    {
+      "id": 7222,
+      "exact": true,
+      "entries": 100,
+      "candidates": 97,
+      "lookups": 26048,
+      "scan": 4.360666999999921,
+      "inverted": 0.08008299999983137
+    },
+    {
+      "id": 6843,
+      "exact": true,
+      "entries": 2242,
+      "candidates": 1963,
+      "lookups": 45584,
+      "scan": 6.089625000000069,
+      "inverted": 1.6689590000000862
+    },
+    {
+      "id": 6684,
+      "exact": true,
+      "entries": 348,
+      "candidates": 278,
+      "lookups": 26048,
+      "scan": 3.487833000000137,
+      "inverted": 0.2159590000001117
+    },
+    {
+      "id": 6929,
+      "exact": true,
+      "entries": 1116,
+      "candidates": 1002,
+      "lookups": 39072,
+      "scan": 5.265584000000217,
+      "inverted": 0.9407500000002074
+    },
+    {
+      "id": 7048,
+      "exact": true,
+      "entries": 1767,
+      "candidates": 1654,
+      "lookups": 58608,
+      "scan": 5.4800420000001395,
+      "inverted": 1.3292500000002292
+    },
+    {
+      "id": 6564,
+      "exact": true,
+      "entries": 181,
+      "candidates": 156,
+      "lookups": 39072,
+      "scan": 3.769832999999835,
+      "inverted": 0.2389170000001286
+    },
+    {
+      "id": 6940,
+      "exact": true,
+      "entries": 657,
+      "candidates": 618,
+      "lookups": 26048,
+      "scan": 3.7105830000000424,
+      "inverted": 0.494083000000046
+    },
+    {
+      "id": 6680,
+      "exact": true,
+      "entries": 170,
+      "candidates": 165,
+      "lookups": 26048,
+      "scan": 3.3468330000000606,
+      "inverted": 0.15591700000004494
+    },
+    {
+      "id": 6849,
+      "exact": true,
+      "entries": 193,
+      "candidates": 192,
+      "lookups": 19536,
+      "scan": 3.191457999999784,
+      "inverted": 0.1597500000002583
+    },
+    {
+      "id": 7087,
+      "exact": true,
+      "entries": 2084,
+      "candidates": 1819,
+      "lookups": 32560,
+      "scan": 5.144832999999835,
+      "inverted": 1.4783749999996871
+    },
+    {
+      "id": 6659,
+      "exact": true,
+      "entries": 703,
+      "candidates": 603,
+      "lookups": 26048,
+      "scan": 3.699750000000222,
+      "inverted": 0.6321669999997539
+    },
+    {
+      "id": 7065,
+      "exact": true,
+      "entries": 74,
+      "candidates": 73,
+      "lookups": 13024,
+      "scan": 3.0055829999996604,
+      "inverted": 0.11879200000021228
+    },
+    {
+      "id": 7092,
+      "exact": true,
+      "entries": 1027,
+      "candidates": 960,
+      "lookups": 45584,
+      "scan": 4.398999999999887,
+      "inverted": 0.9244999999996253
+    },
+    {
+      "id": 7069,
+      "exact": true,
+      "entries": 841,
+      "candidates": 767,
+      "lookups": 58608,
+      "scan": 9.426042000000052,
+      "inverted": 0.7108749999997599
+    },
+    {
+      "id": 6948,
+      "exact": true,
+      "entries": 1052,
+      "candidates": 982,
+      "lookups": 32560,
+      "scan": 4.096041000000241,
+      "inverted": 0.896291999999903
+    },
+    {
+      "id": 7088,
+      "exact": true,
+      "entries": 199,
+      "candidates": 196,
+      "lookups": 26048,
+      "scan": 3.360417000000325,
+      "inverted": 0.5445420000000922
+    },
+    {
+      "id": 6670,
+      "exact": true,
+      "entries": 836,
+      "candidates": 751,
+      "lookups": 32560,
+      "scan": 4.794750000000022,
+      "inverted": 0.9239579999998568
+    },
+    {
+      "id": 7199,
+      "exact": true,
+      "entries": 1086,
+      "candidates": 978,
+      "lookups": 26048,
+      "scan": 3.8486669999997503,
+      "inverted": 0.8002080000001115
+    },
+    {
+      "id": 6886,
+      "exact": true,
+      "entries": 101,
+      "candidates": 98,
+      "lookups": 26048,
+      "scan": 3.8178340000004027,
+      "inverted": 0.09016599999995378
+    },
+    {
+      "id": 7261,
+      "exact": true,
+      "entries": 6,
+      "candidates": 5,
+      "lookups": 13024,
+      "scan": 3.3275840000001153,
+      "inverted": 0.05095800000026429
+    },
+    {
+      "id": 6701,
+      "exact": true,
+      "entries": 1005,
+      "candidates": 950,
+      "lookups": 45584,
+      "scan": 4.660542000000078,
+      "inverted": 0.7949579999999514
+    },
+    {
+      "id": 6912,
+      "exact": true,
+      "entries": 4170,
+      "candidates": 3952,
+      "lookups": 32560,
+      "scan": 6.762040999999954,
+      "inverted": 3.9576250000000073
+    },
+    {
+      "id": 7286,
+      "exact": true,
+      "entries": 1244,
+      "candidates": 1069,
+      "lookups": 58608,
+      "scan": 4.737249999999676,
+      "inverted": 0.9061249999999745
+    },
+    {
+      "id": 7158,
+      "exact": true,
+      "entries": 295,
+      "candidates": 284,
+      "lookups": 32560,
+      "scan": 4.968666000000212,
+      "inverted": 0.2919999999999163
+    },
+    {
+      "id": 6736,
+      "exact": true,
+      "entries": 330,
+      "candidates": 318,
+      "lookups": 26048,
+      "scan": 3.760708999999679,
+      "inverted": 0.2529170000002523
+    },
+    {
+      "id": 7246,
+      "exact": true,
+      "entries": 1329,
+      "candidates": 1236,
+      "lookups": 52096,
+      "scan": 5.196540999999797,
+      "inverted": 1.1451669999996739
+    },
+    {
+      "id": 7129,
+      "exact": true,
+      "entries": 300,
+      "candidates": 278,
+      "lookups": 45584,
+      "scan": 3.851666000000023,
+      "inverted": 0.24237499999981083
+    },
+    {
+      "id": 6749,
+      "exact": true,
+      "entries": 217,
+      "candidates": 216,
+      "lookups": 19536,
+      "scan": 4.1284999999998035,
+      "inverted": 0.29100000000016735
+    },
+    {
+      "id": 6775,
+      "exact": true,
+      "entries": 96,
+      "candidates": 95,
+      "lookups": 26048,
+      "scan": 4.338500000000295,
+      "inverted": 0.09404200000017227
+    },
+    {
+      "id": 7137,
+      "exact": true,
+      "entries": 26,
+      "candidates": 25,
+      "lookups": 19536,
+      "scan": 3.444749999999658,
+      "inverted": 0.0496659999998883
+    },
+    {
+      "id": 7224,
+      "exact": true,
+      "entries": 4514,
+      "candidates": 4054,
+      "lookups": 84656,
+      "scan": 8.028874999999971,
+      "inverted": 5.948167000000012
+    },
+    {
+      "id": 7061,
+      "exact": true,
+      "entries": 5115,
+      "candidates": 4292,
+      "lookups": 52096,
+      "scan": 11.426457999999911,
+      "inverted": 3.7390000000000327
+    },
+    {
+      "id": 6863,
+      "exact": true,
+      "entries": 22,
+      "candidates": 22,
+      "lookups": 13024,
+      "scan": 3.7636250000000473,
+      "inverted": 0.02204200000005585
+    },
+    {
+      "id": 7136,
+      "exact": true,
+      "entries": 762,
+      "candidates": 687,
+      "lookups": 39072,
+      "scan": 9.41104200000018,
+      "inverted": 0.689708000000337
+    },
+    {
+      "id": 7264,
+      "exact": true,
+      "entries": 1811,
+      "candidates": 1620,
+      "lookups": 39072,
+      "scan": 5.763875000000098,
+      "inverted": 1.32883400000037
+    },
+    {
+      "id": 6663,
+      "exact": true,
+      "entries": 12,
+      "candidates": 12,
+      "lookups": 13024,
+      "scan": 2.817457999999988,
+      "inverted": 0.04645799999980227
+    },
+    {
+      "id": 6592,
+      "exact": true,
+      "entries": 165,
+      "candidates": 160,
+      "lookups": 19536,
+      "scan": 3.3622920000002523,
+      "inverted": 0.14550000000008367
+    },
+    {
+      "id": 7019,
+      "exact": true,
+      "entries": 280,
+      "candidates": 273,
+      "lookups": 26048,
+      "scan": 3.6463330000001406,
+      "inverted": 0.24437500000021828
+    },
+    {
+      "id": 6539,
+      "exact": true,
+      "entries": 298,
+      "candidates": 227,
+      "lookups": 65120,
+      "scan": 4.654459000000315,
+      "inverted": 0.21412499999996726
+    },
+    {
+      "id": 7078,
+      "exact": true,
+      "entries": 5274,
+      "candidates": 4235,
+      "lookups": 58608,
+      "scan": 6.972541999999976,
+      "inverted": 3.8720830000002024
+    },
+    {
+      "id": 6868,
+      "exact": true,
+      "entries": 614,
+      "candidates": 583,
+      "lookups": 32560,
+      "scan": 3.7763330000002497,
+      "inverted": 0.4155829999999696
+    },
+    {
+      "id": 6835,
+      "exact": true,
+      "entries": 260,
+      "candidates": 225,
+      "lookups": 52096,
+      "scan": 4.010624999999891,
+      "inverted": 0.22129199999972116
+    },
+    {
+      "id": 7134,
+      "exact": true,
+      "entries": 712,
+      "candidates": 678,
+      "lookups": 32560,
+      "scan": 5.442250000000058,
+      "inverted": 0.5271250000000691
+    },
+    {
+      "id": 6563,
+      "exact": true,
+      "entries": 970,
+      "candidates": 787,
+      "lookups": 52096,
+      "scan": 5.255040999999892,
+      "inverted": 0.6701250000000982
+    },
+    {
+      "id": 6783,
+      "exact": true,
+      "entries": 1882,
+      "candidates": 1517,
+      "lookups": 58608,
+      "scan": 5.7645840000000135,
+      "inverted": 1.8874580000001515
+    },
+    {
+      "id": 6560,
+      "exact": true,
+      "entries": 196,
+      "candidates": 195,
+      "lookups": 19536,
+      "scan": 3.468583000000308,
+      "inverted": 0.17220899999983885
+    },
+    {
+      "id": 6629,
+      "exact": true,
+      "entries": 33,
+      "candidates": 32,
+      "lookups": 19536,
+      "scan": 5.086083000000144,
+      "inverted": 0.03179199999976845
+    },
+    {
+      "id": 7010,
+      "exact": true,
+      "entries": 574,
+      "candidates": 540,
+      "lookups": 52096,
+      "scan": 9.595041999999921,
+      "inverted": 0.46174999999993815
+    },
+    {
+      "id": 7064,
+      "exact": true,
+      "entries": 544,
+      "candidates": 537,
+      "lookups": 19536,
+      "scan": 9.771250000000236,
+      "inverted": 0.5232499999997344
+    },
+    {
+      "id": 6704,
+      "exact": true,
+      "entries": 398,
+      "candidates": 380,
+      "lookups": 39072,
+      "scan": 6.92120900000009,
+      "inverted": 0.3188749999999345
+    },
+    {
+      "id": 6600,
+      "exact": true,
+      "entries": 301,
+      "candidates": 289,
+      "lookups": 32560,
+      "scan": 3.7172499999996944,
+      "inverted": 0.22262499999987995
+    },
+    {
+      "id": 6616,
+      "exact": true,
+      "entries": 541,
+      "candidates": 514,
+      "lookups": 39072,
+      "scan": 8.541583000000173,
+      "inverted": 0.8009590000001481
+    },
+    {
+      "id": 6873,
+      "exact": true,
+      "entries": 268,
+      "candidates": 267,
+      "lookups": 13024,
+      "scan": 3.122624999999971,
+      "inverted": 0.422874999999749
+    },
+    {
+      "id": 6884,
+      "exact": true,
+      "entries": 463,
+      "candidates": 450,
+      "lookups": 39072,
+      "scan": 3.8916250000002037,
+      "inverted": 0.3601669999998194
+    },
+    {
+      "id": 7012,
+      "exact": true,
+      "entries": 281,
+      "candidates": 281,
+      "lookups": 13024,
+      "scan": 3.1548750000001746,
+      "inverted": 0.20245799999975134
+    },
+    {
+      "id": 7213,
+      "exact": true,
+      "entries": 451,
+      "candidates": 426,
+      "lookups": 26048,
+      "scan": 3.4678329999997004,
+      "inverted": 0.33862500000032014
+    },
+    {
+      "id": 6647,
+      "exact": true,
+      "entries": 1475,
+      "candidates": 1241,
+      "lookups": 58608,
+      "scan": 6.876957999999831,
+      "inverted": 0.9914999999996326
+    },
+    {
+      "id": 7252,
+      "exact": true,
+      "entries": 843,
+      "candidates": 721,
+      "lookups": 39072,
+      "scan": 8.727374999999938,
+      "inverted": 0.5922080000000278
+    },
+    {
+      "id": 6492,
+      "exact": true,
+      "entries": 616,
+      "candidates": 555,
+      "lookups": 45584,
+      "scan": 9.316208000000188,
+      "inverted": 1.2777080000000751
+    },
+    {
+      "id": 6933,
+      "exact": true,
+      "entries": 5226,
+      "candidates": 4252,
+      "lookups": 45584,
+      "scan": 6.886417000000165,
+      "inverted": 4.189125000000331
+    },
+    {
+      "id": 6581,
+      "exact": true,
+      "entries": 199,
+      "candidates": 196,
+      "lookups": 26048,
+      "scan": 4.378834000000097,
+      "inverted": 0.18824999999969805
+    },
+    {
+      "id": 6805,
+      "exact": true,
+      "entries": 498,
+      "candidates": 457,
+      "lookups": 52096,
+      "scan": 4.191125000000284,
+      "inverted": 0.3800840000003518
+    },
+    {
+      "id": 7002,
+      "exact": true,
+      "entries": 295,
+      "candidates": 295,
+      "lookups": 13024,
+      "scan": 3.3051660000000993,
+      "inverted": 0.21433299999989686
+    },
+    {
+      "id": 6703,
+      "exact": true,
+      "entries": 282,
+      "candidates": 275,
+      "lookups": 26048,
+      "scan": 4.608625000000302,
+      "inverted": 0.32233399999995527
+    },
+    {
+      "id": 6716,
+      "exact": true,
+      "entries": 822,
+      "candidates": 783,
+      "lookups": 26048,
+      "scan": 5.74154099999987,
+      "inverted": 0.751709000000119
+    },
+    {
+      "id": 7133,
+      "exact": true,
+      "entries": 132,
+      "candidates": 130,
+      "lookups": 26048,
+      "scan": 6.327041999999892,
+      "inverted": 0.4180420000002414
+    },
+    {
+      "id": 6913,
+      "exact": true,
+      "entries": 2143,
+      "candidates": 1914,
+      "lookups": 39072,
+      "scan": 6.088125000000218,
+      "inverted": 2.268332999999984
+    },
+    {
+      "id": 6895,
+      "exact": true,
+      "entries": 1990,
+      "candidates": 1833,
+      "lookups": 52096,
+      "scan": 6.054749999999785,
+      "inverted": 1.5639580000001843
+    },
+    {
+      "id": 6840,
+      "exact": true,
+      "entries": 1310,
+      "candidates": 1201,
+      "lookups": 32560,
+      "scan": 6.195500000000266,
+      "inverted": 0.9497080000001006
+    },
+    {
+      "id": 7155,
+      "exact": true,
+      "entries": 384,
+      "candidates": 309,
+      "lookups": 32560,
+      "scan": 5.58054200000015,
+      "inverted": 0.366457999999966
+    },
+    {
+      "id": 7044,
+      "exact": true,
+      "entries": 376,
+      "candidates": 333,
+      "lookups": 45584,
+      "scan": 4.681833999999981,
+      "inverted": 0.33570899999995163
+    },
+    {
+      "id": 7234,
+      "exact": true,
+      "entries": 664,
+      "candidates": 605,
+      "lookups": 32560,
+      "scan": 3.895375000000058,
+      "inverted": 0.7873329999997623
+    },
+    {
+      "id": 7176,
+      "exact": true,
+      "entries": 201,
+      "candidates": 199,
+      "lookups": 32560,
+      "scan": 4.600875000000087,
+      "inverted": 0.1957919999999831
+    },
+    {
+      "id": 6920,
+      "exact": true,
+      "entries": 303,
+      "candidates": 302,
+      "lookups": 13024,
+      "scan": 3.391541999999845,
+      "inverted": 0.23545899999999165
+    },
+    {
+      "id": 6571,
+      "exact": true,
+      "entries": 114,
+      "candidates": 105,
+      "lookups": 52096,
+      "scan": 4.049125000000004,
+      "inverted": 0.09466699999984485
+    },
+    {
+      "id": 7105,
+      "exact": true,
+      "entries": 945,
+      "candidates": 904,
+      "lookups": 39072,
+      "scan": 4.221624999999676,
+      "inverted": 0.8307079999999587
+    },
+    {
+      "id": 7014,
+      "exact": true,
+      "entries": 1849,
+      "candidates": 1635,
+      "lookups": 39072,
+      "scan": 6.419916000000285,
+      "inverted": 1.5599170000000413
+    },
+    {
+      "id": 6740,
+      "exact": true,
+      "entries": 539,
+      "candidates": 527,
+      "lookups": 26048,
+      "scan": 4.805374999999913,
+      "inverted": 0.4689170000001468
+    },
+    {
+      "id": 6792,
+      "exact": true,
+      "entries": 516,
+      "candidates": 480,
+      "lookups": 45584,
+      "scan": 5.479708000000301,
+      "inverted": 0.7263750000001892
+    },
+    {
+      "id": 6862,
+      "exact": true,
+      "entries": 904,
+      "candidates": 719,
+      "lookups": 45584,
+      "scan": 4.281750000000102,
+      "inverted": 0.7059580000000096
+    },
+    {
+      "id": 6682,
+      "exact": true,
+      "entries": 4336,
+      "candidates": 3949,
+      "lookups": 45584,
+      "scan": 8.787624999999935,
+      "inverted": 4.319875000000138
+    },
+    {
+      "id": 7016,
+      "exact": true,
+      "entries": 10,
+      "candidates": 10,
+      "lookups": 13024,
+      "scan": 3.6649169999996047,
+      "inverted": 0.0976250000003347
+    },
+    {
+      "id": 6859,
+      "exact": true,
+      "entries": 431,
+      "candidates": 421,
+      "lookups": 32560,
+      "scan": 7.469625000000178,
+      "inverted": 0.4849589999998898
+    },
+    {
+      "id": 7051,
+      "exact": true,
+      "entries": 203,
+      "candidates": 203,
+      "lookups": 13024,
+      "scan": 4.880875000000287,
+      "inverted": 0.20862499999975626
+    },
+    {
+      "id": 7216,
+      "exact": true,
+      "entries": 297,
+      "candidates": 296,
+      "lookups": 13024,
+      "scan": 3.3902499999999236,
+      "inverted": 0.26795899999979156
+    },
+    {
+      "id": 6848,
+      "exact": true,
+      "entries": 1305,
+      "candidates": 1180,
+      "lookups": 39072,
+      "scan": 5.237249999999676,
+      "inverted": 0.8899999999998727
+    },
+    {
+      "id": 7237,
+      "exact": true,
+      "entries": 1604,
+      "candidates": 1542,
+      "lookups": 19536,
+      "scan": 4.798499999999876,
+      "inverted": 1.1179159999996955
+    },
+    {
+      "id": 7249,
+      "exact": true,
+      "entries": 1076,
+      "candidates": 987,
+      "lookups": 58608,
+      "scan": 8.85787500000015,
+      "inverted": 0.8842919999997321
+    },
+    {
+      "id": 7128,
+      "exact": true,
+      "entries": 1767,
+      "candidates": 1603,
+      "lookups": 39072,
+      "scan": 4.815000000000055,
+      "inverted": 1.4137919999998303
+    },
+    {
+      "id": 6800,
+      "exact": true,
+      "entries": 4621,
+      "candidates": 4124,
+      "lookups": 45584,
+      "scan": 6.43908300000021,
+      "inverted": 3.7041659999999865
+    },
+    {
+      "id": 6635,
+      "exact": true,
+      "entries": 561,
+      "candidates": 552,
+      "lookups": 32560,
+      "scan": 6.290625000000091,
+      "inverted": 0.4534169999997175
+    },
+    {
+      "id": 6896,
+      "exact": true,
+      "entries": 1557,
+      "candidates": 1315,
+      "lookups": 39072,
+      "scan": 5.844250000000102,
+      "inverted": 1.0129580000002534
+    },
+    {
+      "id": 6686,
+      "exact": true,
+      "entries": 754,
+      "candidates": 718,
+      "lookups": 52096,
+      "scan": 5.825166999999965,
+      "inverted": 0.5232920000003105
+    },
+    {
+      "id": 6917,
+      "exact": true,
+      "entries": 4525,
+      "candidates": 4100,
+      "lookups": 52096,
+      "scan": 8.000125000000025,
+      "inverted": 4.240291999999954
+    },
+    {
+      "id": 6801,
+      "exact": true,
+      "entries": 370,
+      "candidates": 364,
+      "lookups": 19536,
+      "scan": 3.841457999999875,
+      "inverted": 0.29579199999989214
+    },
+    {
+      "id": 7210,
+      "exact": true,
+      "entries": 557,
+      "candidates": 508,
+      "lookups": 39072,
+      "scan": 5.440792000000329,
+      "inverted": 0.3912089999998898
+    },
+    {
+      "id": 6811,
+      "exact": true,
+      "entries": 486,
+      "candidates": 390,
+      "lookups": 26048,
+      "scan": 3.3126250000000255,
+      "inverted": 0.29700000000002547
+    },
+    {
+      "id": 6541,
+      "exact": true,
+      "entries": 575,
+      "candidates": 531,
+      "lookups": 32560,
+      "scan": 3.874917000000096,
+      "inverted": 0.4903339999996206
+    },
+    {
+      "id": 7278,
+      "exact": true,
+      "entries": 238,
+      "candidates": 237,
+      "lookups": 26048,
+      "scan": 3.426292000000103,
+      "inverted": 0.16370800000004238
+    }
+  ]
+}

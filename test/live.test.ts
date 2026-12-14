@@ -9,7 +9,7 @@ const withAnswer = (_system: string, user: string) => {
   const { sources } = JSON.parse(user);
   const index = sources.findIndex((source: { text: string }) => source.text.includes('30 дней'));
   assert.ok(index >= 0);
-  return Promise.resolve(JSON.stringify({ claims: [{ text: 'Покупатель может вернуть товар ненадлежащего качества в течение 30 дней с момента получения.', source: index + 1 }] }));
+  return Promise.resolve(JSON.stringify({ claims: [{ text: 'Покупатель может вернуть товар ненадлежащего качества в течение 30 дней с момента получения без проверки качества.', source: index + 1 }] }));
 };
 
 test('живой ответ получает те же фрагменты, что и шаблон, и проверяет ссылку', async () => {

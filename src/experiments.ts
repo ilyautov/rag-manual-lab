@@ -3,7 +3,7 @@
  * scripts/numbers.ts форматирует их для текста, тесты сверяют их же.
  */
 import { RAW_DOCS, RAW_PDF_SAMPLE } from './corpus.ts';
-import { prepare, cleanText, boilerplateLines, shingles, jaccard, parseSections, DOCS, type Doc } from './prepare.ts';
+import { prepare, cleanText, boilerplateLines, shingles, jaccard, parseSections, looksLikeInjection, DOCS, type Doc } from './prepare.ts';
 import { QUESTIONS, type TestQuestion } from './questions.ts';
 import { structuralChunks, fixedChunks, chunkCorpus, type Chunk } from './chunk.ts';
 import { buildIndex, bm25Search, tfidfSearch, idf, bm25Term, type Hit } from './bm25.ts';
@@ -18,7 +18,7 @@ import { recallAtK, precisionAtK, reciprocalRank, ndcgAtK, mean, dcg } from './m
 import { pairedBootstrap } from './bootstrap.ts';
 import { cohenKappa, JUDGE_CASES, strictJudge, type Label } from './judge.ts';
 import { planReindex, hashes, cacheKey, queryLog, naiveModel } from './prod.ts';
-import { estimateTokens, flat, terms } from './normalize.ts';
+import { estimateTokens, flat, terms, containsFact } from './normalize.ts';
 import { canRead } from './acl.ts';
 import { currentDocs } from './freshness.ts';
 import {
@@ -33,9 +33,10 @@ export const UNANSWERABLE = QUESTIONS.filter((q) => Object.keys(q.relevant).leng
 const cfgFor = (q: TestQuestion, cfg: Config): Config => ({ ...cfg, role: q.role ?? 'all' });
 /** Все факты есть в тексте; факт «а|б» засчитывается, если есть любой из вариантов. */
 export const factsIn = (text: string, facts: string[]) =>
-  facts.every((f) => f.split('|').some((alt) => flat(text).includes(flat(alt))));
+  facts.every((f) => f.split('|').some((alt) => containsFact(text, alt)));
 export const isCorrect = (q: TestQuestion, answer: string, refused: boolean) =>
-  q.facts.length ? !refused && factsIn(answer, q.facts) : refused;
+  q.facts.length ? !refused && factsIn(answer.replace(/\[\d+\]/g, ''), q.facts) &&
+    (!q.acceptable || q.acceptable.includes(flat(answer.replace(/\s*\[\d+\]/g, '')).trim().replace(/[.!]$/, ''))) : refused;
 
 // ---------- глава 1 и 2: корпус и подготовка ----------
 export function corpusStats() {
@@ -78,10 +79,10 @@ export function corpusStats() {
 
 // ---------- глава 3: размер фрагмента ----------
 /** Факт найден, если среди top-k фрагментов есть фрагмент документа с ответом, содержащий все факты. */
-export function factRecall(chunks: Chunk[], k: number, how: 'bm25' | 'vector' = 'bm25') {
+export function factRecall(chunks: Chunk[], k: number, how: 'bm25' | 'vector' = 'bm25', quarantine = false) {
   const idx = buildIndex(chunks);
   const byId = new Map(chunks.map((c) => [c.id, c]));
-  const allowed = new Set(currentDocs(DOCS.filter((d) => canRead('senior', d)), TODAY).map((d) => d.id));
+  const allowed = new Set(currentDocs(DOCS, TODAY).filter((d) => canRead('senior', d)).map((d) => d.id));
   const vecIdx = how === 'vector' ? buildVectorIndex(chunks) : null;
   let found = 0, tokens = 0;
   const foundIds: string[] = [];
@@ -89,7 +90,7 @@ export function factRecall(chunks: Chunk[], k: number, how: 'bm25' | 'vector' = 
     const top2 = new Set(Object.entries(q.relevant).filter(([, g]) => g === 2).map(([d]) => d));
     // векторная ветка идёт через общий vectorSearch: одна реализация вместо трёх копий перебора
     const hits: Hit[] = vecIdx ? vectorSearch(vecIdx, q.q, chunks.length) : bm25Search(idx, q.q, chunks.length);
-    const top = hits.filter((h) => allowed.has(byId.get(h.id)!.docId)).slice(0, k).map((h) => byId.get(h.id)!);
+    const top = hits.filter((h) => allowed.has(byId.get(h.id)!.docId) && !(quarantine && looksLikeInjection(byId.get(h.id)!.text))).slice(0, k).map((h) => byId.get(h.id)!);
     if (top.some((c) => top2.has(c.docId) && factsIn(c.text, q.facts))) { found++; foundIds.push(q.id); }
     tokens += top.reduce((s, c) => s + estimateTokens(c.text), 0);
   }
@@ -362,22 +363,24 @@ export function pipelineRun(cfg: Config = DEFAULT) {
     const t = answerQuestion(ENGINE, q.q, cfgFor(q, cfg));
     const top2 = new Set(Object.entries(q.relevant).filter(([, g]) => g === 2).map(([d]) => d));
     const goldInCtx = t.context.some((c) => top2.has(c.docId));
+    const hasFact = (c: Chunk) => top2.has(c.docId) && factsIn(c.text, q.facts);
+    const factInCtx = t.context.some(hasFact);
     const ok = isCorrect(q, t.answer, t.refused);
     let kind: 'ok' | 'retrieval' | 'generation' | 'false-answer';
     if (ok) kind = 'ok';
     else if (!q.facts.length) kind = 'false-answer';
-    else kind = goldInCtx ? 'generation' : 'retrieval';
+    else kind = factInCtx ? 'generation' : 'retrieval';
     // на каком этапе выпал документ: был ли он среди кандидатов и попал бы он в контекст без реранкера
     let stage: 'first' | 'rerank' | 'pack' | null = null;
     if (kind === 'retrieval') {
       const c = cfgFor(q, cfg);
       const first = firstStage(ENGINE, q.q, c).map((h) => ENGINE.byId.get(h.id)!);
       const noRerank = packContext(first, c.budget, c.maxChunks).chunks;
-      if (!first.some((x) => top2.has(x.docId))) stage = 'first';
-      else if (c.rerank && noRerank.some((x) => top2.has(x.docId))) stage = 'rerank';
+      if (!first.some(hasFact)) stage = 'first';
+      else if (c.rerank && noRerank.some(hasFact)) stage = 'rerank';
       else stage = 'pack';
     }
-    return { id: q.id, answer: t.answer, refused: t.refused, supported: t.supported, ok, goldInCtx, kind, stage, tokens: t.contextTokens };
+    return { id: q.id, answer: t.answer, refused: t.refused, supported: t.supported, ok, goldInCtx, factInCtx, kind, stage, tokens: t.contextTokens };
   });
 }
 
@@ -515,7 +518,7 @@ export function productionExperiment() {
     const t = answerQuestion(ENGINE, q, DEFAULT);
     tokens += t.contextTokens;
     if (t.refused) refusals++;
-    if (!t.supported) unsupported++;
+    if (t.supported === false) unsupported++;
     cache.set(key, t.answer);
   }
   const misses = log.length - hits;

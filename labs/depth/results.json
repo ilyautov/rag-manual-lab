@@ -1,0 +1,123 @@
+{
+  "model": "qwen2.5:7b",
+  "date": "2026-12-13",
+  "version": "0.40.21",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_ctx": 4096,
+    "num_predict": 256
+  },
+  "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+  "rows": [
+    {
+      "id": "step-1",
+      "text": "handoff",
+      "input": 226,
+      "output": 3
+    },
+    {
+      "id": "step-2",
+      "text": "tariff",
+      "input": 246,
+      "output": 3
+    },
+    {
+      "id": "step-3",
+      "text": "hours",
+      "input": 267,
+      "output": 2
+    },
+    {
+      "id": "step-4",
+      "text": "finish",
+      "input": 285,
+      "output": 2
+    },
+    {
+      "id": "step-5",
+      "text": "hours",
+      "input": 230,
+      "output": 2
+    },
+    {
+      "id": "step-6",
+      "text": "hours",
+      "input": 250,
+      "output": 2
+    },
+    {
+      "id": "step-7",
+      "text": "hours",
+      "input": 270,
+      "output": 2
+    },
+    {
+      "id": "step-8",
+      "text": "finish",
+      "input": 288,
+      "output": 2
+    },
+    {
+      "id": "step-9",
+      "text": "handoff",
+      "input": 225,
+      "output": 3
+    },
+    {
+      "id": "step-10",
+      "text": "handoff",
+      "input": 225,
+      "output": 3
+    },
+    {
+      "id": "step-11",
+      "text": "handoff",
+      "input": 223,
+      "output": 3
+    },
+    {
+      "id": "step-12",
+      "text": "hours",
+      "input": 243,
+      "output": 2
+    },
+    {
+      "id": "step-13",
+      "text": "hours",
+      "input": 264,
+      "output": 2
+    },
+    {
+      "id": "step-14",
+      "text": "finish",
+      "input": 282,
+      "output": 2
+    },
+    {
+      "id": "step-15",
+      "text": "hours",
+      "input": 234,
+      "output": 2
+    },
+    {
+      "id": "step-16",
+      "text": "hours",
+      "input": 234,
+      "output": 2
+    },
+    {
+      "id": "step-17",
+      "text": "hours",
+      "input": 219,
+      "output": 2
+    },
+    {
+      "id": "step-18",
+      "text": "handoff",
+      "input": 224,
+      "output": 3
+    }
+  ]
+}

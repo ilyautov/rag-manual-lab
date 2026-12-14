@@ -48,10 +48,10 @@ test('глава 10: интервал разницы MRR между BM25 и ги
   assert.ok(b.bm25VsRrf.lo < 0 && b.bm25VsRrf.hi > 0);
   // разница, границы 95% интервала и доля повторов выше нуля для всех четырёх строк таблицы
   const row = (r: typeof b.bm25VsRrf) => [r3(r.diff), r3(r.lo), r3(r.hi), r.shareAbove0];
-  assert.deepEqual(row(b.bm25VsRrf), [0.038, -0.036, 0.107, 0.8435]);
-  assert.deepEqual(row(b.bm25VsVector), [0.073, -0.018, 0.164, 0.9415]);
-  assert.deepEqual(row(b.rrfVsVector), [0.035, 0, 0.084, 0.954]);
-  assert.deepEqual(row(b.rrfVsRerank), [0.049, -0.006, 0.115, 0.9465]);
+  assert.deepEqual(row(b.bm25VsRrf), [0.038, -0.037, 0.106, 0.8435]);
+  assert.deepEqual(row(b.bm25VsVector), [0.073, -0.018, 0.163, 0.9415]);
+  assert.deepEqual(row(b.rrfVsVector), [0.035, 0, 0.083, 0.954]);
+  assert.deepEqual(row(b.rrfVsRerank), [0.049, -0.007, 0.115, 0.9465]);
   assert.equal(b.better, 6);
   assert.equal(b.worse, 1);
 });
