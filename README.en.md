@@ -2,7 +2,7 @@
 
 <a href="https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="RAG: поиск, контекст, ответ"></a>
 
-**[Book in Russian (PDF, 198 pages)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/03-RAG.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Book in Russian (PDF, 198 pages)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/03-RAG.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
 
 The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
 

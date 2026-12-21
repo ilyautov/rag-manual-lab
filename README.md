@@ -2,7 +2,7 @@
 
 <a href="https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="RAG: поиск, контекст, ответ"></a>
 
-**[Скачать книгу (PDF, 198 стр.)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/03-RAG.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Скачать книгу (PDF, 198 стр.)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/03-RAG.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
 
 **Первое занятие на 15–20 минут.** Откройте «Успею за посылкой в субботу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
 
