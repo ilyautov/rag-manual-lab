@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { recallAtK, precisionAtK, reciprocalRank, ndcgAtK, dcg } from '../src/metrics.ts';
 import { mulberry32, pairedBootstrap } from '../src/bootstrap.ts';
 import { cohenKappa, JUDGE_CASES } from '../src/judge.ts';
-import { metricsByHand, bootstrapComparisons, answerQuality, judgeAgreement, configTable } from '../src/experiments.ts';
+import { ANSWERABLE, metricsByHand, bootstrapComparisons, answerQuality, judgeAgreement, configTable } from '../src/experiments.ts';
 
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
 
@@ -96,6 +96,8 @@ test('глава 11: разложение сбоев сквозного конв
 
 test('глава 10: конфигурации целиком', () => {
   const t = configTable();
+  const cap = ANSWERABLE.reduce((sum, q) => sum + Math.min(3, Object.keys(q.relevant).length), 0);
+  assert.deepEqual([cap, 3 * ANSWERABLE.length], [44, 111]);
   const row = (k: string) => [r3(t[k].mrr), r3(t[k].r4), t[k].goldInCtx, t[k].correct];
   assert.deepEqual(row('bm25'), [0.835, 0.892, 33, 29]);
   assert.deepEqual(row('vector'), [0.908, 0.986, 36, 32]);

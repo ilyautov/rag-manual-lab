@@ -45,20 +45,24 @@ export function costs(
   damage = 300,
   fixed = 50000,
   variable = 1.4,
+  handoffMinutes = 5,
+  auditPrice = 2 * minute,
 ) {
   if (
     !Number.isSafeInteger(n) ||
     n < 0 ||
     ![accepted, audit, error].every((x) => x >= 0 && x <= 1) ||
-    ![minute, damage, fixed, variable].every((x) => Number.isFinite(x) && x >= 0)
+    ![minute, damage, fixed, variable, handoffMinutes, auditPrice].every((x) => Number.isFinite(x) && x >= 0)
   )
     throw Error('Проверьте ставки и доли');
   const before = n * 5 * minute;
   const service = fixed + n * variable;
-  const review = n * (1 - accepted) * 5 * minute + n * accepted * audit * 2 * minute;
+  // Время ручной обработки до внедрения остаётся равным пяти минутам.
+  const reviewPerCase = (1 - accepted) * handoffMinutes * minute + accepted * audit * auditPrice;
+  const review = n * reviewPerCase;
   const risk = n * accepted * error * damage;
   const after = service + review + risk;
-  const unit = accepted * (5 * minute - audit * 2 * minute - error * damage) - variable;
+  const unit = 5 * minute - variable - reviewPerCase - accepted * error * damage;
   const ratio = fixed / unit;
   const tolerance = Number.EPSILON * 16 * Math.max(1, Math.abs(ratio));
   const closed = n * accepted * (1 - error);

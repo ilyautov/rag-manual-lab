@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { DEFAULT, retrieve } from '../src/pipeline.ts';
 import { mmr } from '../src/rerank.ts';
 import { packContext, edgesOrder } from '../src/context.ts';
 import { checkSupport, compose, REFUSAL, wantsQuantity } from '../src/answer.ts';
@@ -34,6 +35,10 @@ test('MMR: при λ = 1 порядок не меняется, при λ = 0,5 �
 });
 
 test('глава 7: MMR добавляет документ в контекст', () => {
+  const query = 'Сколько дней у меня на возврат бракованного чайника?';
+  const ranks = [false, true].map((rerank) =>
+    retrieve(ENGINE, query, { ...DEFAULT, rerank }).findIndex((hit) => hit.id === 'ret-defect-v2#1') + 1);
+  assert.deepEqual(ranks, [10, 5]);
   const r = mmrExample();
   assert.equal(r.plainDocs, 2);
   assert.equal(r.diverseDocs, 3);

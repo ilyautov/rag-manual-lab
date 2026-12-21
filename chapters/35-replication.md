@@ -76,7 +76,7 @@ node --test test/expanded.test.ts
 
 ### Передайте свои четыре стопки в тома I и II
 
-Проверьте потерю № {{transfer.table.random.lossId}} и исправление № {{transfer.table.random.gainId}}. Совместных попаданий {{transfer.table.random.both}}, общих промахов {{transfer.table.random.neither}}. Всего пар без изменения {{transfer.table.random.same}}.
+Проверьте потерю № {{transfer.table.random.lossId}} и исправление № {{transfer.table.random.gainId}}. У BM25 и `random` на первом месте {{transfer.table.random.both}} общее попадание и {{transfer.table.random.neither}} общих промаха. Всего пар без изменения {{transfer.table.random.same}}.
 
 В томе I передайте `pairedInterval` потери, неизменные пары и исправления в таком порядке. В томе II передайте `mcnemarExact` только потери и исправления. Что остаётся фиксированным во второй проверке? До интерпретации задайте уровень 5%. Повторите для `hard`. Сдайте решение о сортировке и укажите, каких данных вам не хватает для вывода о решённых обращениях.
 

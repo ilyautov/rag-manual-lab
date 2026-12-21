@@ -35,7 +35,7 @@
 
 [15] Greshake K. et al. Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. 2023. Инструкции внутри найденных данных (глава 12). <https://arxiv.org/abs/2302.12173>
 
-[16] Утов И. Теория LLM и практика AI-лаборатории. Первая книга серии, глава о памяти и RAG. Расширенная редакция от 13 декабря 2026 года. Репозиторий проекта. <https://github.com/ilyautov/llm-manual-lab>
+[16] Утов И. Теория LLM и практика AI-лаборатории. Первая книга серии, глава о памяти и RAG. Редакция 7 от 21 декабря 2026 года. Репозиторий проекта. <https://github.com/ilyautov/llm-manual-lab>
 
 [17] Faysse M. et al. ColPali: Efficient Document Retrieval with Vision Language Models. Поиск по изображениям страниц документа (глава 2). <https://arxiv.org/abs/2407.01449>
 
@@ -144,4 +144,4 @@
 [69] Apache Kafka. [Design. Log Compaction](https://kafka.apache.org/40/design/design/). Версия 4.0. Удаление по ключу и срок хранения отметки об удалении (глава 27).
 :::
 
-[70] [Карточка ruBERT-tiny2](https://huggingface.co/cointegrated/rubert-tiny2/tree/e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae). Модель для проверки нарезки и границ контекста (глава 22).
+[70] [Карточка cointegrated/rubert-tiny2](https://huggingface.co/cointegrated/rubert-tiny2/tree/e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae). Модель для проверки нарезки и границ контекста (глава 22).

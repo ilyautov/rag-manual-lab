@@ -1,12 +1,14 @@
 # RAG: Search, Context, Answer
 
-<a href="https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="RAG: поиск, контекст, ответ"></a>
+<a href="https://github.com/ilyautov/rag-manual-lab/releases/download/v1.5/RAG_poisk_kontekst_otvet.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="RAG: поиск, контекст, ответ"></a>
 
-**[Book in Russian (PDF, 198 pages)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/03-RAG.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Book in Russian (PDF, 199 pages)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.5/RAG_poisk_kontekst_otvet.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/03-RAG.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)
 
-The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
+The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r7/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
 
 For the chapter labs and assessment, extract `03-RAG.zip` and open the `START.html` inside that folder.
+
+Run `npm run rerank` to see why `ret-defect-v2#1` moves from rank 10 to rank 5. Run `npm run eval` to compare retrieval settings.
 
 A Russian-language book and TypeScript lab for building an assistant that searches documents, cites its sources, and can decline when the documents contain no answer.
 
@@ -14,7 +16,7 @@ A Russian-language book and TypeScript lab for building an assistant that search
 
 Ilya Utov · [Telegram](https://t.me/gorilla_under_hood) · [По-русски](README.md)
 
-## Goro edition · 2026.12.14
+## Goro edition · 2026.12.21
 
 For regular reading, open the PDF and `rag-manual-lab.zip` from the same edition. For independent assessment, first save a dated prediction in `rag-start.zip` using [START.md](START.md). Then unpack `rag-code.zip` separately. Engineers use `CODE.md` to implement and save `solve`, `verify`, `project` and their own tests. Managers work on paper using `MANAGER.md` in the first package and `SHIFT.md` and `LEDGER.md` in the second. Submit the written procedure and ledger before reading the answers.
 

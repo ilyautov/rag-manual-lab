@@ -86,6 +86,12 @@ test('Структура обращений и безубыточность', ()
   assert.equal(costs(1000, 0).perClosed, null);
   assert.throws(() => costs(150, 1.2));
   assert.ok(costs(1691).saving <= 0 && costs(1692).saving > 0);
+  const slower = (n: number, auditPrice = 24) => costs(n, 0.6, 0.1, 0.02, 12, 300, 50000, 1.4, 7, auditPrice);
+  assert.equal(slower(12000).after, 530480);
+  assert.equal(slower(12000).minimum, 2506);
+  assert.ok(slower(2505).saving < 0 && slower(2506).saving > 0);
+  assert.ok(Math.abs(slower(100, 35).review - slower(100).review - 66) < 1e-9);
+  assert.throws(() => slower(10, -1));
   assert.equal(costs(2000, 0.1, 0.1, 0.5).minimum, null);
 });
 test('Инвертирование не меняет полный результат и разрешение равных баллов', () => {

@@ -76,7 +76,7 @@ spent += cost;
 В `trace` видны только вызовы. Завершение, отклонённый повтор и проверка цепочки в памяти бесплатны. Платные решения модели придётся учитывать отдельно.
 
 ::: {.lab data-title="Лаборатория"}
-Выполните `node labs/paths/agent.ts`. Сопоставьте `alias` и `short` до первого различия. Затем в `runAgent` передайте `{ desk: 'У моста', calls: 4, units: 7 }`. Сравните результат с коротким бюджетом. Строку перед вызовом остановки можно найти по условию `trace.length >= calls`.
+Выполните `node labs/paths/agent.ts`. Сопоставьте `alias` и `short` до первого различия. Затем в `runAgent` передайте `{ desk: 'У моста', calls: 4, units: 7 }`. Сохраните оба бюджета. Трассы совпадут. По расходу и цене следующего шага определите, какой лимит сработал.
 :::
 
 ## Какую информацию сохранить
@@ -105,7 +105,7 @@ spent += cost;
 
 | Итог по обращениям | Прямой план | Словарь | Модель |
 |---|---:|---:|---:|
-| Верный исход | {{depth.planner.fixed.correct}} | {{depth.planner.rule.correct}} | {{depth.planner.model.correct}} |
+| Верный исход (acceptance.`original`) | {{depth.planner.fixed.correct}} | {{depth.planner.rule.correct}} | {{depth.planner.model.correct}} |
 | Верный срок со ссылками | {{depth.planner.fixed.answers}} | {{depth.planner.rule.answers}} | {{depth.planner.model.answers}} |
 | Нужное уточнение | {{depth.planner.fixed.asked}} | {{depth.planner.rule.asked}} | {{depth.planner.model.asked}} |
 | Лишнее уточнение | {{depth.planner.fixed.extra}} | {{depth.planner.rule.extra}} | {{depth.planner.model.extra}} |

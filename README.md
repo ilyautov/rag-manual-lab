@@ -1,12 +1,14 @@
 # RAG: поиск, контекст, ответ
 
-<a href="https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="RAG: поиск, контекст, ответ"></a>
+<a href="https://github.com/ilyautov/rag-manual-lab/releases/download/v1.5/RAG_poisk_kontekst_otvet.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="RAG: поиск, контекст, ответ"></a>
 
-**[Скачать книгу (PDF, 198 стр.)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.4/RAG_poisk_kontekst_otvet.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/03-RAG.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Скачать книгу (PDF, 199 стр.)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.5/RAG_poisk_kontekst_otvet.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/03-RAG.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)
 
-**Первое занятие на 15–20 минут.** Откройте «Успею за посылкой в субботу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
+**Первое занятие на 15–20 минут.** Откройте «Успею за посылкой в субботу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r7/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
 
 **Лаборатория к главам.** Распакуйте `03-RAG.zip` целиком и откройте `START.html` в этой папке. Там же лежат задания для самостоятельной защиты.
+
+Команда `npm run rerank` показывает, как фрагмент `ret-defect-v2#1` переместился с 10-го места на 5-е. Сравнить настройки поиска можно командой `npm run eval`.
 
 Том III серии «LLM на практике». Покупатель спрашивает, успеет ли забрать холодильник завтра. Если закрыть сноску, срок в таблице останется. Что теперь вправе обещать оператор?
 
@@ -16,7 +18,7 @@
 
 Илья Утов · [Telegram](https://t.me/gorilla_under_hood) · [English](README.en.md)
 
-## Кадры Горо · 2026.12.14
+## Кадры Горо · 2026.12.21
 
 [Карта заданий](chapters/00-route.md) открывает книгу на с. 2. Для обычного чтения возьмите PDF и `rag-manual-lab.zip` из одного комплекта.
 
@@ -57,7 +59,7 @@ npm run evidence
 
 ## Что в книге
 
-В книге 40 глав и 198 страниц с обложкой. Короткий путь по «Полке» занимает первые тринадцать. Дальше можно распознать скан, перенести одни и те же векторы в три хранилища, пройти цепочку источников с разными правами и оценить задержку и цену ответа. В проекте по TyDiQA-GoldP поиск работает на 6 512 русских абзацах. В выпускной работе вы проверите срок хранения холодильника, отработаете смену редакции и решите, можно ли отправить ответ покупателю.
+В книге 40 глав и 199 страниц с обложкой. Короткий путь по «Полке» занимает первые тринадцать. Дальше можно распознать скан, перенести одни и те же векторы в три хранилища, пройти цепочку источников с разными правами и оценить задержку и цену ответа. В проекте по TyDiQA-GoldP поиск работает на 6 512 русских абзацах. В выпускной работе вы проверите срок хранения холодильника, отработаете смену редакции и решите, можно ли отправить ответ покупателю.
 
 - [Страницы, OCR и сноски](labs/pages/README.md) и [два реальных кодировщика на русских вопросах](labs/search/README.md).
 - [PostgreSQL, Qdrant, Elasticsearch, нагрузка и экономика](labs/platform/README.md).

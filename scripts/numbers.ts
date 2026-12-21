@@ -110,7 +110,10 @@ import { graduationNumbers } from './numbers-graduation.ts';
 import { depthNumbers } from './numbers-depth.ts';
 import {expanded} from './numbers-expanded.ts';
 import {pathNumbers} from '../labs/paths/numbers.ts';
+const possible = X.ANSWERABLE.reduce((sum, q) => sum + Math.min(3, Object.keys(q.relevant).length), 0);
+const slots = 3 * X.ANSWERABLE.length;
 const numbers = {
+  precisionLimit: { ratio: possible + '/' + slots, percent: (100 * possible / slots).toFixed(2).replace('.', ',') + '%' },
   transfer: transferNumbers(), defence: defenceNumbers(),
   qwen: modelNumbers(), grad: graduationNumbers(), depth: depthNumbers(), x:expanded(),paths:pathNumbers(),
   bench:{bm,toy,bge,n:int(queries.length)},
