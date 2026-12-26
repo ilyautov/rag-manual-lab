@@ -1,10 +1,10 @@
 # RAG: Search, Context, Answer
 
-<a href="https://github.com/ilyautov/rag-manual-lab/releases/download/v1.5/RAG_poisk_kontekst_otvet.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="RAG: поиск, контекст, ответ"></a>
+<a href="https://github.com/ilyautov/rag-manual-lab/releases/download/v1.6/RAG_poisk_kontekst_otvet.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="RAG: поиск, контекст, ответ"></a>
 
-**[Book in Russian (PDF, 199 pages)](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.5/RAG_poisk_kontekst_otvet.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/03-RAG.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)
+**[Book in Russian · PDF, 300 pages](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.6/RAG_poisk_kontekst_otvet.pdf)** · **[Offline mobile edition · HTML](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.6/RAG-mobile.html)** · **[Lab 5 · ZIP](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.6/03-RAG.zip)** · [SHA-256](https://github.com/ilyautov/rag-manual-lab/releases/download/v1.6/SHA256SUMS)
 
-The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r7/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
+The first lesson takes 15–20 minutes. Start on page 1 of the book. Download the mobile HTML file and open it in a browser to try the interactive footnote exercise in chapter 2.
 
 For the chapter labs and assessment, extract `03-RAG.zip` and open the `START.html` inside that folder.
 
@@ -16,11 +16,11 @@ A Russian-language book and TypeScript lab for building an assistant that search
 
 Ilya Utov · [Telegram](https://t.me/gorilla_under_hood) · [По-русски](README.md)
 
-## Goro edition · 2026.12.21
+## [Edition 8 · v1.6](https://github.com/ilyautov/rag-manual-lab/releases/tag/v1.6) · 26 December 2026
 
 For regular reading, open the PDF and `rag-manual-lab.zip` from the same edition. For independent assessment, first save a dated prediction in `rag-start.zip` using [START.md](START.md). Then unpack `rag-code.zip` separately. Engineers use `CODE.md` to implement and save `solve`, `verify`, `project` and their own tests. Managers work on paper using `MANAGER.md` in the first package and `SHIFT.md` and `LEDGER.md` in the second. Submit the written procedure and ledger before reading the answers.
 
-Only then open the PDF and `rag-manual-lab.zip`. Engineers copy only their three `student.ts` files to the same relative paths, run the checks and record the first discrepancy. Both roles defend a new case. The three-volume route begins on page 2. The manager assessment occupies pages 174–176.
+Only then open the PDF and `rag-manual-lab.zip`. Engineers copy only their three `student.ts` files to the same relative paths, run the checks and record the first discrepancy. Both roles defend a new case. The engineering assessment starts on page 233. The manager assessment occupies pages 254–257. The [joint project for all three books](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7) uses the separate series bundle from 21 December.
 
 [Chapter 39](labs/generations/README.md) checks a model change against the same storage requests and search decisions. Use `npm run models` for offline scoring and `npm run defence` after implementing the second part. Open the [viewer](interactive/models.html) locally.
 
