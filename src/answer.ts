@@ -42,7 +42,7 @@ export function compose(index: Bm25Index, query: string, context: Chunk[], tau =
     }
   });
   if (bestChunk < tau || !best.s) return { answer: REFUSAL, refused: true, cited: null, best: bestChunk };
-  return { answer: `${best.s.replace(/\.$/, '')} [${best.n}].`, refused: false, cited: best.n, best: bestChunk };
+  return { answer: `${best.s.replace(/[.!]+$/, '')} [${best.n}]${best.s.endsWith('!') ? '!' : '.'}`, refused: false, cited: best.n, best: bestChunk };
 }
 
 export interface ClaimCheck { claim: string; cited: number[]; share: number; missingNumbers: string[]; ok: boolean }
@@ -52,13 +52,23 @@ export function checkSupport(answer: string, context: Chunk[], minShare = 0.8): 
   const claims = sentences(answer).map((raw) => {
     const cited = [...raw.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]));
     const claim = raw.replace(/\s*\[\d+\]/g, '');
+    const valid = !/[\[\]]/.test(claim) && !/\[0\d*\]/.test(raw) &&
+      cited.every(n => Number.isSafeInteger(n) && n >= 1 && n <= context.length);
     const src = cited.map((n) => context[n - 1]?.text ?? '').join(' ');
     const ct = terms(claim);
     const st = new Set(terms(src));
     const share = ct.length ? ct.filter((w) => st.has(w)).length / ct.length : 1;
     const srcTokens = new Set(tokenize(src));
     const missingNumbers = tokenize(claim).filter((t) => /\d/.test(t) && !srcTokens.has(t));
-    return { claim, cited, share, missingNumbers, ok: cited.length > 0 && share >= minShare && missingNumbers.length === 0 };
+    // В составной фразе разделите основания по предложениям.
+    const each = valid && cited.length > 0 && cited.every(n => {
+      const text = context[n - 1].text;
+      const words = new Set(terms(text));
+      const tokens = new Set(tokenize(text));
+      return ct.length > 0 && ct.filter(w => words.has(w)).length / ct.length >= minShare &&
+        tokenize(claim).filter(t => /\d/.test(t)).every(t => tokens.has(t));
+    });
+    return { claim, cited, share, missingNumbers, ok: each };
   });
   return { ok: claims.length > 0 && claims.every((c) => c.ok), claims };
 }

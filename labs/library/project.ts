@@ -301,7 +301,7 @@ if (import.meta.main) {
     } else if (rest[0] === '--trace') {
       const query = data.find((q) => q.part === 'validation' && q.id === Number(rest[1]));
       if (!query) throw Error('Нет контрольного вопроса');
-      console.log({
+      console.log(JSON.stringify({
         question: query.question,
         key: hash(flat(query.context)),
         ranking: r.trace(query.question).map((r) => ({
@@ -311,7 +311,7 @@ if (import.meta.main) {
           features: r.x,
           components: r.contributions,
         })),
-      });
+      }, null, 2));
     } else if (rest[0] === '--record') console.log(JSON.stringify(r.result, null, 2));
     else if (rest[0] === '--live' || rest[0] === '--review-live') {
       const { observe } = await import('./read.ts');

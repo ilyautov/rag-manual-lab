@@ -1,7 +1,6 @@
 /** Продакшен в миниатюре: инкрементальная индексация, кеш, журнал запросов, внедрённые инструкции. */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { terms } from './normalize.ts';
 import { validateMetadata, type Doc } from './prepare.ts';
 import { structuralChunks, type Chunk } from './chunk.ts';
 import { mulberry32 } from './bootstrap.ts';
@@ -59,11 +58,12 @@ export function hashes(docs: Doc[], chunker: (d: Doc) => Chunk[] = structuralChu
 }
 
 /**
- * Ключ кеша: роль, дата актуальности, версия индекса и отсортированные термы вопроса.
- * Без роли кеш раздаст чужие ответы, без даты отдаст правило, действовавшее в другой день.
+ * Ключ кеша: роль, дата актуальности, версия индекса и текст вопроса с сохранением предлогов, порядка и чисел.
+ * Роль не заменяет проверку доступа. Перед показом повторно проверяйте права и область видимости.
  */
 export function cacheKey(query: string, role: string, asOf: string, indexVersion: string): string {
-  return `${role}|${asOf}|${indexVersion}|${[...new Set(terms(query))].sort().join(' ')}`;
+  const text = query.trim().toLowerCase().replace(/\s+/gu, ' ').replace(/\?$/u, '').trimEnd();
+  return JSON.stringify([role, asOf, indexVersion, text]);
 }
 
 /** Синтетический журнал: популярные вопросы задают чаще (закон Ципфа), формулировки чуть плавают. */

@@ -11,7 +11,7 @@ export function verify(actual: Result, expected: Result) {
 }
 if (import.meta.main) {
   const [first, second] = process.argv.slice(2);
-  if (!first || !second) throw Error('Передайте result-local.json и repeat-local.json');
+  if (!first || !second) throw Error('Передайте пути к первому и повторному прогонам. Пример команды node labs/library/check.ts labs/library/result.json labs/library/repeat.json');
   const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
   console.log(
     'Совпали вопросы, ранги, метки и параметры',

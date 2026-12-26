@@ -91,14 +91,14 @@ export function planningExperiment(snap = stored()) {
       rows,
     };
   }
-  const same = [...bank].filter(([user, reply]) => {
+  const matchedIds = [...bank].filter(([user, reply]) => {
     const state = JSON.parse(user);
     return rule(state.question, state) === reply.text.trim();
-  }).length;
+  }).map(([, reply]) => reply.id);
   return {
     runs: cases.length,
     distinct: bank.size,
-    same,
+    same: matchedIds.length, matchedIds,
     input: snap.rows.reduce((s, r) => s + r.input, 0),
     output: snap.rows.reduce((s, r) => s + r.output, 0),
     fixed: compare('fixed'),

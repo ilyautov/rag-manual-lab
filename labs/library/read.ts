@@ -45,7 +45,7 @@ export async function quote(question: string, text: string) {
     output: r.eval_count as number,
   };
 }
-/** Литеральная подстрока с защитой границ слов, знака числа и десятичной части.
+/** Проверяем границы слова, знак и десятичную часть. Разделители разрядов могут дать ложное совпадение, например 300 в записи 1 300.
  * Это проверка формы, а не смысла фразы. */
 export function literal(source: string, text: string) {
   if (!text.trim() || text === 'НЕТ') return false;

@@ -69,7 +69,7 @@ test('визуальный запрос передаёт изображение 
     assert.equal(body.options.num_predict, 768);
     assert.deepEqual(body.format, VISUAL_FORMAT);
     assert.deepEqual(body.messages[1].images, ['aW1hZ2U=']);
-    return Response.json({ message: { content: '{"relevant":false,"evidence":""}' } });
+    return Response.json({ done: true, done_reason: 'stop', message: { content: '{"relevant":false,"evidence":""}' } });
   };
   const { generate } = await connectOllama('qwen3-vl:4b', mockFetch);
   await generate('Правила', 'Вопрос', { images: ['aW1hZ2U='], format: VISUAL_FORMAT, think: false, maxTokens: 768 });

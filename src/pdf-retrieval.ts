@@ -17,6 +17,7 @@ export function pickupRows(page: PdfPage) {
   const notes = new Map<string, string>();
   for (const line of lines) {
     const match = /^\[(\d+)\]\s+(.+)$/.exec(line);
+    if (match && notes.has(match[1])) throw Error('Повтор сноски [' + match[1] + ']. Сверьте страницу ' + page.number);
     if (match) notes.set(match[1], match[2]);
   }
   const rows = [];

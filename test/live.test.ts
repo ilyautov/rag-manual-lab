@@ -69,7 +69,7 @@ test('Ollama: используется локальный чат со схемо
     assert.deepEqual(body.format.required, ['claims']);
     assert.deepEqual(body.messages.map((m: { role: string }) => m.role), ['system', 'user']);
     assert.equal(body.tools, undefined);
-    return Response.json({ message: { content: '{"claims":[]}' } });
+    return Response.json({ done: true, done_reason: 'stop', message: { content: '{"claims":[]}' } });
   };
   const model = await connectOllama('qwen2.5:3b', transport);
   assert.equal(model.digest, 'local-digest');

@@ -47,7 +47,7 @@ if (option === '--blind') {
       console.table(trials.map(({ seed, iters, diff, lo, hi }) => ({
         seed, iters, 'разница, п. п.': (100 * diff).toFixed(3), 'низ': (100 * lo).toFixed(3), 'верх': (100 * hi).toFixed(3),
       })));
-      if (sweep) console.log('Ноль внутри интервала при', trials.filter(t => t.lo <= 0 && t.hi >= 0).map(t => t.seed));
+      if (sweep) console.log('Начальные значения генератора, при которых интервал включает ноль', trials.filter(t => t.lo <= 0 && t.hi >= 0).map(t => t.seed));
     }
   }
 }

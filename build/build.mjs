@@ -232,7 +232,7 @@ async function main() {
   writeFileSync(HTML_PATH, page(heads, pages, body, fingerprint, guide));
   await printPdf(HTML_PATH, pdfPath);
   const texts = pageTexts(pdfPath);
-  if (pages[0] !== 5) throw new Error("Карта должна занимать одну страницу, содержание две. Проверьте разбиение по частям.");
+  if (pages[0] !== 7) throw new Error("Вводное занятие должно занимать три страницы, содержание две. Проверьте разбиение по частям.");
   const norm = (s) => s.replace(/\s+/g, ' ');
   heads.forEach((h, i) => {
     if (!norm(texts[pages[i] - 1]).includes(norm(h.text))) throw new Error(`Глава «${h.text}» уехала со страницы ${pages[i]}`);

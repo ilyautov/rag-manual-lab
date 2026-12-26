@@ -35,7 +35,7 @@
 
 [15] Greshake K. et al. Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. 2023. Инструкции внутри найденных данных (глава 12). <https://arxiv.org/abs/2302.12173>
 
-[16] Утов И. Теория LLM и практика AI-лаборатории. Первая книга серии, глава о памяти и RAG. Редакция 7 от 21 декабря 2026 года. Репозиторий проекта. <https://github.com/ilyautov/llm-manual-lab>
+[16] Утов И. Теория LLM и практика AI-лаборатории. Первая книга серии, глава о памяти и RAG. Издание v1.8. <https://github.com/ilyautov/llm-manual-lab/releases/tag/v1.8>
 
 [17] Faysse M. et al. ColPali: Efficient Document Retrieval with Vision Language Models. Поиск по изображениям страниц документа (глава 2). <https://arxiv.org/abs/2407.01449>
 
@@ -57,7 +57,7 @@
 
 [26] Wang L., Yang N., Wei F. Query2doc: Query Expansion with Large Language Models. EMNLP 2023. Расширение запроса гипотетическим текстом (глава 6). <https://aclanthology.org/2023.emnlp-main.585/>
 
-[27] Günther M. et al. Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models. Контекстные векторы токенов и усреднение по фрагментам (глава 3). <https://arxiv.org/abs/2409.04701>
+[27] Günther M. et al. Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models. Контекстные векторы токенов и усреднение по фрагментам (главы 3 и 22). <https://arxiv.org/abs/2409.04701>
 
 [28] Chen J. et al. [M3-Embedding](https://arxiv.org/abs/2402.03216). Плотное представление текста и другие способы поиска в одной модели (глава 5).
 

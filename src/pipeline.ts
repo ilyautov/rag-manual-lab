@@ -75,8 +75,10 @@ export function needsPickupCard(query: string) {
     /холодильник|крупн\p{L}*\s+(?:бытов\p{L}*\s+)?техник|стиральн\p{L}*\s+машин/iu.test(query);
 }
 
+import { terms } from './normalize.ts';
+
 export function firstStage(e: Engine, query: string, cfg: Config): Hit[] {
-  if (needsPickupCard(query)) return [];
+  if (!terms(query).length || needsPickupCard(query)) return [];
   const allow = allowedChunks(e, cfg);
   const intent = intentOf(query);
   const group = intent && groupOf(intent);

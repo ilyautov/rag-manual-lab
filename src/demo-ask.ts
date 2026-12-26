@@ -9,7 +9,7 @@ console.log(`Вопрос: ${q}`);
 console.log('Кандидаты после реранкинга:');
 for (const h of t.hits.slice(0, 5)) console.log(`  ${h.score.toFixed(3)}  ${h.id}`);
 console.log(`Контекст (${t.contextTokens} ток.):`);
-t.context.forEach((c, i) => console.log(`  [${i + 1}] ${c.id}: ${c.text.slice(0, 90)}…`));
+t.context.forEach((c, i) => console.log(`  [${i + 1}] ${c.id}: ${c.text}`));
 console.log(`Ответ: ${t.answer}`);
 console.log(`Опора на источники: ${t.supported === null ? 'не применимо' : t.supported ? 'да (лексическая проверка)' : 'нет'}`);
 if (needsPickupCard(q)) console.log('Проверьте категорию по карточке заказа. Учебный пример со сканом: npm run graduation -- fridge --reference');

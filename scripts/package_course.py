@@ -95,6 +95,9 @@ def first_two():
             data = json.dumps(json.loads(value))
             if re.search(r'"(expected|status|canSend|passed|correct|selected|target)"\s*:', data):
                 raise ValueError("Проверьте отсутствие ответов в " + path)
+    for name in ('student','packet'):
+        path = 'labs/defence/' + name + '.ts'
+        code[path] = code[path].replace('README.md', '../../CODE.md').replace('в README.', 'в ../../CODE.md.')
     return start, code
 
 
@@ -107,6 +110,16 @@ def complete():
                 or not path.is_file() or name in files or path.name.startswith((".env", "local-"))):
             raise ValueError("Проверьте путь в составе лаборатории: " + name)
         files[name] = path.read_bytes()
+    numbers = json.loads(source("build/numbers.json"))
+    def resolve(match):
+        value = numbers
+        for part in match[1].split('.'):
+            value = value[int(part)] if isinstance(value, list) else value[part]
+        return str(value)
+    key = "labs/paths/answers.md"
+    files[key] = re.sub(r"\{\{([\w.]+)\}\}", resolve, source(key)).encode()
+    if b"{{" in files[key]:
+        raise ValueError(key)
     return files
 
 

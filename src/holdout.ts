@@ -21,7 +21,10 @@ export function gradeHoldout({ expected, forbiddenDocs }: HoldoutCase, trace: Tr
 
   const support = checkSupport(trace.answer, trace.context);
   const cited = new Set(support.claims.flatMap(({ cited }) => cited.map((n) => trace.context[n - 1]?.id)));
-  if (!support.ok || !expected.chunks.every((id) => cited.has(id)) || !factsIn(trace.answer, expected.facts)) {
+  // Каждое утверждение сверяем с каждой его ссылкой по отдельности.
+  const bound = support.ok && support.claims.every(({ cited }) =>
+    cited.every(n => expected.chunks.includes(trace.context[n - 1].id)));
+  if (!bound || !expected.chunks.every((id) => cited.has(id)) || !factsIn(trace.answer, expected.facts)) {
     return 'answer';
   }
   return 'ok';
@@ -53,7 +56,7 @@ if (import.meta.main) {
         const evidence = expected.kind === 'answer'
           ? `${expected.chunks.join(', ')} | ${expected.facts.join('; ')}`
           : expected.reason;
-        console.log(`${id}  ${row.result.padEnd(13)}  ${evidence}`);
+        console.log(`${id}  ${row.result.padEnd(13)}  Эталон: ${evidence}`);
       }
     }
   } else {

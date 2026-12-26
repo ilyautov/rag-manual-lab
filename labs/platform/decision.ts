@@ -73,6 +73,7 @@ export function costs(
     risk,
     after,
     saving: before - after,
+    unit,
     minimum: unit > 0 && ratio < Number.MAX_SAFE_INTEGER ? Math.floor(ratio + tolerance) + 1 : null,
     perClosed: closed ? after / closed : null,
   };

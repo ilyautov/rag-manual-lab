@@ -54,7 +54,9 @@ export const local: Sources = { revisions: history, read: readSheet };
 
 export function inspect(req: Request, sources: Sources = local): Decision {
   if (req.route !== 'pickup') return stop('handoff', 'Вопрос вне сценария хранения');
-  if (!Number.isFinite(req.waitMs) || req.waitMs < 0 || req.waitMs > limitMs)
+  if (!Number.isFinite(req.waitMs) || req.waitMs < 0)
+    return stop('handoff', 'Некорректная задержка waitMs');
+  if (req.waitMs > limitMs)
     return stop('handoff', 'Истёк бюджет ожидания');
   if (!req.rights.card) return stop('handoff', 'Нужен уполномоченный сотрудник');
   const { category, notice, state } = req.card;

@@ -24,7 +24,9 @@ export function structuralChunks(doc: Doc): Chunk[] {
     id: `${doc.id}#${i + 1}`,
     docId: doc.id,
     title: doc.title,
-    text: `${doc.title}. ${s.heading ? s.heading + (/[.?!]$/.test(s.heading) ? ' ' : '. ') : ''}${s.text}`.replace(/\n/g, ' '),
+    text: [doc.title + '.', s.heading && /[.?!]$/.test(s.heading)
+      ? s.heading : s.heading ? s.heading + '.' : '', s.text]
+      .filter(Boolean).join(' ').replace(/\n/g, ' '),
     body: s.text.replace(/\n/g, ' '),
   }));
 }

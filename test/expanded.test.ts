@@ -82,6 +82,8 @@ test('Структура обращений и безубыточность', ()
       base.balanced > next.balanced,
   );
   assert.deepEqual([tight.saving, small.saving, stress.saving, tight.minimum], [304720, -20440, 45520, 1692]);
+  assert.ok(Math.abs(costs().unit - 29.56) < 1e-8);
+  assert.ok(costs(1691).saving <= 0 && costs(1692).saving > 0);
   assert.equal(costs(12345, 0.6, 0.1, 0.02, 12, 300, 29560).minimum, 1001);
   assert.equal(costs(1000, 0).perClosed, null);
   assert.throws(() => costs(150, 1.2));

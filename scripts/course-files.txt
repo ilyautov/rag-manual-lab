@@ -269,3 +269,4 @@ test/rewrite.test.ts
 test/search.test.ts
 test/shift.test.ts
 test/transfer.test.ts
+test/reader.test.ts

@@ -4,7 +4,7 @@ import type { Chunk } from './chunk.ts';
 
 export interface Packed { chunks: Chunk[]; tokens: number; dropped: string[] }
 
-/** Жадно берём фрагменты по убыванию релевантности, пока помещаются в бюджет. */
+/** Сохраняем входной порядок. Если фрагмент не помещается, пропускаем его и пробуем следующий. */
 export function packContext(ranked: Chunk[], budget: number, maxChunks = 5): Packed {
   const chunks: Chunk[] = [];
   const dropped: string[] = [];

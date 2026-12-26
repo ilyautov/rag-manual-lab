@@ -31,7 +31,8 @@ const FORMAT = {
 };
 
 type Generator = (system: string, user: string) => Promise<string>;
-type Status = 'accepted' | 'model-refusal' | 'empty-context' | 'invalid-output' | 'unsupported' | 'review';
+class IncompleteGeneration extends Error {}
+type Status = 'incomplete' | 'accepted' | 'model-refusal' | 'empty-context' | 'invalid-output' | 'unsupported' | 'review';
 
 const NO_EVIDENCE = 'В доступных фрагментах не удалось найти ответ. Передайте обращение старшему смены.';
 const REJECTED = 'Не удалось подтвердить ответ модели. Передайте обращение старшему смены.';
@@ -64,15 +65,35 @@ export async function liveQuestion(e: Engine, query: string, role: Access, gener
   const trace = { query, role, budget, hits, sources, contextTokens, template: { answer, refused, supported: refused ? null : supported } };
   if (!sources.length) return { ...trace, live: result('empty-context', null), support: null };
 
-  const raw = await generate(SYSTEM, JSON.stringify({ question: query, sources }));
+  let raw: string;
+  try {
+    raw = await generate(SYSTEM, JSON.stringify({ question: query, sources }));
+  } catch (error) {
+    if (!(error instanceof IncompleteGeneration)) throw error;
+    return { ...trace, live: result('incomplete', null, error.message), support: null };
+  }
   return { ...trace, ...assessForQuestion(e, query, raw, context) };
 }
 
 /** Правильная ссылка ещё не гарантирует, что цитата отвечает на вопрос. */
 export function assessForQuestion(e: Engine, query: string, raw: string, context: Chunk[]) {
   const intent = intentOf(query);
-  return assessDraft(raw, context, intent ? (chunk, claim) =>
+  // Учебное правило доставки относится лишь к перечисленным странам.
+  const place = /^(?:доставляете|доставляет магазин|есть доставка|доставка)(?: ли)?(?: вы)?(?: заказы?)? в (беларусь|казахстан)[?]?$/u.exec(flat(query).trim());
+  if (place) {
+    return assessDraft(raw, context, (chunk, claim) => {
+      const list = /^магазин доставляет заказы в (.+?)[.]?$/.exec(flat(claim));
+      return chunk.docId === 'international' && !!list && list[1].split(/, | и /).includes(place[1]);
+    });
+  }
+  const assessed = assessDraft(raw, context, intent ? (chunk, claim) =>
     applies(intent, e.docOf.get(chunk.docId)!, claim) : undefined);
+  // Для незнакомого действия дословность сама по себе допускает лишь ручную сверку.
+  if (!intent && assessed.live.status === 'accepted' && assessed.support) {
+    return { live: result('review', raw, 'Сверьте применимость цитаты к вопросу вручную.'),
+      support: { ...assessed.support, ok: false } };
+  }
+  return assessed;
 }
 
 /** Узкая граница автоматического показа: дословное предложение указанного источника. */
@@ -135,6 +156,8 @@ export async function connectOllama(model: string, transport: typeof fetch = fet
       think: input.think,
       options: { temperature: 0, seed: 42, num_predict: input.maxTokens ?? 384 },
     });
+    if (response.done !== true || response.done_reason !== 'stop')
+      throw new IncompleteGeneration('Нет подтверждения завершения генерации. Проверьте журнал вызова.');
     if (typeof response.message?.content !== 'string') throw new Error('Ollama вернула ответ без текста.');
     return response.message.content as string;
   }

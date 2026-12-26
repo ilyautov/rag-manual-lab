@@ -77,7 +77,7 @@ export const changes = [
 ] as const;
 export type Change = typeof changes[number];
 
-// Сначала открытие, затем одно изменение и повтор с новым экраном.
+// Открываем карточку. Затем возможны повтор без изменений, смена условий и повторное открытие. Сверяйте шаги по порядку.
 // Для отката показываем тот же индекс А с актуальными правами.
 export function scenario(seed: number, change: Change) {
   if (!changes.includes(change)) throw Error('Выберите изменение: ' + changes.join(', '));

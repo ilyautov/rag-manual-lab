@@ -5,7 +5,7 @@ import { DOCS } from '../src/prepare.ts';
 import { structuralChunks } from '../src/chunk.ts';
 import { productionExperiment } from '../src/experiments.ts';
 
-test('ключ кеша учитывает роль, дату и версию индекса, но не регистр и пунктуацию', () => {
+test('ключ кеша учитывает роль, дату и версию индекса, но не регистр и конечный вопросительный знак', () => {
   const d = '2026-11-10';
   assert.equal(cacheKey('Нужен ли чек?', 'all', d, 'v1'), cacheKey('нужен ли чек', 'all', d, 'v1'));
   assert.notEqual(cacheKey('Нужен ли чек?', 'all', d, 'v1'), cacheKey('Нужен ли чек?', 'senior', d, 'v1'));

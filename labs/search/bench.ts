@@ -1,4 +1,4 @@
-/** Три индекса на одинаковых доступных фрагментах. Только --record требует Ollama. */
+/** Три индекса на одинаковых доступных фрагментах. Для записи нужны Ollama и --record (BGE-M3) или --nomic (Nomic). Без них читаем снимки. */
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { allowedChunks, buildEngine, DEFAULT } from '../../src/pipeline.ts';

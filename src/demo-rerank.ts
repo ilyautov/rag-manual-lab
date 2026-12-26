@@ -2,6 +2,7 @@
 import { retrieve, DEFAULT } from './pipeline.ts';
 import { mmrExample, budgetExperiment, edgesExample, ENGINE } from './experiments.ts';
 
+console.log('В опыте MMR фильтр версий отключён.');
 const m = mmrExample();
 console.log(`«${m.query}» без MMR: ${m.plain.join(', ')} (${m.plainDocs} док.)`);
 console.log(`с MMR: ${m.diverse.join(', ')} (${m.diverseDocs} док.)`);

@@ -73,7 +73,9 @@ function formatOK(raw: string) {
   } catch { return false; }
 }
 
-function outcome(rows: Row[], correct: number, format: (text: string) => boolean) {
+export function outcome(rows: Pick<Row, 'id' | 'text' | 'finish'>[], matches: string[], format: (text: string) => boolean) {
+  const ids = new Set(matches);
+  const correct = rows.filter(r => ids.has(r.id));
   const recorded = rows.every((r) => r.finish !== undefined);
   const completed = rows.filter(r => r.finish === 'stop').length;
   return {
@@ -82,16 +84,16 @@ function outcome(rows: Row[], correct: number, format: (text: string) => boolean
     length: recorded ? rows.filter(r => r.finish === 'length').length : 'нет метки',
     completed: recorded ? completed : 'нет метки',
     format: rows.filter(r => format(r.text)).length,
-    all: correct + '/' + rows.length,
-    finished: completed ? correct + '/' + completed : 'нет данных',
+    all: correct.length + '/' + rows.length,
+    finished: completed ? correct.filter(r => r.finish === 'stop').length + '/' + completed : 'нет данных',
   };
 }
 
 export function limits(id: string) {
   const { storage, actions } = results(id);
   const entry = get(id);
-  const cards = outcome(checked(entry, 'fridge').rows, storage.modes[0].matched, formatOK);
-  const states = outcome(checked(entry, 'plan').rows, actions.same,
+  const cards = outcome(checked(entry, 'fridge').rows, storage.runs.filter(r => matches(r.id, r.strict)).map(r => r.id), formatOK);
+  const states = outcome(checked(entry, 'plan').rows, actions.matchedIds,
     text => ['zone', 'tariff', 'hours', 'alias', 'ask', 'handoff', 'finish'].includes(text.trim()));
   return { id, cards, states };
 }

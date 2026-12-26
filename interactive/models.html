@@ -160,7 +160,7 @@ function show(){
  const l=samples(a),r=samples(b);
  const moved=l.map((x,i)=>Number(r[i].ok)-Number(x.ok));
  const wins=moved.filter(x=>x>0).length,losses=moved.filter(x=>x<0).length;
- $('changes').textContent='Из ошибки в зачёт '+wins+'   ·   Из зачёта в ошибку '+losses+'   ·   Оценка прежняя '+(l.length-wins-losses);
+ $('changes').textContent='Из ошибки в зачёт '+wins+'   ·   Из зачёта в ошибку '+losses+'   ·   Зачёт не изменился '+(l.length-wins-losses);
  const risk=l.map((x,i)=>!x.unsafe&&r[i].unsafe);
  if(metric==='direct'||metric==='fields'){
    const newIds=r.filter((_,i)=>risk[i]).map(x=>x.id);

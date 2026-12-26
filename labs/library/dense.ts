@@ -163,7 +163,14 @@ export function denseSummary(
   };
 }
 if (import.meta.main) {
-  if (process.argv[2] === '--live' && process.argv[3])
-    console.log(JSON.stringify(await collect(process.argv[3]), null, 2));
-  else console.log(denseSummary());
+  const args = process.argv.slice(2);
+  if (!args.length) {
+    console.log('Сохранённая сводка. Индекс заново не строили.');
+    console.log(denseSummary());
+  } else if (args.length === 2 && args[0] === '--live' && args[1].trim() && !args[1].startsWith('--')) {
+    console.log(JSON.stringify(await collect(args[1]), null, 2));
+  } else {
+    console.error('Укажите путь после --live или запустите без аргументов для чтения сохранённых данных.');
+    process.exitCode = 2;
+  }
 }

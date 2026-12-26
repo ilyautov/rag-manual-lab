@@ -1,6 +1,6 @@
 import { buildEngine } from '../../src/pipeline.ts';
 import { checkSupport, sentences } from '../../src/answer.ts';
-import { cacheKey } from '../../src/prod.ts';
+import { terms } from '../../src/normalize.ts';
 import type { Chunk } from '../../src/chunk.ts';
 
 const rule = buildEngine().byId.get('ret-normal#1')!;
@@ -21,8 +21,8 @@ export function audit(text: string, context: Chunk[] = [rule]) {
   const claims = sentences(text).map((sentence) => {
     const claim = sentence.replace(/\s*\[\d+\]/g, '').replace(/\.$/, '');
     const missing = parts.filter((part) => !claim.includes(part));
-    const sources = [...sentence.matchAll(/\[([1-9]\d*)\]/g)].map((m) => {
-      const item = context[Number(m[1]) - 1];
+    const sources = [...sentence.matchAll(/\[(\d+)\]/g)].map((m) => {
+      const item = m[1].startsWith('0') ? undefined : context[Number(m[1]) - 1];
       return {
         ref: m[0],
         id: item?.id,
@@ -70,7 +70,9 @@ export function cacheTrial() {
     ['доступ отозван', { readable: false }, false],
     ['та же просьба', { question: 'Подскажите, доставка Москва Казань' }, true],
   ];
-  const old = (r: typeof original) => cacheKey(r.question, r.role, r.date, r.index);
+  const old = (r: typeof original) => JSON.stringify([
+    r.role, r.date, r.index, [...new Set(terms(r.question))].sort(),
+  ]); // Намеренно воспроизводим старый ключ с потерей порядка слов.
   const rows = pairs.map(([name, changes, expected]) => {
     const r = { ...original, ...changes };
     return { name, expected, base: old(original) === old(r), checked: reuse(r) };

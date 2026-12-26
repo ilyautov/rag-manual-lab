@@ -8,7 +8,7 @@ export type Status = 'active' | 'superseded' | 'archived';
 
 export interface RawDoc {
   id: string;
-  group: string; // документы одной группы описывают одно правило в разных версиях
+  group: string; // группа объединяет версии и копии одного документа
   title: string;
   version: number;
   validFrom: string; // ISO-дата начала действия

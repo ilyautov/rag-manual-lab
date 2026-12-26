@@ -31,10 +31,10 @@ test('Сроки хранения зависят от даты, деньги т�
   );
   assert.ok(!rows[4].candidates?.includes('delivery-pickup-v2#1'));
 });
-test('Совпадение слов пропускает потерю условия и чужую ссылку', () => {
+test('Слова пропускают потерю условия, проверка диапазона задерживает лишнюю ссылку', () => {
   assert.deepEqual(
     variants.map((x) => x.base),
-    [true, true, true, true, false],
+    [true, true, true, false, false],
   );
   assert.deepEqual(
     variants.map((x) => x.strict.ok),

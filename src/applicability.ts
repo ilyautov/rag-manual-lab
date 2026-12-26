@@ -15,7 +15,7 @@ export function intentOf(query: string): Intent | null {
   const normal = /(^|[^\p{L}])(надлежащ|исправн)/u.test(q);
   if (!normal && !defective) return null;
   if (normal === defective || /уцен|гаранти/.test(q)) return 'clarify';
-  if (/деньг|денег/.test(q)) return defective ? 'refund-defect' : 'clarify';
+  if (/деньг|денег|денежн\p{L}*\s+средств|оплат|плат[её]ж|сумм[уы]?\s+за/u.test(q)) return defective ? 'refund-defect' : 'clarify';
   return defective ? 'ret-defect' : 'ret-normal';
 }
 

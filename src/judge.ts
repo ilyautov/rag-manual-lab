@@ -21,7 +21,7 @@ export function cohenKappa(a: Label[], b: Label[]): { po: number; pe: number; ka
 export interface JudgeCase { id: string; question: string; answer: string; chunks: string[]; human: Label; note: string }
 
 export const JUDGE_CASES: JudgeCase[] = [
-  { id: 'j01', question: 'q01', answer: 'Покупатель может вернуть товар ненадлежащего качества в течение 30 дней с момента получения [1].', chunks: ['ret-defect-v2#1'], human: 'ok', note: 'дословно' },
+  { id: 'j01', question: 'q01', answer: 'Покупатель может вернуть товар ненадлежащего качества в течение 30 дней с момента получения [1].', chunks: ['ret-defect-v2#1'], human: 'ok', note: 'Проверяли срок. Пропущено «без проверки качества», цитата неполная.' },
   { id: 'j02', question: 'q01', answer: 'Возврат бракованного товара возможен в течение тридцати дней с момента получения [1].', chunks: ['ret-defect-v2#1'], human: 'ok', note: 'пересказ' },
   { id: 'j03', question: 'q01', answer: 'Покупатель может вернуть товар ненадлежащего качества в течение 14 дней [1].', chunks: ['ret-defect-v1#1'], human: 'bad', note: 'устаревшая версия' },
   { id: 'j04', question: 'q04', answer: 'Заказ хранится в пункте выдачи 5 дней [1].', chunks: ['delivery-pickup-v1#1'], human: 'ok', note: 'дословно' },
@@ -45,7 +45,7 @@ export const JUDGE_CASES: JudgeCase[] = [
   { id: 'j22', question: 'q12', answer: 'Отменить заказ можно в любой момент [1].', chunks: ['order-cancel#2'], human: 'bad', note: 'противоречит' },
 ];
 
-/** Детерминированный судья: отказ принимается, ответ должен опираться на фрагменты. */
+/** Детерминированный судья: отказ принимается, проверяем слова и числа по ссылкам. Вопрос сюда не передаётся. */
 export function strictJudge(answer: string, chunks: Chunk[]): Label {
   if (answer === REFUSAL) return 'ok';
   return checkSupport(answer, chunks).ok ? 'ok' : 'bad';

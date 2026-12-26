@@ -16,6 +16,8 @@ export function structuralChunks(doc: Doc): Chunk[] {
 
 /** Фиксированный размер в словах с перекрытием. Заголовки разделов идут в текст как обычные слова. */
 export function fixedChunks(doc: Doc, size: number, overlap = 0): Chunk[] {
+  if (!Number.isSafeInteger(size) || size < 1 || !Number.isSafeInteger(overlap) || overlap < 0 || overlap >= size)
+    throw RangeError('Размер окна и перекрытие задайте в целых словах. Размер от 1, перекрытие от 0 до размера окна минус 1.');
   const words = `${doc.title}. ${doc.text.replace(/^## /gm, '')}`.split(/\s+/).filter(Boolean);
   const step = Math.max(1, size - overlap);
   const out: Chunk[] = [];
