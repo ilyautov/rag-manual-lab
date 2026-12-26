@@ -1,7 +1,7 @@
 # Первоисточники {data-kicker="ПРИЛОЖЕНИЕ Б"}
 
 ::: lead
-Номера в квадратных скобках в тексте ведут сюда. Для каждой работы указано, к какому месту книги она относится. Обзор Gao и соавторов [2] полезен как карта всей области: в нём собраны варианты каждого шага конвейера, которые в этой книге разобраны на примере «Полки» и энциклопедических вопросов.
+Номера в квадратных скобках отсылают к этому списку. Рядом с каждой работой указано, где в книге мы к ней обращаемся. Начать можно с обзора Gao и соавторов [2]. В нём описаны варианты поиска и подготовки ответа, которые мы разбирали на примерах «Полки» и вопросов к энциклопедическим статьям.
 :::
 
 ::: refs
@@ -13,7 +13,9 @@
 
 [4] Karpukhin V. et al. Dense Passage Retrieval for Open-Domain Question Answering. EMNLP 2020. Два кодировщика для вопросов и фрагментов (глава 5). <https://arxiv.org/abs/2004.04906>
 
-[5] Malkov Yu. A., Yashunin D. A. Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs. IEEE Transactions on Pattern Analysis and Machine Intelligence 42(4), 2020, с. 824–836; препринт 2016. HNSW (глава 5). <https://doi.org/10.1109/TPAMI.2018.2889473>, <https://arxiv.org/abs/1603.09320>
+[5] Malkov Yu. A., Yashunin D. A. Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs. IEEE Transactions on Pattern Analysis and Machine Intelligence 42(4), 2020, с. 824–836. HNSW (глава 5). <https://doi.org/10.1109/TPAMI.2018.2889473>
+
+Препринт статьи [5], 2016 год. <https://arxiv.org/abs/1603.09320>
 
 [6] Cormack G. V., Clarke C. L. A., Büttcher S. Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. SIGIR 2009. RRF и k = 60 (глава 6). <https://doi.org/10.1145/1571941.1572114>
 
@@ -95,7 +97,9 @@
 
 [45] PostgreSQL 17. [Using EXPLAIN](https://www.postgresql.org/docs/17/using-explain.html). Оценки планировщика и фактические измерения (глава 19).
 
-[46] Qdrant. [Local Quickstart](https://qdrant.tech/documentation/quickstart/) и [Query points](https://api.qdrant.tech/api-reference/search/query-points). Создание коллекции и вызов поиска (глава 20).
+[46] Qdrant. [Local Quickstart](https://qdrant.tech/documentation/quickstart/). Создание коллекции (глава 20).
+
+Qdrant. [Query points](https://api.qdrant.tech/api-reference/search/query-points). Поисковый запрос к этой коллекции (продолжение [46]).
 
 [47] Qdrant. [Filtering](https://qdrant.tech/documentation/search/filtering/). Обязательные условия и группы, фильтрация по объектам (глава 20).
 
@@ -142,6 +146,6 @@
 [68] W3C. [PROV-DM: The PROV Data Model](https://www.w3.org/TR/prov-dm/). Рекомендация 2013 года, раздел 5.2. Происхождение производных объектов, цитат и редакций (глава 27).
 
 [69] Apache Kafka. [Design. Log Compaction](https://kafka.apache.org/40/design/design/). Версия 4.0. Удаление по ключу и срок хранения отметки об удалении (глава 27).
-:::
 
 [70] [Карточка cointegrated/rubert-tiny2](https://huggingface.co/cointegrated/rubert-tiny2/tree/e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae). Модель для проверки нарезки и границ контекста (глава 22).
+:::
